@@ -82,7 +82,7 @@ export const TEAM = Object.freeze([
         github: "https://github.com/kuraco",
     },
     {
-        name: "Leonardo Z. Matiola Damazio",
+        name: "Leonardo Z. M. Damazio",
         github: "https://github.com/SllotayZ",
     },
 ]);
