@@ -1,0 +1,89 @@
+@layer components {
+    .footer {
+        color: var(--color-text);
+        background: var(--color-surface-alt);
+        border-block-start: var(--border-width) solid var(--color-border);
+    }
+
+    .footer__inner {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: var(--space-5);
+        padding-block: var(--space-6);
+    }
+
+    .footer__section > * + * {
+        margin-block-start: var(--space-3);
+    }
+
+    .footer__title {
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-primary);
+    }
+
+    .footer__text {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+    }
+
+    .footer__address {
+        font-style: normal;
+    }
+
+    .footer__line {
+        display: block;
+    }
+
+    .footer__list {
+        display: grid;
+        gap: var(--space-1);
+    }
+
+    .footer__list--inline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-3);
+    }
+
+    .footer__link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-block-size: var(--target-size);
+    }
+
+    .footer__icon {
+        flex: none;
+        inline-size: 1.25em;
+        block-size: 1.25em;
+        fill: currentColor;
+    }
+
+    .footer__team summary {
+        display: flex;
+        align-items: center;
+        min-block-size: var(--target-size);
+        color: var(--color-link);
+        cursor: pointer;
+    }
+
+    .footer__team-list {
+        padding-inline-start: var(--space-3);
+    }
+
+    .footer__legal {
+        padding-block: var(--space-4);
+        border-block-start: var(--border-width) solid var(--color-border);
+    }
+
+    .footer__legal-text {
+        max-width: none;
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+    }
+
+    .footer__legal-text + .footer__legal-text {
+        margin-block-start: var(--space-2);
+    }
+}
