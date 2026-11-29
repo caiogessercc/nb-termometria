@@ -1,0 +1,89 @@
+@layer components {
+    .header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: var(--z-header);
+        min-block-size: var(--header-height);
+        background: var(--color-surface);
+        border-block-end: var(--border-width) solid var(--color-border);
+    }
+
+    .header__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        column-gap: var(--space-4);
+        min-block-size: var(--header-height);
+    }
+
+    .header__brand {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: var(--target-size);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    .header__toggle {
+        padding-inline: var(--space-3);
+        color: var(--color-text);
+        background: var(--color-surface);
+        border: var(--border-width) solid var(--color-border-strong);
+        border-radius: var(--radius-1);
+    }
+
+    .header__nav {
+        display: none;
+        flex-basis: 100%;
+    }
+
+    .header__toggle[aria-expanded="true"] + .header__nav {
+        display: block;
+    }
+
+    .header__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        padding-block: var(--space-2) var(--space-3);
+    }
+
+    .header__link {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: var(--target-size);
+        color: var(--color-text-muted);
+        text-decoration: none;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.4em;
+    }
+
+    .header__link:hover {
+        color: var(--color-text);
+    }
+
+    .header__link[aria-current="page"] {
+        color: var(--color-text);
+        text-decoration-line: underline;
+    }
+
+    @media (min-width: 56.25em) {
+        .header__toggle {
+            display: none;
+        }
+
+        .header__nav {
+            display: block;
+            flex-basis: auto;
+        }
+
+        .header__list {
+            flex-direction: row;
+            gap: var(--space-4);
+            padding-block: 0;
+        }
+    }
+}
