@@ -191,18 +191,11 @@
         </script>
     </head>
     <body>
-        <main>
-            <nav aria-label="Navegação principal">
-                <ul>
-                    <li><a href="/">Início</a></li>
-                    <li><a href="/sobre/">Sobre</a></li>
-                    <li><a href="/produtos/">Produtos</a></li>
-                    <li><a href="/agendamento/">Agendamento</a></li>
-                    <li><a href="/contato/">Contato</a></li>
-                </ul>
-            </nav>
+        <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+        <header class="header" data-js="header"></header>
+        <main id="conteudo" class="home">
 
-            <section>
+            <section class="home__hero">
                 <h1>Termometria para silos e armazéns de grãos</h1>
                 <p>
                     A NB Termometria fornece, instala e presta assistência técnica
@@ -211,7 +204,7 @@
                 </p>
             </section>
 
-            <section>
+            <section class="home__section">
                 <h2>Soluções em termometria</h2>
                 <p>
                     Conte com suporte para as etapas essenciais do seu sistema de
@@ -224,7 +217,7 @@
                 </ul>
             </section>
 
-            <section>
+            <section class="home__section">
                 <h2>Mais controle para o armazenamento de grãos</h2>
                 <p>
                     O acompanhamento da temperatura ajuda a identificar variações
@@ -233,7 +226,7 @@
                 </p>
             </section>
 
-            <section>
+            <section class="home__section">
                 <h2>Atendimento em Sorriso e região</h2>
                 <p>
                     Estamos em Sorriso, Mato Grosso, e atendemos projetos em Mato
@@ -241,5 +234,7 @@
                 </p>
             </section>
         </main>
+        <footer class="footer" data-js="footer"></footer>
+        <script type="module" src="/js/pages/layout.js"></script>
     </body>
 </html>
