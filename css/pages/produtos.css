@@ -5,28 +5,19 @@
         padding-block: var(--space-6);
     }
 
-    .products__title {
+    .products__title,
+    .products__intro {
         margin: 0;
     }
 
-    .products__catalog {
-        display: grid;
-        gap: var(--space-3);
-    }
-
-    .products__catalog > h2,
-    .products__catalog > p {
-        margin: 0;
-    }
-
-    .products__catalog > p {
+    .products__intro {
         max-width: var(--measure);
         color: var(--color-text-muted);
     }
 
     .products__carousel {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         grid-template-areas:
             "track track"
             "prev next";
@@ -43,6 +34,11 @@
         overscroll-behavior-x: contain;
         scroll-behavior: smooth;
         scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .products__track::-webkit-scrollbar {
+        display: none;
     }
 
     .products__control {
@@ -79,6 +75,7 @@
     }
 
     .product {
+        position: relative;
         display: flex;
         flex: 0 0 85%;
         flex-direction: column;
