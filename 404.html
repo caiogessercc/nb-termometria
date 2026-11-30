@@ -5,6 +5,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
         <title>Página não encontrada | NB Termometria</title>
+        <meta
+            name="description"
+            content="A página que você procurou não existe ou foi movida. Volte para a Home ou conheça os produtos da NB Termometria."
+        />
         <meta name="robots" content="noindex, nofollow" />
         <meta name="theme-color" content="#0b3d6b" />
 
@@ -22,6 +26,31 @@
         <link rel="stylesheet" href="/css/pages/404.css" />
     </head>
     <body>
-        <h1>Página não encontrada</h1>
+        <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+        <header class="header" data-js="header"></header>
+        <main id="conteudo" class="not-found container">
+            <section class="not-found__panel" aria-labelledby="erro-titulo">
+                <p class="not-found__code" aria-hidden="true">404</p>
+                <h1 id="erro-titulo">Página não encontrada</h1>
+                <p class="not-found__text">
+                    O endereço que você tentou abrir não existe ou foi movido.
+                    Confira se ele está correto ou escolha um dos caminhos
+                    abaixo.
+                </p>
+                <div class="not-found__actions">
+                    <a class="button button--primary" href="/">
+                        Voltar para a Home
+                    </a>
+                    <a class="button button--secondary" href="/produtos/">
+                        Ver produtos
+                    </a>
+                    <a class="button button--secondary" href="/contato/">
+                        Falar com a gente
+                    </a>
+                </div>
+            </section>
+        </main>
+        <footer class="footer" data-js="footer"></footer>
+        <script type="module" src="/js/pages/layout.js"></script>
     </body>
 </html>
