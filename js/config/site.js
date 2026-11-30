@@ -9,6 +9,7 @@ export const SITE = Object.freeze({
     name: "NB Termometria",
     year: 2026,
     officialUrl: "https://nbtermometria.com.br/",
+    logoUrl: "/img/logo/logo-header.png",
     repositoryUrl: "https://github.com/caiogessercc/nb-termometria",
     academicNotice:
         "Projeto acadêmico da disciplina Desenvolvimento de Aplicações I (Ciência da Computação, Unesc). Este não é o site oficial da empresa.",

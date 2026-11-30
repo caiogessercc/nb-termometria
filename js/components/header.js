@@ -5,18 +5,23 @@ import { normalizePath } from "../utils/paths.js";
 const DESKTOP_QUERY = "(min-width: 56.25em)";
 const MENU_ID = "header-menu";
 
+const LOGO_WIDTH = 450;
+const LOGO_HEIGHT = 109;
+
 /**
  * Header padrão do site: marca, menu e botão de menu no celular.
  * O JS só marca a página atual com aria-current; o CSS muda a aparência.
  * @example
  * const header = new Header(document.querySelector('[data-js="header"]'), {
- *     brandName: "NB Termometria", items: NAV_ITEMS, currentPath: window.location.pathname,
+ *     brandName: "NB Termometria", logoSrc: "/img/logo/logo-header.png",
+ *     items: NAV_ITEMS, currentPath: window.location.pathname,
  * });
  * header.init();
  */
 export class Header {
     #element;
     #brandName;
+    #logoSrc;
     #items;
     #currentPath;
     #toggle = null;
@@ -24,9 +29,13 @@ export class Header {
 
     /**
      * @param {HTMLElement} element Contêiner vazio (<header>).
-     * @param {{ brandName: string, items: Array<{label: string, href: string}>, currentPath?: string }} options
+     * @param {{ brandName: string, logoSrc?: string|null, items: Array<{label: string, href: string}>, currentPath?: string }} options
+     * logoSrc: imagem da marca; sem ela, o header mostra o nome em texto.
      */
-    constructor(element, { brandName, items, currentPath = "/" }) {
+    constructor(
+        element,
+        { brandName, logoSrc = null, items, currentPath = "/" },
+    ) {
         if (!(element instanceof HTMLElement)) {
             throw new TypeError("Header espera um elemento HTML.");
         }
@@ -37,6 +46,7 @@ export class Header {
         }
         this.#element = element;
         this.#brandName = brandName;
+        this.#logoSrc = logoSrc;
         this.#items = items;
         this.#currentPath = normalizePath(currentPath);
     }
@@ -100,10 +110,28 @@ export class Header {
     }
 
     #createBrand() {
+        const attrs = { href: "/" };
+        if (!this.#logoSrc) {
+            return createElement("a", {
+                className: "header__brand",
+                text: this.#brandName,
+                attrs,
+            });
+        }
+        const logo = createElement("img", {
+            className: "header__logo",
+            attrs: {
+                src: this.#logoSrc,
+                alt: this.#brandName,
+                width: String(LOGO_WIDTH),
+                height: String(LOGO_HEIGHT),
+                decoding: "async",
+            },
+        });
         return createElement("a", {
             className: "header__brand",
-            text: this.#brandName,
-            attrs: { href: "/" },
+            attrs,
+            children: [logo],
         });
     }
 

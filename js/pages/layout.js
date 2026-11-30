@@ -11,6 +11,7 @@ onReady(() => {
     if (headerElement) {
         new Header(headerElement, {
             brandName: SITE.name,
+            logoSrc: SITE.logoUrl,
             items: NAV_ITEMS,
             currentPath: window.location.pathname,
         }).init();
