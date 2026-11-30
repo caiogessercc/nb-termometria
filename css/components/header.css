@@ -27,6 +27,12 @@
         text-decoration: none;
     }
 
+    .header__logo {
+        display: block;
+        block-size: 2.5rem;
+        inline-size: auto;
+    }
+
     .header__toggle {
         padding-inline: var(--space-3);
         color: var(--color-text);
