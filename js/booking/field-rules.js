@@ -1,7 +1,4 @@
-/**
- * Regras de campo do agendamento. Todas recebem o valor e devolvem
- * a mensagem de erro, ou "" quando o valor é válido.
- */
+import { validatePhone as validateBrazilianPhone } from "../utils/phone.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -38,16 +35,13 @@ export function validateEmail(value) {
     return "";
 }
 
-/** Telefone obrigatório: 10 ou 11 números (DDD + número). */
+/**
+ * Telefone obrigatório, com ou sem +55: (99) 99999-9999 ou
+ * +55 (99) 99999-9999. As regras ficam em utils/phone.js.
+ * @param {unknown} value
+ */
 export function validatePhone(value) {
-    if (isEmpty(value)) {
-        return "Informe um telefone com DDD.";
-    }
-    const digits = onlyDigits(value).length;
-    if (digits !== 10 && digits !== 11) {
-        return "Digite o telefone com DDD, por exemplo (66) 98467-5119.";
-    }
-    return "";
+    return validateBrazilianPhone(value, { required: true });
 }
 
 /**
