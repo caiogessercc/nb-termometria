@@ -23,7 +23,10 @@
 
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="pt_BR" />
-        <meta property="og:site_name" content="NB Termometria (projeto acadêmico)" />
+        <meta
+            property="og:site_name"
+            content="NB Termometria (projeto acadêmico)"
+        />
         <meta
             property="og:title"
             content="Agendamento de instalação e assistência | NB Termometria"
@@ -134,8 +137,153 @@
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
         <header class="header" data-js="header"></header>
         <h1>Agendamento</h1>
-        <!-- <main id="conteudo"> ... </main> -->
+        <main id="conteudo" class="booking">
+            <h1>Agendamento</h1>
+            <p>
+                Agende a instalação ou a assistência técnica. Atendemos de
+                segunda a sexta, das 07h às 11h e das 13h às 17h.
+            </p>
+            <noscript
+                ><p>Para agendar, ative o JavaScript no navegador.</p></noscript
+            >
+            <section
+                class="booking__section"
+                aria-labelledby="agendamento-form-titulo"
+            >
+                <h2 id="agendamento-form-titulo">Novo agendamento</h2>
+                <p>Campos marcados com * são obrigatórios.</p>
+                <form class="booking__form" data-js="booking-form" novalidate>
+                    <p
+                        class="field__error"
+                        data-js="booking-form-error"
+                        role="alert"
+                    ></p>
+                    <div class="field">
+                        <label for="nome">Nome *</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="name"
+                            autocomplete="name"
+                            required
+                            aria-describedby="nome-erro"
+                        />
+                        <p
+                            id="nome-erro"
+                            class="field__error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+                    <div class="field">
+                        <label for="email">E-mail *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            required
+                            aria-describedby="email-erro"
+                        />
+                        <p
+                            id="email-erro"
+                            class="field__error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+                    <div class="field">
+                        <label for="telefone">Telefone com DDD *</label>
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="phone"
+                            inputmode="tel"
+                            autocomplete="tel"
+                            required
+                            aria-describedby="telefone-erro"
+                        />
+                        <p
+                            id="telefone-erro"
+                            class="field__error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+                    <div class="field">
+                        <label for="servico">Tipo de serviço *</label>
+                        <select
+                            id="servico"
+                            name="serviceId"
+                            required
+                            aria-describedby="servico-erro"
+                        ></select>
+                        <p
+                            id="servico-erro"
+                            class="field__error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+                    <div class="field">
+                        <label for="data">Data *</label>
+                        <input
+                            type="date"
+                            id="data"
+                            name="date"
+                            required
+                            aria-describedby="data-erro"
+                        />
+                        <p
+                            id="data-erro"
+                            class="field__error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+                    <div class="field">
+                        <label for="horario">Horário *</label>
+                        <select
+                            id="horario"
+                            name="time"
+                            required
+                            aria-describedby="horario-erro"
+                            disabled
+                        ></select>
+                        <p
+                            id="horario-erro"
+                            class="field__error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+                    <div class="field">
+                        <label for="observacoes">Observações (opcional)</label>
+                        <textarea
+                            id="observacoes"
+                            name="notes"
+                            rows="4"
+                            maxlength="500"
+                            aria-describedby="observacoes-erro"
+                        ></textarea>
+                        <p
+                            id="observacoes-erro"
+                            class="field__error"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+                    <button type="submit">Agendar</button>
+                </form>
+            </section>
+            <section
+                class="booking__section"
+                aria-labelledby="agendamento-lista-titulo"
+            >
+                <h2 id="agendamento-lista-titulo">Meus agendamentos</h2>
+                <p>Os agendamentos ficam salvos apenas neste navegador.</p>
+                <div
+                    data-js="booking-list"
+                    tabindex="-1"
+                    aria-live="polite"
+                ></div>
+            </section>
+        </main>
         <footer class="footer" data-js="footer"></footer>
         <script type="module" src="/js/pages/layout.js"></script>
+        <script type="module" src="/js/pages/agendamento.js"></script>
     </body>
 </html>
