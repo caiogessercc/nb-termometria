@@ -190,12 +190,13 @@
                         ></p>
                     </div>
                     <div class="field">
-                        <label for="telefone">Telefone com DDD *</label>
+                        <label for="telefone">Telefone com DDD, com ou sem +55 *</label>
                         <input
                             type="tel"
                             id="telefone"
                             name="phone"
                             inputmode="tel"
+                            data-js="phone"
                             autocomplete="tel"
                             required
                             aria-describedby="telefone-erro"
@@ -283,6 +284,7 @@
         </main>
         <footer class="footer" data-js="footer"></footer>
         <script type="module" src="/js/pages/layout.js"></script>
+        <script type="module" src="/js/pages/phone-mask.js"></script>
         <script type="module" src="/js/pages/agendamento.js"></script>
     </body>
 </html>
