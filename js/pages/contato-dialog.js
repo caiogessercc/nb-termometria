@@ -1,6 +1,8 @@
 import { onReady } from "../utils/dom.js";
 import { openOfficialSiteDialog } from "../components/official-site-dialog.js";
 
+const FORM_SELECTOR = '[data-js="contact-form"]';
+
 /** Avisa que a mensagem foi conferida, mas que nada é enviado à empresa. */
 function showContactDialog() {
     openOfficialSiteDialog({
@@ -15,19 +17,10 @@ function showContactDialog() {
  * submit é sempre cancelado. Se os campos forem válidos, abre a dialog.
  * @param {HTMLFormElement} form
  */
-function handleSubmit(form) {
-    if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-    }
-    showContactDialog();
-    form.reset();
-}
-
 onReady(() => {
-    const form = document.querySelector('[data-js="contact-form"]');
-    form?.addEventListener("submit", (event) => {
-        event.preventDefault();
-        handleSubmit(form);
+    const form = document.querySelector(FORM_SELECTOR);
+    form?.addEventListener("contact:valid", () => {
+        showContactDialog();
+        form.reset();
     });
 });
