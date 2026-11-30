@@ -1,11 +1,10 @@
-import { createElement, onReady } from "../utils/dom.js";
-import { CONTACT, SITE } from "../config/site.js";
+import { onReady } from "../utils/dom.js";
 import {
     BOOKING_RULES,
     BUSINESS_HOURS,
     SERVICE_TYPES,
 } from "../config/booking.js";
-import { Dialog } from "../components/dialog.js";
+import { openOfficialSiteDialog } from "../components/official-site-dialog.js";
 import { BookingForm } from "../booking/booking-form.js";
 import { BookingList } from "../booking/booking-list.js";
 import { BookingRepository } from "../booking/booking-repository.js";
@@ -25,30 +24,12 @@ function getLocalStorage() {
 /** Avisa que o agendamento foi registrado e convida a falar com a empresa. */
 function showConfirmation(booking, service) {
     const label = service.getServiceType(booking.serviceId)?.label ?? "Serviço";
-    const [sales] = CONTACT.phones;
-    new Dialog({
+    openOfficialSiteDialog({
         title: "Agendamento registrado",
-        content: [
-            createElement("p", {
-                text: `${label}: ${formatDateLong(booking.date)}, das ${booking.start} às ${booking.end}.`,
-            }),
-            createElement("p", {
-                text:
-                    "Este site é um projeto acadêmico: o agendamento fica salvo apenas neste navegador e " +
-                    `não é enviado à empresa. Para agendar de verdade, ligue para ${sales.label.toLowerCase()}: ` +
-                    `${sales.display}, ou acesse o site oficial.`,
-            }),
-        ],
-        actions: [
-            {
-                label: "Ir ao site oficial",
-                href: SITE.officialUrl,
-                external: true,
-                variant: "primary",
-            },
-            { label: "Fechar", variant: "secondary" },
-        ],
-    }).open();
+        summary:
+            `${label}: ${formatDateLong(booking.date)}, das ${booking.start} às ${booking.end}. ` +
+            "O agendamento fica salvo apenas neste navegador.",
+    });
 }
 
 /** Cria os objetos e liga um ao outro. */
