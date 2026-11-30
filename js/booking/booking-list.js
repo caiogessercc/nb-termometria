@@ -100,7 +100,7 @@ export class BookingList {
         }
         content.push(
             createElement("button", {
-                className: "booking-card__cancel",
+                className: "booking-card__cancel button button--secondary",
                 text: "Cancelar",
                 attrs: {
                     type: "button",
