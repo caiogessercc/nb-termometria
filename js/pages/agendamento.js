@@ -35,8 +35,8 @@ function showConfirmation(booking, service) {
             createElement("p", {
                 text:
                     "Este site é um projeto acadêmico: o agendamento fica salvo apenas neste navegador e " +
-                    `não é enviado à empresa. Para agendar de verdade, ligue para ${sales.label.toLowerCase()} ` +
-                    `(${sales.display}) ou acesse o site oficial.`,
+                    `não é enviado à empresa. Para agendar de verdade, ligue para ${sales.label.toLowerCase()}: ` +
+                    `${sales.display}, ou acesse o site oficial.`,
             }),
         ],
         actions: [
