@@ -64,7 +64,6 @@ export class VideoEmbed {
                 referrerpolicy: "strict-origin-when-cross-origin",
             },
         });
-        frame.allowFullscreen = true;
         this.#element.replaceChildren(frame);
         frame.focus();
     }
