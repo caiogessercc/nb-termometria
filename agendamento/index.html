@@ -77,6 +77,34 @@
         <link rel="stylesheet" href="/css/components/dialog.css" />
         <link rel="stylesheet" href="/css/pages/agendamento.css" />
 
+        <link rel="modulepreload" href="/js/pages/layout.js" />
+        <link rel="modulepreload" href="/js/utils/dom.js" />
+        <link rel="modulepreload" href="/js/components/header.js" />
+        <link rel="modulepreload" href="/js/components/footer.js" />
+        <link rel="modulepreload" href="/js/config/site.js" />
+        <link rel="modulepreload" href="/js/utils/paths.js" />
+        <link rel="modulepreload" href="/js/components/icons.js" />
+        <link rel="modulepreload" href="/js/pages/phone-mask.js" />
+        <link rel="modulepreload" href="/js/components/phone-input.js" />
+        <link rel="modulepreload" href="/js/utils/phone.js" />
+        <link rel="modulepreload" href="/js/pages/agendamento.js" />
+        <link rel="modulepreload" href="/js/config/booking.js" />
+        <link
+            rel="modulepreload"
+            href="/js/components/official-site-dialog.js"
+        />
+        <link rel="modulepreload" href="/js/components/dialog.js" />
+        <link rel="modulepreload" href="/js/booking/booking-form.js" />
+        <link rel="modulepreload" href="/js/booking/booking-error.js" />
+        <link rel="modulepreload" href="/js/booking/booking-list.js" />
+        <link rel="modulepreload" href="/js/booking/booking-repository.js" />
+        <link rel="modulepreload" href="/js/booking/booking.js" />
+        <link rel="modulepreload" href="/js/booking/booking-service.js" />
+        <link rel="modulepreload" href="/js/booking/booking-validator.js" />
+        <link rel="modulepreload" href="/js/booking/date-utils.js" />
+        <link rel="modulepreload" href="/js/booking/field-rules.js" />
+        <link rel="modulepreload" href="/js/booking/schedule.js" />
+
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -190,7 +218,9 @@
                         ></p>
                     </div>
                     <div class="field">
-                        <label for="telefone">Telefone com DDD, com ou sem +55 *</label>
+                        <label for="telefone"
+                            >Telefone com DDD, com ou sem +55 *</label
+                        >
                         <input
                             type="tel"
                             id="telefone"
@@ -266,7 +296,9 @@
                             aria-live="polite"
                         ></p>
                     </div>
-                    <button type="submit" class="button button--primary">Agendar</button>
+                    <button type="submit" class="button button--primary">
+                        Agendar
+                    </button>
                 </form>
             </section>
             <section
