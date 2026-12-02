@@ -34,7 +34,6 @@ export class VideoEmbed {
             attrs: {
                 src: `${POSTER_URL}${this.#videoId}/hqdefault.jpg`,
                 alt: "",
-                loading: "lazy",
                 decoding: "async",
             },
         });
@@ -64,7 +63,6 @@ export class VideoEmbed {
                 referrerpolicy: "strict-origin-when-cross-origin",
             },
         });
-        frame.allowFullscreen = true;
         this.#element.replaceChildren(frame);
         frame.focus();
     }
