@@ -13,7 +13,7 @@ const LOGO_HEIGHT = 109;
  * O JS só marca a página atual com aria-current; o CSS muda a aparência.
  * @example
  * const header = new Header(document.querySelector('[data-js="header"]'), {
- *     brandName: "NB Termometria", logoSrc: "/img/logo/logo-header.png",
+ *     brandName: "NB Termometria", logoSrc: "/img/logo/logo-header.webp",
  *     items: NAV_ITEMS, currentPath: window.location.pathname,
  * });
  * header.init();
