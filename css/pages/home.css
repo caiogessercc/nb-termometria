@@ -183,6 +183,22 @@
         border: 0;
     }
 
+    .map__panel {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: var(--space-3);
+        min-block-size: 20rem;
+        padding: var(--space-5);
+        background: var(--color-surface-alt);
+        text-align: center;
+    }
+
+    .map__hint {
+        max-inline-size: 24rem;
+        color: var(--color-text-muted);
+    }
+
     @media (min-width: 37.5em) {
         .home__hero {
             padding: var(--space-6);

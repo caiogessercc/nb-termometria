@@ -300,13 +300,21 @@
                         <span class="visually-hidden">(abre em nova aba)</span>
                     </a>
                 </div>
-                <div class="home__map">
-                    <iframe
-                        title="Mapa com a localização da NB Termometria em Sorriso, MT"
-                        src="https://www.google.com/maps?q=-12.530182,-55.728775&amp;z=15&amp;output=embed"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                    ></iframe>
+                <div
+                    class="home__map"
+                    data-js="map"
+                    data-map-latitude="-12.530182"
+                    data-map-longitude="-55.728775"
+                    data-map-zoom="15"
+                    data-map-title="Mapa com a localização da NB Termometria em Sorriso, MT"
+                >
+                    <div class="map__panel">
+                        <p class="map__hint">
+                            O mapa interativo precisa de JavaScript. Use o botão
+                            &ldquo;Abrir no Google Maps&rdquo; para ver a
+                            localização.
+                        </p>
+                    </div>
                 </div>
             </section>
         </main>
