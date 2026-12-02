@@ -34,7 +34,6 @@ export class VideoEmbed {
             attrs: {
                 src: `${POSTER_URL}${this.#videoId}/hqdefault.jpg`,
                 alt: "",
-                loading: "lazy",
                 decoding: "async",
             },
         });
