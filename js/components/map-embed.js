@@ -98,8 +98,6 @@ export class MapEmbed {
             attrs: {
                 src: this.#url,
                 title: this.#title,
-                width: "100%",
-                height: "100%",
                 referrerpolicy: "no-referrer-when-downgrade",
             },
         });
