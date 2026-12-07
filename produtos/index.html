@@ -89,58 +89,114 @@
 
         <script type="application/ld+json">
             {
-                "@type": "ItemList",
-                "@id": "https://nb-termometria.pages.dev/produtos/#lista",
-                "name": "Produtos NB Termometria",
-                "numberOfItems": 6,
-                "itemListElement": [
+                "@context": "https://schema.org",
+                "@graph": [
                     {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "item": {
-                            "@type": "Product",
-                            "name": "Cabo Pêndulo"
+                        "@type": "Organization",
+                        "@id": "https://nb-termometria.pages.dev/#organization",
+                        "name": "NB Termometria",
+                        "legalName": "NB Termometria LTDA ME",
+                        "url": "https://nb-termometria.pages.dev/"
+                    },
+                    {
+                        "@type": "WebSite",
+                        "@id": "https://nb-termometria.pages.dev/#website",
+                        "url": "https://nb-termometria.pages.dev/",
+                        "name": "NB Termometria",
+                        "inLanguage": "pt-BR"
+                    },
+                    {
+                        "@type": "CollectionPage",
+                        "@id": "https://nb-termometria.pages.dev/produtos/#webpage",
+                        "url": "https://nb-termometria.pages.dev/produtos/",
+                        "name": "Produtos de termometria para silos",
+                        "inLanguage": "pt-BR",
+                        "isPartOf": {
+                            "@id": "https://nb-termometria.pages.dev/#website"
+                        },
+                        "about": {
+                            "@id": "https://nb-termometria.pages.dev/#organization"
+                        },
+                        "breadcrumb": {
+                            "@id": "https://nb-termometria.pages.dev/produtos/#breadcrumb"
+                        },
+                        "mainEntity": {
+                            "@id": "https://nb-termometria.pages.dev/produtos/#lista"
                         }
                     },
                     {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "item": {
-                            "@type": "Product",
-                            "name": "Cabo Sensor Termopar Tipo K"
-                        }
+                        "@type": "ItemList",
+                        "@id": "https://nb-termometria.pages.dev/produtos/#lista",
+                        "name": "Produtos NB Termometria",
+                        "numberOfItems": 6,
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "item": {
+                                    "@type": "Product",
+                                    "name": "Cabo Pêndulo"
+                                }
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "item": {
+                                    "@type": "Product",
+                                    "name": "Cabo Sensor Termopar Tipo K"
+                                }
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "item": {
+                                    "@type": "Product",
+                                    "name": "Termômetro Digital TD4A"
+                                }
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 4,
+                                "item": {
+                                    "@type": "Product",
+                                    "name": "Sensor de Nível Rotativo"
+                                }
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 5,
+                                "item": {
+                                    "@type": "Product",
+                                    "name": "Thermo Smart"
+                                }
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 6,
+                                "item": {
+                                    "@type": "Product",
+                                    "name": "Caixas de Tomadas Inteligentes"
+                                }
+                            }
+                        ]
                     },
                     {
-                        "@type": "ListItem",
-                        "position": 3,
-                        "item": {
-                            "@type": "Product",
-                            "name": "Termômetro Digital TD4A"
-                        }
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 4,
-                        "item": {
-                            "@type": "Product",
-                            "name": "Sensor de Nível Rotativo"
-                        }
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 5,
-                        "item": {
-                            "@type": "Product",
-                            "name": "Thermo Smart"
-                        }
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 6,
-                        "item": {
-                            "@type": "Product",
-                            "name": "Caixas de Tomadas Inteligentes"
-                        }
+                        "@type": "BreadcrumbList",
+                        "@id": "https://nb-termometria.pages.dev/produtos/#breadcrumb",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Home",
+                                "item": "https://nb-termometria.pages.dev/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Produtos",
+                                "item": "https://nb-termometria.pages.dev/produtos/"
+                            }
+                        ]
                     }
                 ]
             }
