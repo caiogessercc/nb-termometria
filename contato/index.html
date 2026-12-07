@@ -201,9 +201,9 @@
     <body>
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
         <header class="header" data-js="header"></header>
-        <main id="conteudo">
-            <h1>Contato</h1>
-            <div class="contact">
+        <main id="conteudo" class="contact container">
+            <h1 class="contact__title">Contato</h1>
+            <div class="contact__grid">
                 <section
                     class="contact__info"
                     aria-labelledby="contato-info-titulo"
@@ -323,7 +323,9 @@
                                 aria-live="polite"
                             ></p>
                         </div>
-                        <button type="submit">Enviar</button>
+                        <button type="submit" class="button button--primary">
+                            Enviar
+                        </button>
                         <p data-js="message" role="status"></p>
                     </form>
                 </section>
