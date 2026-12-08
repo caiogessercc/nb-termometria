@@ -1,0 +1,5 @@
+{
+    "entry": ["js/pages/*.js", "tests/**/*.js"],
+    "project": ["js/**/*.js", "tests/**/*.js"],
+    "ignoreExportsUsedInFile": true
+}
