@@ -1,8 +1,4 @@
-import {
-    isEmpty,
-    validateEmail,
-    validateName,
-} from "../booking/field-rules.js";
+import { isEmpty, validateEmail, validateName } from "../booking/field-rules.js";
 import { validatePhone } from "./phone.js";
 
 /**
@@ -10,12 +6,7 @@ import { validatePhone } from "./phone.js";
  * e devolve a mensagem de erro, ou "" quando o valor é válido.
  */
 
-export const SUBJECT_VALUES = Object.freeze([
-    "duvidas",
-    "sugestoes",
-    "reclamacoes",
-    "outro",
-]);
+export const SUBJECT_VALUES = Object.freeze(["duvidas", "sugestoes", "reclamacoes", "outro"]);
 export const MESSAGE_MIN_LENGTH = 10;
 export const MESSAGE_MAX_LENGTH = 1000;
 
@@ -73,9 +64,7 @@ export const CONTACT_FIELDS = Object.freeze(Object.keys(CONTACT_RULES));
  * @returns {string} Mensagem de erro, ou "" se o valor for válido.
  */
 export function validateContactField(field, value) {
-    return Object.hasOwn(CONTACT_RULES, field)
-        ? CONTACT_RULES[field](value)
-        : "";
+    return Object.hasOwn(CONTACT_RULES, field) ? CONTACT_RULES[field](value) : "";
 }
 
 /**

@@ -41,8 +41,7 @@ export class BookingValidator {
             name: validateName,
             email: validateEmail,
             phone: validatePhone,
-            serviceId: (value) =>
-                serviceIds.includes(value) ? "" : "Escolha o tipo de serviço.",
+            serviceId: (value) => (serviceIds.includes(value) ? "" : "Escolha o tipo de serviço."),
             date: (value, now) => validateDate(value, schedule, now),
             time: (value) => (isEmpty(value) ? "Escolha um horário." : ""),
             notes: (value) => validateNotes(value, notesMaxLength),
@@ -56,9 +55,7 @@ export class BookingValidator {
 
     /** @returns {string} Mensagem de erro, ou "" se o valor for válido. */
     validateField(field, value, now = new Date()) {
-        return Object.hasOwn(this.#rules, field)
-            ? this.#rules[field](value, now)
-            : "";
+        return Object.hasOwn(this.#rules, field) ? this.#rules[field](value, now) : "";
     }
 
     /** @returns {Record<string, string>} Só os campos com erro. */

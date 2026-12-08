@@ -39,12 +39,7 @@
         outline-offset: var(--focus-offset);
     }
 
-    :where(
-        button,
-        input:not([type="checkbox"], [type="radio"]),
-        select,
-        textarea
-    ) {
+    :where(button, input:not([type="checkbox"], [type="radio"]), select, textarea) {
         min-block-size: var(--target-size);
     }
 
@@ -81,10 +76,7 @@
 
 @layer layout {
     .container {
-        inline-size: min(
-            100% - 2 * var(--container-padding),
-            var(--container-max)
-        );
+        inline-size: min(100% - 2 * var(--container-padding), var(--container-max));
         margin-inline: auto;
     }
 

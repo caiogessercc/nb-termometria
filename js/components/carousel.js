@@ -50,9 +50,7 @@ export class Carousel {
         const prev = element.querySelector('[data-js="carousel-prev"]');
         const next = element.querySelector('[data-js="carousel-next"]');
         if (!track || !prev || !next) {
-            throw new TypeError(
-                "Carousel precisa do trilho e dos botões anterior e próximo.",
-            );
+            throw new TypeError("Carousel precisa do trilho e dos botões anterior e próximo.");
         }
         this.#track = track;
         this.#prev = prev;
@@ -99,9 +97,7 @@ export class Carousel {
         if (!first) {
             return 0;
         }
-        const step = second
-            ? second.offsetLeft - first.offsetLeft
-            : first.offsetWidth;
+        const step = second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
         return getPageSize(this.#track.clientWidth, step);
     }
 

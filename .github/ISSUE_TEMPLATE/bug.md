@@ -2,9 +2,8 @@
 name: Bug
 about: Algo no site não funciona como deveria
 title: "[Bug]"
-labels: 'tipo: bug'
-assignees: ''
-
+labels: "tipo: bug"
+assignees: ""
 ---
 
 ## O que acontece
@@ -17,15 +16,15 @@ assignees: ''
 
 ## Como reproduzir
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ## Onde acontece
 
-- Página: 
-- Tamanho da tela (celular, tablet ou desktop): 
-- Navegador: 
+- Página:
+- Tamanho da tela (celular, tablet ou desktop):
+- Navegador:
 
 ## Prints ou observações
 

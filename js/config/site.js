@@ -31,11 +31,7 @@ export const NAV_ITEMS = Object.freeze([
 ]);
 
 export const CONTACT = Object.freeze({
-    address: [
-        "Avenida Mario Raiter, 2580",
-        "Green Park",
-        "Sorriso – MT, 78891-180",
-    ],
+    address: ["Avenida Mario Raiter, 2580", "Green Park", "Sorriso – MT, 78891-180"],
     phones: [
         { label: "Vendas", display: "(66) 98467-5119", tel: "+5566984675119" },
         {

@@ -29,10 +29,7 @@ export class BookingForm {
      *           dateLimits: { min: string, max: string },
      *           onBooked?: (booking: import("./booking.js").Booking) => void }} options
      */
-    constructor(
-        form,
-        { service, validator, serviceTypes, dateLimits, onBooked },
-    ) {
+    constructor(form, { service, validator, serviceTypes, dateLimits, onBooked }) {
         if (!(form instanceof HTMLFormElement)) {
             throw new TypeError("BookingForm espera um elemento <form>.");
         }
@@ -55,26 +52,10 @@ export class BookingForm {
         this.#field("date").max = this.#dateLimits.max;
         this.refreshSlots();
 
-        this.#form.addEventListener(
-            "submit",
-            (event) => this.#handleSubmit(event),
-            { signal },
-        );
-        this.#form.addEventListener(
-            "change",
-            (event) => this.#handleChange(event),
-            { signal },
-        );
-        this.#form.addEventListener(
-            "input",
-            (event) => this.#handleInput(event),
-            { signal },
-        );
-        this.#form.addEventListener(
-            "focusout",
-            (event) => this.#handleFocusOut(event),
-            { signal },
-        );
+        this.#form.addEventListener("submit", (event) => this.#handleSubmit(event), { signal });
+        this.#form.addEventListener("change", (event) => this.#handleChange(event), { signal });
+        this.#form.addEventListener("input", (event) => this.#handleInput(event), { signal });
+        this.#form.addEventListener("focusout", (event) => this.#handleFocusOut(event), { signal });
     }
 
     /** Remove os eventos. */
@@ -91,26 +72,20 @@ export class BookingForm {
         select.replaceChildren();
 
         if (!serviceId || !date) {
-            select.append(
-                createOption("", "Escolha o serviço e a data primeiro"),
-            );
+            select.append(createOption("", "Escolha o serviço e a data primeiro"));
             select.disabled = true;
             return;
         }
         const slots = this.#service.getAvailableSlots(date, serviceId);
         if (slots.length === 0) {
-            select.append(
-                createOption("", "Sem horários disponíveis nesta data"),
-            );
+            select.append(createOption("", "Sem horários disponíveis nesta data"));
             select.disabled = true;
             return;
         }
         select.disabled = false;
         select.append(createOption("", "Selecione..."));
         for (const slot of slots) {
-            select.append(
-                createOption(slot.start, `${slot.start} às ${slot.end}`),
-            );
+            select.append(createOption(slot.start, `${slot.start} às ${slot.end}`));
         }
         if (slots.some((slot) => slot.start === previous)) {
             select.value = previous;
@@ -122,10 +97,7 @@ export class BookingForm {
     }
 
     #isField(element) {
-        return (
-            element instanceof HTMLElement &&
-            this.#validator.fields.includes(element.name)
-        );
+        return element instanceof HTMLElement && this.#validator.fields.includes(element.name);
     }
 
     #readValues() {
@@ -137,13 +109,8 @@ export class BookingForm {
     }
 
     #fillServiceOptions() {
-        const options = this.#serviceTypes.map(({ id, label }) =>
-            createOption(id, label),
-        );
-        this.#field("serviceId").replaceChildren(
-            createOption("", "Selecione..."),
-            ...options,
-        );
+        const options = this.#serviceTypes.map(({ id, label }) => createOption(id, label));
+        this.#field("serviceId").replaceChildren(createOption("", "Selecione..."), ...options);
     }
 
     #handleSubmit(event) {

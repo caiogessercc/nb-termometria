@@ -32,17 +32,12 @@ export class Header {
      * @param {{ brandName: string, logoSrc?: string|null, items: Array<{label: string, href: string}>, currentPath?: string }} options
      * logoSrc: imagem da marca; sem ela, o header mostra o nome em texto.
      */
-    constructor(
-        element,
-        { brandName, logoSrc = null, items, currentPath = "/" },
-    ) {
+    constructor(element, { brandName, logoSrc = null, items, currentPath = "/" }) {
         if (!(element instanceof HTMLElement)) {
             throw new TypeError("Header espera um elemento HTML.");
         }
         if (!Array.isArray(items) || items.length === 0) {
-            throw new TypeError(
-                "Header precisa de ao menos um item de navegação.",
-            );
+            throw new TypeError("Header precisa de ao menos um item de navegação.");
         }
         this.#element = element;
         this.#brandName = brandName;
@@ -69,16 +64,10 @@ export class Header {
         });
         this.#element.replaceChildren(inner);
 
-        this.#toggle.addEventListener(
-            "click",
-            () => this.#setOpen(!this.isOpen),
-            { signal },
-        );
-        this.#element.addEventListener(
-            "keydown",
-            (event) => this.#closeOnEscape(event),
-            { signal },
-        );
+        this.#toggle.addEventListener("click", () => this.#setOpen(!this.isOpen), { signal });
+        this.#element.addEventListener("keydown", (event) => this.#closeOnEscape(event), {
+            signal,
+        });
         window.matchMedia(DESKTOP_QUERY).addEventListener(
             "change",
             (event) => {

@@ -21,9 +21,7 @@ export class Footer {
         }
         const { site, navItems, contact, team } = data ?? {};
         if (!site || !navItems || !contact || !team) {
-            throw new TypeError(
-                "Footer precisa de site, navItems, contact e team.",
-            );
+            throw new TypeError("Footer precisa de site, navItems, contact e team.");
         }
         this.#element = element;
         this.#data = { site, navItems, contact, team };
@@ -92,9 +90,7 @@ function createAboutSection(site) {
         className: "footer__text",
         text: site.academicNotice,
     });
-    const official = createExternalLink(site.officialUrl, [
-        "Visitar o site oficial da empresa",
-    ]);
+    const official = createExternalLink(site.officialUrl, ["Visitar o site oficial da empresa"]);
     return createSection("Sobre este site", [notice, official]);
 }
 
@@ -137,9 +133,7 @@ function createContactSection({ address, phones, email, social }) {
         className: "footer__address",
         children: [...lines, createList([...phoneItems, mailItem])],
     });
-    const socialLinks = social.map(({ name, url }) =>
-        createExternalLink(url, [name]),
-    );
+    const socialLinks = social.map(({ name, url }) => createExternalLink(url, [name]));
     return createSection("Contato da empresa", [
         contactBlock,
         createList(socialLinks, "footer__list footer__list--inline"),
@@ -166,10 +160,7 @@ function createProjectSection(site, team) {
     });
     const teamBlock = createElement("details", {
         className: "footer__team",
-        children: [
-            summary,
-            createList(members, "footer__list footer__team-list"),
-        ],
+        children: [summary, createList(members, "footer__list footer__team-list")],
     });
     return createSection("Projeto", [repository, teamBlock]);
 }

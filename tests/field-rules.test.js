@@ -15,13 +15,7 @@ test("telefone do agendamento aceita com e sem +55", () => {
 });
 
 test("telefone do agendamento é obrigatório e rejeita valores inválidos", () => {
-    for (const value of [
-        "",
-        "   ",
-        "(66) 98467-51",
-        "+1 (66) 98467-5119",
-        "(06) 98467-5119",
-    ]) {
+    for (const value of ["", "   ", "(66) 98467-51", "+1 (66) 98467-5119", "(06) 98467-5119"]) {
         assert.notEqual(validatePhone(value), "");
     }
 });

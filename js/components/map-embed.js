@@ -32,9 +32,7 @@ export function buildMapUrl({ latitude, longitude, zoom = DEFAULT_ZOOM }) {
         throw new TypeError("Longitude inválida.");
     }
     if (!Number.isInteger(zoom) || zoom < MIN_ZOOM || zoom > MAX_ZOOM) {
-        throw new TypeError(
-            `O zoom deve ser um inteiro de ${MIN_ZOOM} a ${MAX_ZOOM}.`,
-        );
+        throw new TypeError(`O zoom deve ser um inteiro de ${MIN_ZOOM} a ${MAX_ZOOM}.`);
     }
     return `${EMBED_URL}?q=${latitude},${longitude}&z=${zoom}&output=embed`;
 }
@@ -57,12 +55,7 @@ export class MapEmbed {
         if (!(element instanceof HTMLElement)) {
             throw new TypeError("MapEmbed espera um elemento HTML.");
         }
-        const {
-            mapLatitude,
-            mapLongitude,
-            mapZoom,
-            mapTitle = "Mapa",
-        } = element.dataset;
+        const { mapLatitude, mapLongitude, mapZoom, mapTitle = "Mapa" } = element.dataset;
         this.#url = buildMapUrl({
             latitude: toNumber(mapLatitude),
             longitude: toNumber(mapLongitude),
