@@ -1,5 +1,4 @@
-import { test } from "vitest";
-import assert from "node:assert/strict";
+import { expect, test } from "vitest";
 import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../js/config/booking.js";
 import { BookingError } from "../js/booking/booking-error.js";
 import { BookingRepository } from "../js/booking/booking-repository.js";
@@ -42,53 +41,70 @@ function createService() {
     return { schedule, service };
 }
 
+/**
+ * Executa a função e devolve o erro lançado, ou undefined se nada foi lançado.
+ * @param {() => unknown} fn Função que deve lançar.
+ * @returns {unknown} O erro capturado.
+ */
+function captureError(fn) {
+    try {
+        fn();
+    } catch (error) {
+        return error;
+    }
+    return undefined;
+}
+
 test("parseDateKey rejeita datas que não existem", () => {
-    assert.equal(parseDateKey("2026-02-31"), null);
-    assert.equal(toDateKey(parseDateKey("2026-12-01")), "2026-12-01");
+    expect(parseDateKey("2026-02-31")).toBe(null);
+    expect(toDateKey(parseDateKey("2026-12-01"))).toBe("2026-12-01");
 });
 
 test("Schedule não atende hoje nem fim de semana", () => {
     const { schedule } = createService();
-    assert.equal(schedule.getDateProblem(new Date(2026, 10, 30), NOW), "too-soon");
-    assert.equal(schedule.getDateProblem(new Date(2026, 11, 5), NOW), "closed-day");
-    assert.equal(schedule.getDateProblem(new Date(2026, 11, 1), NOW), null);
+    expect(schedule.getDateProblem(new Date(2026, 10, 30), NOW)).toBe("too-soon");
+    expect(schedule.getDateProblem(new Date(2026, 11, 5), NOW)).toBe("closed-day");
+    expect(schedule.getDateProblem(new Date(2026, 11, 1), NOW)).toBe(null);
 });
 
 test("Schedule gera os horários conforme a duração do serviço", () => {
     const { schedule } = createService();
     const date = new Date(2026, 11, 1);
-    assert.deepEqual(
-        schedule.getSlots(date, 120, NOW).map((slot) => slot.start),
-        ["07:00", "09:00", "13:00", "15:00"],
-    );
-    assert.equal(schedule.getSlots(date, 60, NOW).length, 8);
+    expect(schedule.getSlots(date, 120, NOW).map((slot) => slot.start)).toStrictEqual([
+        "07:00",
+        "09:00",
+        "13:00",
+        "15:00",
+    ]);
+    expect(schedule.getSlots(date, 60, NOW).length).toBe(8);
 });
 
 test("BookingService agenda e bloqueia horários que se sobrepõem", () => {
     const { service } = createService();
     const booking = service.book(VALID, NOW);
-    assert.equal(booking.start, "07:00");
-    assert.equal(booking.end, "09:00");
+    expect(booking.start).toBe("07:00");
+    expect(booking.end).toBe("09:00");
 
     const free = service
         .getAvailableSlots("2026-12-01", "assistencia", NOW)
         .map((slot) => slot.start);
-    assert.deepEqual(free, ["09:00", "10:00", "13:00", "14:00", "15:00", "16:00"]);
+    expect(free).toStrictEqual(["09:00", "10:00", "13:00", "14:00", "15:00", "16:00"]);
 
-    assert.throws(
-        () => service.book(VALID, NOW),
-        (error) => error instanceof BookingError && typeof error.errors.time === "string",
-    );
+    const conflictError = captureError(() => service.book(VALID, NOW));
+    expect(conflictError).toBeInstanceOf(BookingError);
+    expect(typeof conflictError.errors.time).toBe("string");
 });
 
 test("BookingService devolve erro por campo e cancela agendamento", () => {
     const { service } = createService();
-    assert.throws(
-        () => service.book({ ...VALID, name: "", email: "x" }, NOW),
-        (error) =>
-            error instanceof BookingError && "name" in error.errors && "email" in error.errors,
+    const validationError = captureError(() =>
+        service.book({ ...VALID, name: "", email: "x" }, NOW),
     );
+    expect(validationError).toBeInstanceOf(BookingError);
+    expect(validationError.errors).toHaveProperty("name");
+    expect(validationError.errors).toHaveProperty("email");
+
     const booking = service.book(VALID, NOW);
-    assert.equal(service.cancel(booking.id), true);
-    assert.equal(service.list().length, 0);
+    expect(service.cancel(booking.id)).toBe(true);
+    expect(service.list().length).toBe(0);
 });

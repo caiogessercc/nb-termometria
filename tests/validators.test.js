@@ -1,5 +1,4 @@
-import { test } from "vitest";
-import assert from "node:assert/strict";
+import { expect, test } from "vitest";
 import {
     validateContactField,
     validateContactForm,
@@ -17,28 +16,28 @@ const VALID_FORM = Object.freeze({
 });
 
 test("formulário de contato válido não tem erros", () => {
-    assert.deepEqual(validateContactForm(VALID_FORM), {});
+    expect(validateContactForm(VALID_FORM)).toStrictEqual({});
 });
 
 test("telefone é opcional, mas se preenchido precisa ser válido", () => {
-    assert.equal(validateOptionalPhone(""), "");
-    assert.equal(validateOptionalPhone("(66) 98467-5119"), "");
-    assert.equal(validateOptionalPhone("+55 (66) 98467-5119"), "");
-    assert.notEqual(validateOptionalPhone("(66) 9846"), "");
+    expect(validateOptionalPhone("")).toBe("");
+    expect(validateOptionalPhone("(66) 98467-5119")).toBe("");
+    expect(validateOptionalPhone("+55 (66) 98467-5119")).toBe("");
+    expect(validateOptionalPhone("(66) 9846")).not.toBe("");
 });
 
 test("assunto precisa ser uma das opções", () => {
-    assert.equal(validateSubject("sugestoes"), "");
-    assert.notEqual(validateSubject(""), "");
-    assert.notEqual(validateSubject("invalido"), "");
+    expect(validateSubject("sugestoes")).toBe("");
+    expect(validateSubject("")).not.toBe("");
+    expect(validateSubject("invalido")).not.toBe("");
 });
 
 test("mensagem: obrigatória, mínimo e máximo", () => {
-    assert.notEqual(validateMessage("   "), "");
-    assert.notEqual(validateMessage("oi"), "");
-    assert.equal(validateMessage("Mensagem com tamanho adequado."), "");
-    assert.notEqual(validateMessage("a".repeat(1001)), "");
-    assert.equal(validateMessage("a".repeat(1000)), "");
+    expect(validateMessage("   ")).not.toBe("");
+    expect(validateMessage("oi")).not.toBe("");
+    expect(validateMessage("Mensagem com tamanho adequado.")).toBe("");
+    expect(validateMessage("a".repeat(1001))).not.toBe("");
+    expect(validateMessage("a".repeat(1000))).toBe("");
 });
 
 test("validateContactForm devolve só os campos com erro", () => {
@@ -48,9 +47,9 @@ test("validateContactForm devolve só os campos com erro", () => {
         email: "sem-arroba",
         assunto: "",
     });
-    assert.deepEqual(Object.keys(errors).sort(), ["assunto", "email", "nome"]);
+    expect(Object.keys(errors).sort()).toStrictEqual(["assunto", "email", "nome"]);
 });
 
 test("campo desconhecido não gera erro", () => {
-    assert.equal(validateContactField("outro-campo", ""), "");
+    expect(validateContactField("outro-campo", "")).toBe("");
 });
