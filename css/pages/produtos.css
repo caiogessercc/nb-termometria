@@ -69,13 +69,13 @@
         justify-self: end;
     }
 
-    .products__control:hover:not(:disabled) {
-        background: var(--color-surface-tint);
-    }
-
     .products__control:disabled {
         opacity: 0.4;
         cursor: not-allowed;
+    }
+
+    .products__control:hover:not(:disabled) {
+        background: var(--color-surface-tint);
     }
 
     .product {
