@@ -57,7 +57,7 @@
         flex: none;
         inline-size: 1.25em;
         block-size: 1.25em;
-        fill: currentColor;
+        fill: currentcolor;
     }
 
     .footer__team summary {
