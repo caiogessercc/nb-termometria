@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../js/config/booking.js";
 import { BookingError } from "../js/booking/booking-error.js";
