@@ -1,6 +1,6 @@
 # NB Termometria
 
-Site institucional da **NB Termometria / Nied e Cia**, desenvolvido como projeto da disciplina de **Desenvolvimento de Aplicações I**, na avaliação Nota 3: *Desenvolvimento de Interfaces web interativas*.
+Site institucional da **NB Termometria / Nied e Cia**, desenvolvido como projeto da disciplina de **Desenvolvimento de Aplicações I**, na avaliação Nota 3: _Desenvolvimento de Interfaces web interativas_.
 
 > **Aviso:** este é um projeto acadêmico, feito por estudantes com autorização da empresa. **Não é o site oficial.** O site oficial da empresa está em [nbtermometria.com.br](https://nbtermometria.com.br/).
 
@@ -39,10 +39,10 @@ O site é hospedado no **Cloudflare Pages**, conectado a este repositório:
 
 ## Contexto acadêmico
 
-| | |
-|---|---|
-| **Instituição** | Unesc |
-| **Curso** | Ciência da Computação |
-| **Disciplina** | Desenvolvimento de Aplicações I |
-| **Avaliação** | Nota 3: Desenvolvimento de Interfaces web interativas |
-| **Apresentação e defesa** | 30/11 e 07/12 |
+|                           |                                                       |
+| ------------------------- | ----------------------------------------------------- |
+| **Instituição**           | Unesc                                                 |
+| **Curso**                 | Ciência da Computação                                 |
+| **Disciplina**            | Desenvolvimento de Aplicações I                       |
+| **Avaliação**             | Nota 3: Desenvolvimento de Interfaces web interativas |
+| **Apresentação e defesa** | 30/11 e 07/12                                         |

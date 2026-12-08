@@ -63,9 +63,7 @@ export class Dialog {
                 }),
                 createElement("div", {
                     className: "dialog__actions",
-                    children: this.#actions.map((action) =>
-                        this.#createAction(action),
-                    ),
+                    children: this.#actions.map((action) => this.#createAction(action)),
                 }),
             ],
         });
@@ -85,13 +83,7 @@ export class Dialog {
         return element;
     }
 
-    #createAction({
-        label,
-        href,
-        external = false,
-        variant = "secondary",
-        onClick,
-    }) {
+    #createAction({ label, href, external = false, variant = "secondary", onClick }) {
         const className = `button button--${variant}`;
         if (href) {
             const attrs = external

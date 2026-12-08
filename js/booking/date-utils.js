@@ -31,9 +31,7 @@ export function parseDateKey(key) {
     const [year, month, day] = match.slice(1).map(Number);
     const date = new Date(year, month - 1, day);
     const isSameDay =
-        date.getFullYear() === year &&
-        date.getMonth() === month - 1 &&
-        date.getDate() === day;
+        date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
     return isSameDay ? date : null;
 }
 

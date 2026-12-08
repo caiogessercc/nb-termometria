@@ -13,10 +13,7 @@ const REQUIRED_FIELDS = [
 ];
 
 function generateId() {
-    if (
-        typeof crypto !== "undefined" &&
-        typeof crypto.randomUUID === "function"
-    ) {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
         return crypto.randomUUID();
     }
     return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
@@ -28,18 +25,7 @@ export class Booking {
      * @param {{ id: string, name: string, email: string, phone: string, serviceId: string,
      *           date: string, start: string, end: string, notes?: string, createdAt: string }} data
      */
-    constructor({
-        id,
-        name,
-        email,
-        phone,
-        serviceId,
-        date,
-        start,
-        end,
-        notes = "",
-        createdAt,
-    }) {
+    constructor({ id, name, email, phone, serviceId, date, start, end, notes = "", createdAt }) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -67,10 +53,7 @@ export class Booking {
         const isValid =
             data !== null &&
             typeof data === "object" &&
-            REQUIRED_FIELDS.every(
-                (field) =>
-                    typeof data[field] === "string" && data[field] !== "",
-            );
+            REQUIRED_FIELDS.every((field) => typeof data[field] === "string" && data[field] !== "");
         if (!isValid) {
             return null;
         }
@@ -91,9 +74,7 @@ export class Booking {
     /** Diz se este agendamento ocupa algum pedaço do intervalo informado. */
     overlaps(date, startMinutes, endMinutes) {
         return (
-            this.date === date &&
-            this.startMinutes < endMinutes &&
-            startMinutes < this.endMinutes
+            this.date === date && this.startMinutes < endMinutes && startMinutes < this.endMinutes
         );
     }
 

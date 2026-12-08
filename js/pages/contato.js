@@ -1,9 +1,5 @@
 import { onReady } from "../utils/dom.js";
-import {
-    CONTACT_FIELDS,
-    validateContactField,
-    validateContactForm,
-} from "../utils/validators.js";
+import { CONTACT_FIELDS, validateContactField, validateContactForm } from "../utils/validators.js";
 
 const FORM_SELECTOR = '[data-js="contact-form"]';
 
@@ -55,9 +51,7 @@ function handleSubmit(form) {
     const errors = validateContactForm(values);
     showErrors(form, errors);
     if (Object.keys(errors).length === 0) {
-        form.dispatchEvent(
-            new CustomEvent("contact:valid", { detail: values }),
-        );
+        form.dispatchEvent(new CustomEvent("contact:valid", { detail: values }));
     }
 }
 

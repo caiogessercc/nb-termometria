@@ -7,8 +7,7 @@ const FORM_SELECTOR = '[data-js="contact-form"]';
 function showContactDialog() {
     openOfficialSiteDialog({
         title: "Mensagem validada",
-        summary:
-            "Os campos do formulário foram conferidos, mas a mensagem não foi enviada.",
+        summary: "Os campos do formulário foram conferidos, mas a mensagem não foi enviada.",
     });
 }
 

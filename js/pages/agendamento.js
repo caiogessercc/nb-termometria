@@ -1,9 +1,5 @@
 import { onReady } from "../utils/dom.js";
-import {
-    BOOKING_RULES,
-    BUSINESS_HOURS,
-    SERVICE_TYPES,
-} from "../config/booking.js";
+import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../config/booking.js";
 import { openOfficialSiteDialog } from "../components/official-site-dialog.js";
 import { BookingForm } from "../booking/booking-form.js";
 import { BookingList } from "../booking/booking-list.js";
@@ -44,10 +40,7 @@ function initBooking(formElement, listElement) {
         serviceTypes: SERVICE_TYPES,
         notesMaxLength: BOOKING_RULES.notesMaxLength,
     });
-    const repository = new BookingRepository(
-        getLocalStorage(),
-        BOOKING_RULES.storageKey,
-    );
+    const repository = new BookingRepository(getLocalStorage(), BOOKING_RULES.storageKey);
     const service = new BookingService({
         schedule,
         repository,

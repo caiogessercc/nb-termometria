@@ -16,10 +16,7 @@ export function onReady(callback) {
  * @param {{ className?: string, text?: string, attrs?: Record<string, string>, children?: Array<Node|string> }} [options]
  * @returns {HTMLElement}
  */
-export function createElement(
-    tag,
-    { className = "", text = "", attrs = {}, children = [] } = {},
-) {
+export function createElement(tag, { className = "", text = "", attrs = {}, children = [] } = {}) {
     const element = document.createElement(tag);
     if (className) {
         element.className = className;

@@ -7,8 +7,7 @@ const LANDLINE_SUBSCRIBER_LENGTH = 8;
 const NATIONAL_MAX_DIGITS = DDD_LENGTH + MOBILE_SUBSCRIBER_LENGTH;
 
 export const PHONE_REQUIRED_MESSAGE = "Informe o telefone com DDD.";
-export const PHONE_COUNTRY_MESSAGE =
-    "Use o código +55 ou digite apenas o DDD e o número.";
+export const PHONE_COUNTRY_MESSAGE = "Use o código +55 ou digite apenas o DDD e o número.";
 export const PHONE_INVALID_MESSAGE =
     "Informe um telefone válido, como (99) 99999-9999 ou +55 (99) 99999-9999.";
 
@@ -33,9 +32,7 @@ function isInternational(raw, digits) {
     if (raw.trimStart().startsWith("+")) {
         return true;
     }
-    return (
-        digits.length > NATIONAL_MAX_DIGITS && digits.startsWith(COUNTRY_CODE)
-    );
+    return digits.length > NATIONAL_MAX_DIGITS && digits.startsWith(COUNTRY_CODE);
 }
 
 /**
@@ -57,10 +54,7 @@ export function parsePhone(value) {
     return {
         international,
         countryCode: digits.slice(0, COUNTRY_CODE_LENGTH),
-        national: digits.slice(
-            COUNTRY_CODE_LENGTH,
-            COUNTRY_CODE_LENGTH + NATIONAL_MAX_DIGITS,
-        ),
+        national: digits.slice(COUNTRY_CODE_LENGTH, COUNTRY_CODE_LENGTH + NATIONAL_MAX_DIGITS),
     };
 }
 
@@ -123,12 +117,8 @@ export function validatePhone(value, { required = false } = {}) {
     const ddd = national.slice(0, DDD_LENGTH);
     const subscriber = national.slice(DDD_LENGTH);
     const validDdd = /^[1-9][1-9]$/.test(ddd);
-    const mobile =
-        subscriber.length === MOBILE_SUBSCRIBER_LENGTH &&
-        subscriber.startsWith("9");
-    const landline =
-        subscriber.length === LANDLINE_SUBSCRIBER_LENGTH &&
-        /^[2-5]/.test(subscriber);
+    const mobile = subscriber.length === MOBILE_SUBSCRIBER_LENGTH && subscriber.startsWith("9");
+    const landline = subscriber.length === LANDLINE_SUBSCRIBER_LENGTH && /^[2-5]/.test(subscriber);
     return validDdd && (mobile || landline) ? "" : PHONE_INVALID_MESSAGE;
 }
 

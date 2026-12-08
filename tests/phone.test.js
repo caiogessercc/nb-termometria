@@ -1,11 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
-    formatPhone,
-    validatePhone,
-    isValidPhone,
-    toE164,
-} from "../js/utils/phone.js";
+import { formatPhone, validatePhone, isValidPhone, toE164 } from "../js/utils/phone.js";
 
 test("formata progressivamente sem +55 (celular)", () => {
     const steps = [
@@ -34,9 +29,7 @@ test("formata progressivamente sem +55 (celular)", () => {
         "(66) 98467-511",
         "(66) 98467-5119",
     ];
-    steps.forEach((input, index) =>
-        assert.equal(formatPhone(input), expected[index]),
-    );
+    steps.forEach((input, index) => assert.equal(formatPhone(input), expected[index]));
 });
 
 test("formata fixo com 4-4", () => {
@@ -71,14 +64,7 @@ test("ignora dígitos excedentes", () => {
 });
 
 test("é idempotente", () => {
-    for (const value of [
-        "",
-        "+",
-        "(6",
-        "+55 (66) 9",
-        "(66) 98467-5119",
-        "+55 (66) 2013-2800",
-    ]) {
+    for (const value of ["", "+", "(6", "+55 (66) 9", "(66) 98467-5119", "+55 (66) 2013-2800"]) {
         assert.equal(formatPhone(formatPhone(value)), formatPhone(value));
     }
 });

@@ -1,10 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
-    BOOKING_RULES,
-    BUSINESS_HOURS,
-    SERVICE_TYPES,
-} from "../js/config/booking.js";
+import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../js/config/booking.js";
 import { BookingError } from "../js/booking/booking-error.js";
 import { BookingRepository } from "../js/booking/booking-repository.js";
 import { BookingService } from "../js/booking/booking-service.js";
@@ -53,14 +49,8 @@ test("parseDateKey rejeita datas que não existem", () => {
 
 test("Schedule não atende hoje nem fim de semana", () => {
     const { schedule } = createService();
-    assert.equal(
-        schedule.getDateProblem(new Date(2026, 10, 30), NOW),
-        "too-soon",
-    );
-    assert.equal(
-        schedule.getDateProblem(new Date(2026, 11, 5), NOW),
-        "closed-day",
-    );
+    assert.equal(schedule.getDateProblem(new Date(2026, 10, 30), NOW), "too-soon");
+    assert.equal(schedule.getDateProblem(new Date(2026, 11, 5), NOW), "closed-day");
     assert.equal(schedule.getDateProblem(new Date(2026, 11, 1), NOW), null);
 });
 
@@ -83,20 +73,11 @@ test("BookingService agenda e bloqueia horários que se sobrepõem", () => {
     const free = service
         .getAvailableSlots("2026-12-01", "assistencia", NOW)
         .map((slot) => slot.start);
-    assert.deepEqual(free, [
-        "09:00",
-        "10:00",
-        "13:00",
-        "14:00",
-        "15:00",
-        "16:00",
-    ]);
+    assert.deepEqual(free, ["09:00", "10:00", "13:00", "14:00", "15:00", "16:00"]);
 
     assert.throws(
         () => service.book(VALID, NOW),
-        (error) =>
-            error instanceof BookingError &&
-            typeof error.errors.time === "string",
+        (error) => error instanceof BookingError && typeof error.errors.time === "string",
     );
 });
 
@@ -105,9 +86,7 @@ test("BookingService devolve erro por campo e cancela agendamento", () => {
     assert.throws(
         () => service.book({ ...VALID, name: "", email: "x" }, NOW),
         (error) =>
-            error instanceof BookingError &&
-            "name" in error.errors &&
-            "email" in error.errors,
+            error instanceof BookingError && "name" in error.errors && "email" in error.errors,
     );
     const booking = service.book(VALID, NOW);
     assert.equal(service.cancel(booking.id), true);

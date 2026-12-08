@@ -34,15 +34,11 @@ export class BookingService {
             return [];
         }
         const booked = this.#repository.findByDate(dateKey);
-        return this.#schedule
-            .getSlots(date, type.durationMinutes, now)
-            .filter((slot) => {
-                const start = timeToMinutes(slot.start);
-                const end = timeToMinutes(slot.end);
-                return !booked.some((booking) =>
-                    booking.overlaps(dateKey, start, end),
-                );
-            });
+        return this.#schedule.getSlots(date, type.durationMinutes, now).filter((slot) => {
+            const start = timeToMinutes(slot.start);
+            const end = timeToMinutes(slot.end);
+            return !booked.some((booking) => booking.overlaps(dateKey, start, end));
+        });
     }
 
     /**
@@ -60,8 +56,7 @@ export class BookingService {
               )
             : null;
         if (canCheckSlot && !slot) {
-            errors.time =
-                "Este horário não está mais disponível. Escolha outro.";
+            errors.time = "Este horário não está mais disponível. Escolha outro.";
         }
         if (Object.keys(errors).length > 0) {
             throw new BookingError(errors);

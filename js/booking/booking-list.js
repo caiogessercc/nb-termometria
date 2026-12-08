@@ -24,13 +24,9 @@ export class BookingList {
     init() {
         this.destroy();
         this.#abort = new AbortController();
-        this.#container.addEventListener(
-            "click",
-            (event) => this.#handleClick(event),
-            {
-                signal: this.#abort.signal,
-            },
-        );
+        this.#container.addEventListener("click", (event) => this.#handleClick(event), {
+            signal: this.#abort.signal,
+        });
         this.render();
     }
 
@@ -67,8 +63,7 @@ export class BookingList {
     }
 
     #createCardContent(booking) {
-        const label =
-            this.#service.getServiceType(booking.serviceId)?.label ?? "Serviço";
+        const label = this.#service.getServiceType(booking.serviceId)?.label ?? "Serviço";
         const when = createElement("p", {
             className: "booking-card__when",
             children: [
@@ -115,9 +110,7 @@ export class BookingList {
 
     #handleClick(event) {
         const button =
-            event.target instanceof Element
-                ? event.target.closest('[data-action="cancel"]')
-                : null;
+            event.target instanceof Element ? event.target.closest('[data-action="cancel"]') : null;
         if (!button) {
             return;
         }

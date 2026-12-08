@@ -17,18 +17,9 @@ test("buildMapUrl usa zoom 15 quando não é informado", () => {
 });
 
 test("buildMapUrl rejeita latitude e longitude inválidas", () => {
-    assert.throws(
-        () => buildMapUrl({ latitude: Number.NaN, longitude: -55.7 }),
-        TypeError,
-    );
-    assert.throws(
-        () => buildMapUrl({ latitude: 91, longitude: -55.7 }),
-        TypeError,
-    );
-    assert.throws(
-        () => buildMapUrl({ latitude: -12.5, longitude: -181 }),
-        TypeError,
-    );
+    assert.throws(() => buildMapUrl({ latitude: Number.NaN, longitude: -55.7 }), TypeError);
+    assert.throws(() => buildMapUrl({ latitude: 91, longitude: -55.7 }), TypeError);
+    assert.throws(() => buildMapUrl({ latitude: -12.5, longitude: -181 }), TypeError);
 });
 
 test("buildMapUrl rejeita zoom fora de 1 a 21 ou não inteiro", () => {

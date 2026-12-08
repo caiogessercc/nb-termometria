@@ -28,10 +28,10 @@ test("getScrollEdges tolera diferença de 1 px (zoom e arredondamento)", () => {
 });
 
 test("sem conteúdo para rolar, os dois lados ficam nas pontas", () => {
-    assert.deepEqual(
-        getScrollEdges({ scrollLeft: 0, scrollWidth: 400, clientWidth: 400 }),
-        { atStart: true, atEnd: true },
-    );
+    assert.deepEqual(getScrollEdges({ scrollLeft: 0, scrollWidth: 400, clientWidth: 400 }), {
+        atStart: true,
+        atEnd: true,
+    });
 });
 
 test("getPageSize rola a quantidade de slides que cabem na tela", () => {

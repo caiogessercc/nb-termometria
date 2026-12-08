@@ -58,9 +58,7 @@ export class PhoneMask {
     }
 
     init() {
-        this.#input.addEventListener("input", (event) =>
-            this.#apply(event.inputType),
-        );
+        this.#input.addEventListener("input", (event) => this.#apply(event.inputType));
         this.#input.addEventListener("change", () => this.#apply());
         this.#apply();
     }
@@ -101,9 +99,7 @@ export class PhoneMask {
             input.value = formatted;
         }
         this.#previous = formatted;
-        input.setCustomValidity(
-            validatePhone(formatted, { required: input.required }),
-        );
+        input.setCustomValidity(validatePhone(formatted, { required: input.required }));
 
         if (document.activeElement === input) {
             const caret = caretIndex(formatted, digitsBefore);
@@ -117,7 +113,5 @@ export class PhoneMask {
  * @param {ParentNode} [root]
  */
 export function initPhoneInputs(root = document) {
-    root.querySelectorAll('[data-js="phone"]').forEach((input) =>
-        new PhoneMask(input).init(),
-    );
+    root.querySelectorAll('[data-js="phone"]').forEach((input) => new PhoneMask(input).init());
 }
