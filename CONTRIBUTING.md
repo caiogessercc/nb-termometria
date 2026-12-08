@@ -2,7 +2,7 @@
 
 Este guia explica o fluxo de trabalho do repositório: como criar uma branch, fazer commits, abrir um Pull Request, revisar o próprio trabalho e juntar as mudanças na `main`.
 
-O projeto nasceu como trabalho acadêmico e hoje é mantido como laboratório de estudo e prática. O fluxo é o de um time profissional, mesmo com uma pessoa só: branches curtas, Pull Requests pequenos e revisão antes de cada merge.
+O projeto começou em um trabalho acadêmico e continua nesse meio, com outro foco. Mesmo com uma pessoa só, o fluxo tenta seguir o de um projeto real: branches curtas, PRs pequenos e revisão antes do merge.
 
 ## Terminologia
 
