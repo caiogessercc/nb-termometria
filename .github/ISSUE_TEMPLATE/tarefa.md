@@ -2,9 +2,8 @@
 name: Tarefa
 about: Trabalho planejado, como página, funcionalidade ou ajuste do site
 title: "[Tarefa]"
-labels: 'tipo: tarefa'
-assignees: ''
-
+labels: "tipo: tarefa"
+assignees: ""
 ---
 
 ## O que precisa ser feito
@@ -13,18 +12,22 @@ assignees: ''
 
 ## Por quê
 
-<!-- Qual requisito do PDF ou necessidade do site isso atende? -->
+<!-- Qual problema isso resolve ou qual melhoria traz? -->
 
 ## Arquivos ou páginas envolvidos
 
 <!-- Ex.: index.html, css/components/carousel.css -->
 
+## Tipo de mudança esperado
+
+<!-- feat, fix, perf, a11y, refactor, style, docs, test, ci ou chore. Ajuda a nomear a branch e o título do PR. -->
+
 ## Critérios de pronto
 
-- [ ] 
-- [ ] 
-- [ ] 
+- [ ]
+- [ ]
+- [ ]
 
 ## Dependências ou observações
 
-<!-- Depende de outra tarefa, de uma decisão ou de uma resposta do cliente? -->
+<!-- Depende de outra tarefa ou de uma decisão? -->
