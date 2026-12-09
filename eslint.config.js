@@ -3,7 +3,14 @@ import globals from "globals";
 
 export default [
     {
-        ignores: ["node_modules/", "dist/", "coverage/", "playwright-report/", "test-results/"],
+        ignores: [
+            "node_modules/",
+            "dist/",
+            "coverage/",
+            "playwright-report/",
+            "test-results/",
+            ".lighthouseci/",
+        ],
     },
     js.configs.recommended,
     {
@@ -19,7 +26,7 @@ export default [
         languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: globals.browser },
     },
     {
-        files: ["tests/**/*.js", "*.config.js"],
+        files: ["tests/**/*.js", "e2e/**/*.js", "*.config.js"],
         languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: globals.node },
     },
 ];

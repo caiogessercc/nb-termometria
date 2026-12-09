@@ -1,0 +1,48 @@
+name: E2E
+on:
+    pull_request:
+        branches: [main]
+    push:
+        branches: [main]
+concurrency:
+    group: e2e-${{ github.ref }}
+    cancel-in-progress: true
+permissions:
+    contents: read
+jobs:
+    e2e:
+        name: e2e
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        env:
+            HUSKY: "0"
+        steps:
+            - uses: actions/checkout@v7
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: pnpm
+            - name: Instala as dependências
+              run: pnpm install --frozen-lockfile
+            - name: Instala o Chromium do Playwright
+              run: pnpm exec playwright install --with-deps chromium
+            - name: Testes e2e e de acessibilidade
+              run: pnpm test:e2e
+    lighthouse:
+        name: lighthouse
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        env:
+            HUSKY: "0"
+        steps:
+            - uses: actions/checkout@v7
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: pnpm
+            - name: Instala as dependências
+              run: pnpm install --frozen-lockfile
+            - name: Lighthouse CI
+              run: pnpm lhci
