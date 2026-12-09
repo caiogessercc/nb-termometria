@@ -1,0 +1,23 @@
+{
+    "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+    "bootstrap-sha": "a328575922ac5730bfe6b4739328ee0e07086a9b",
+    "packages": {
+        ".": {
+            "release-type": "node",
+            "include-component-in-tag": false,
+            "changelog-path": "CHANGELOG.md",
+            "changelog-sections": [
+                { "type": "feat", "section": "Funcionalidades" },
+                { "type": "fix", "section": "Correções" },
+                { "type": "a11y", "section": "Acessibilidade" },
+                { "type": "perf", "section": "Desempenho" },
+                { "type": "refactor", "section": "Refatoração" },
+                { "type": "docs", "section": "Documentação" },
+                { "type": "style", "section": "Estilo", "hidden": true },
+                { "type": "test", "section": "Testes", "hidden": true },
+                { "type": "ci", "section": "CI", "hidden": true },
+                { "type": "chore", "section": "Manutenção", "hidden": true }
+            ]
+        }
+    }
+}
