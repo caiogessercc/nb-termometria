@@ -8,11 +8,6 @@ export function isEmpty(value) {
 }
 
 /** @param {unknown} value */
-export function onlyDigits(value) {
-    return String(value ?? "").replace(/\D/g, "");
-}
-
-/** @param {unknown} value */
 export function validateName(value) {
     if (isEmpty(value)) {
         return "Informe seu nome.";
