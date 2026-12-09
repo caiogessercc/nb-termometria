@@ -1,0 +1,57 @@
+@layer components {
+    .field {
+        display: flex;
+        flex-direction: column;
+        margin-block-end: var(--space-4);
+    }
+
+    .field label {
+        margin-block-end: var(--space-1);
+        font-weight: var(--font-weight-bold);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        inline-size: 100%;
+        min-block-size: var(--target-size);
+        padding: var(--space-2) var(--space-3);
+        border: var(--border-width) solid var(--color-border-strong);
+        border-radius: var(--radius-2);
+        background: var(--color-surface);
+        color: var(--color-text);
+        font: inherit;
+        transition: border-color var(--duration-base) var(--easing-standard);
+    }
+
+    .field textarea {
+        min-block-size: 8rem;
+        resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+        border-color: var(--color-primary);
+    }
+
+    .field select:disabled {
+        background: var(--color-surface-alt);
+        color: var(--color-text-muted);
+        cursor: not-allowed;
+    }
+
+    .field [aria-invalid="true"] {
+        border-color: var(--color-danger);
+    }
+
+    .field__error {
+        margin: 0;
+        color: var(--color-danger);
+        font-size: var(--font-size-sm);
+    }
+
+    .field__error:not(:empty) {
+        margin-block-start: var(--space-1);
+    }
+}
