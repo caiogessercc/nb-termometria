@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/caiogessercc/nb-termometria/compare/v1.1.0...v1.1.1) (2026-12-09)
+
+
+### Correções
+
+* **css:** impede a quebra de linha dos números de telefone ([#53](https://github.com/caiogessercc/nb-termometria/issues/53)) ([878c7b9](https://github.com/caiogessercc/nb-termometria/commit/878c7b975ab86fd8bf0676c52df4f62e2ac721d8))
+
 ## [1.1.0](https://github.com/caiogessercc/nb-termometria/compare/v1.0.0...v1.1.0) (2026-12-09)
 
 
