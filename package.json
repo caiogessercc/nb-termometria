@@ -17,7 +17,7 @@
         "lhci": "lhci autorun",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "lint": "pnpm lint:js && pnpm lint:css && pnpm lint:html",
+        "lint": "pnpm lint:js && pnpm lint:css && pnpm lint:html && pnpm knip",
         "lint:js": "eslint .",
         "lint:css": "stylelint \"**/*.css\"",
         "lint:html": "html-validate index.html 404.html agendamento/index.html contato/index.html produtos/index.html sobre/index.html",
