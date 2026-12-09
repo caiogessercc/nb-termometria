@@ -33,7 +33,9 @@
         inline-size: auto;
     }
 
+    /* Sem JS o botão não faz nada: fica escondido e o menu fica sempre visível. */
     .header__toggle {
+        display: none;
         padding-inline: var(--space-3);
         color: var(--color-text);
         background: var(--color-surface);
@@ -42,11 +44,19 @@
     }
 
     .header__nav {
-        display: none;
         flex-basis: 100%;
     }
 
-    .header__toggle[aria-expanded="true"] + .header__nav {
+    /* A classe "js" é posta no <html> por um script no <head>, antes do primeiro paint. */
+    .js .header__toggle {
+        display: revert-layer;
+    }
+
+    .js .header__nav {
+        display: none;
+    }
+
+    .js .header__toggle[aria-expanded="true"] + .header__nav {
         display: block;
     }
 
@@ -77,13 +87,16 @@
     }
 
     @media (min-width: 56.25em) {
-        .header__toggle {
+        .header__nav {
+            flex-basis: auto;
+        }
+
+        .js .header__toggle {
             display: none;
         }
 
-        .header__nav {
+        .js .header__nav {
             display: block;
-            flex-basis: auto;
         }
 
         .header__list {
