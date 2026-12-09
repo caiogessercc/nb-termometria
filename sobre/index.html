@@ -54,6 +54,10 @@
             content="NB Termometria: termometria para silos e armazéns de grãos"
         />
 
+        <script>
+            document.documentElement.classList.add("js");
+        </script>
+
         <link rel="stylesheet" href="/css/base/variables.css" />
         <link rel="stylesheet" href="/css/base/reset.css" />
         <link rel="stylesheet" href="/css/base/global.css" />
@@ -65,10 +69,6 @@
         <link rel="modulepreload" href="/js/pages/layout.js" />
         <link rel="modulepreload" href="/js/utils/dom.js" />
         <link rel="modulepreload" href="/js/components/header.js" />
-        <link rel="modulepreload" href="/js/components/footer.js" />
-        <link rel="modulepreload" href="/js/config/site.js" />
-        <link rel="modulepreload" href="/js/utils/paths.js" />
-        <link rel="modulepreload" href="/js/components/icons.js" />
 
         <script type="application/ld+json">
             {
@@ -129,7 +129,45 @@
     </head>
     <body>
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-        <header class="header" data-js="header"></header>
+        <header class="header" data-js="header">
+            <div class="header__inner container">
+                <a class="header__brand" href="/">
+                    <img
+                        class="header__logo"
+                        src="/img/logo/logo-header.webp"
+                        alt="NB Termometria"
+                        width="450"
+                        height="109"
+                        decoding="async"
+                    />
+                </a>
+                <button
+                    class="header__toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="header-menu"
+                >
+                    Menu
+                </button>
+                <nav class="header__nav" id="header-menu" aria-label="Principal">
+                    <ul class="header__list" role="list">
+                        <li><a class="header__link" href="/">Home</a></li>
+                        <li>
+                            <a class="header__link" href="/sobre/" aria-current="page">Sobre</a>
+                        </li>
+                        <li>
+                            <a class="header__link" href="/produtos/">Produtos</a>
+                        </li>
+                        <li>
+                            <a class="header__link" href="/agendamento/">Agendamento</a>
+                        </li>
+                        <li>
+                            <a class="header__link" href="/contato/">Contato</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
         <main id="conteudo" class="about container">
             <h1 class="about__title">Sobre a NB Termometria</h1>
             <div class="about__grid">
@@ -179,7 +217,264 @@
                 </section>
             </div>
         </main>
-        <footer class="footer" data-js="footer"></footer>
+        <footer class="footer">
+            <div class="footer__inner container">
+                <div class="footer__section">
+                    <h2 class="footer__title">Sobre este site</h2>
+                    <p class="footer__text">
+                        Projeto acadêmico da disciplina Desenvolvimento de Aplicações I (Ciência da
+                        Computação, Unesc). Este não é o site oficial da empresa.
+                    </p>
+                    <a
+                        class="footer__link"
+                        href="https://nbtermometria.com.br/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Visitar o site oficial da empresa<span class="visually-hidden">
+                            (abre em nova aba)</span
+                        ></a
+                    >
+                </div>
+
+                <div class="footer__section">
+                    <h2 class="footer__title">Navegação</h2>
+                    <nav aria-label="Rodapé">
+                        <ul class="footer__list" role="list">
+                            <li><a class="footer__link" href="/">Home</a></li>
+                            <li><a class="footer__link" href="/sobre/">Sobre</a></li>
+                            <li><a class="footer__link" href="/produtos/">Produtos</a></li>
+                            <li><a class="footer__link" href="/agendamento/">Agendamento</a></li>
+                            <li><a class="footer__link" href="/contato/">Contato</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="footer__section">
+                    <h2 class="footer__title">Contato da empresa</h2>
+                    <address class="footer__address">
+                        <span class="footer__line">Avenida Mario Raiter, 2580</span>
+                        <span class="footer__line">Green Park</span>
+                        <span class="footer__line">Sorriso – MT, 78891-180</span>
+                        <ul class="footer__list" role="list">
+                            <li>
+                                Vendas:
+                                <a class="footer__link" href="tel:+5566984675119"
+                                    >(66) 98467-5119</a
+                                >
+                            </li>
+                            <li>
+                                Escritório:
+                                <a class="footer__link" href="tel:+556620132800">(66) 2013-2800</a>
+                            </li>
+                            <li>
+                                E-mail:
+                                <a class="footer__link" href="mailto:vendas@nbtermometria.com.br"
+                                    >vendas@nbtermometria.com.br</a
+                                >
+                            </li>
+                        </ul>
+                    </address>
+                    <ul class="footer__list footer__list--inline" role="list">
+                        <li>
+                            <a
+                                class="footer__link"
+                                href="https://www.instagram.com/nb_termometria_nied_e_cia_ltda"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Instagram<span class="visually-hidden">
+                                    (abre em nova aba)</span
+                                ></a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                class="footer__link"
+                                href="https://www.facebook.com/people/NB-Termometria/pfbid02qWMzsCd9SpKsgHwaoQxaxnfrcjLg335rNbw8VPU5QpsgB3HjymLL738UYYCqJeYcl/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Facebook<span class="visually-hidden"> (abre em nova aba)</span></a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                class="footer__link"
+                                href="https://www.linkedin.com/in/nb-termometria-nied-e-cia-ltda-678828205/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a
+                            >
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer__section">
+                    <h2 class="footer__title">Projeto</h2>
+                    <a
+                        class="footer__link"
+                        href="https://github.com/caiogessercc/nb-termometria"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <svg
+                            class="footer__icon"
+                            aria-hidden="true"
+                            focusable="false"
+                            viewBox="0 0 16 16"
+                        >
+                            <use href="/img/icons/sprite.svg#github"></use>
+                        </svg>
+                        <span>Repositório do projeto</span>
+                        <span class="visually-hidden"> (abre em nova aba)</span>
+                    </a>
+                    <details class="footer__team">
+                        <summary>Equipe do projeto (6)</summary>
+                        <ul class="footer__list footer__team-list" role="list">
+                            <li>
+                                <a
+                                    class="footer__link"
+                                    href="https://github.com/caiogessercc"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <svg
+                                        class="footer__icon"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <use href="/img/icons/sprite.svg#github"></use>
+                                    </svg>
+                                    <span>Caio Gesser Custodio</span>
+                                    <span class="visually-hidden"> (perfil no GitHub)</span>
+                                    <span class="visually-hidden"> (abre em nova aba)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    class="footer__link"
+                                    href="https://github.com/carlos-nied"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <svg
+                                        class="footer__icon"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <use href="/img/icons/sprite.svg#github"></use>
+                                    </svg>
+                                    <span>Carlos Rodolfo Nied</span>
+                                    <span class="visually-hidden"> (perfil no GitHub)</span>
+                                    <span class="visually-hidden"> (abre em nova aba)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    class="footer__link"
+                                    href="https://github.com/duduzera0234"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <svg
+                                        class="footer__icon"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <use href="/img/icons/sprite.svg#github"></use>
+                                    </svg>
+                                    <span>Eduardo Cardoso Cichella</span>
+                                    <span class="visually-hidden"> (perfil no GitHub)</span>
+                                    <span class="visually-hidden"> (abre em nova aba)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    class="footer__link"
+                                    href="https://github.com/igorsbitencourt"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <svg
+                                        class="footer__icon"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <use href="/img/icons/sprite.svg#github"></use>
+                                    </svg>
+                                    <span>Igor de Souza Bitencourt</span>
+                                    <span class="visually-hidden"> (perfil no GitHub)</span>
+                                    <span class="visually-hidden"> (abre em nova aba)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    class="footer__link"
+                                    href="https://github.com/kuraco"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <svg
+                                        class="footer__icon"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <use href="/img/icons/sprite.svg#github"></use>
+                                    </svg>
+                                    <span>Lucas Peruchi</span>
+                                    <span class="visually-hidden"> (perfil no GitHub)</span>
+                                    <span class="visually-hidden"> (abre em nova aba)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    class="footer__link"
+                                    href="https://github.com/SllotayZ"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <svg
+                                        class="footer__icon"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <use href="/img/icons/sprite.svg#github"></use>
+                                    </svg>
+                                    <span>Leonardo Z. M. Damazio</span>
+                                    <span class="visually-hidden"> (perfil no GitHub)</span>
+                                    <span class="visually-hidden"> (abre em nova aba)</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+
+            <div class="footer__legal">
+                <div class="container">
+                    <p class="footer__legal-text">
+                        © 2026 NB Termometria · Projeto acadêmico, Unesc.
+                    </p>
+                    <p class="footer__legal-text">
+                        Nome, marca, logotipo e informações institucionais pertencem à NB
+                        Termometria LTDA ME e são usados neste projeto com autorização da empresa,
+                        formalizada em contrato.
+                    </p>
+                    <p class="footer__legal-text">
+                        Código-fonte, estrutura e design deste site foram criados pela equipe do
+                        projeto como trabalho acadêmico da Unesc.
+                    </p>
+                    <p class="footer__legal-text">
+                        Uso restrito a fins acadêmicos. A reprodução ou o uso comercial do conteúdo
+                        da empresa depende de autorização dela.
+                    </p>
+                </div>
+            </div>
+        </footer>
         <script type="module" src="/js/pages/layout.js"></script>
     </body>
 </html>
