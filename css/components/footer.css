@@ -53,6 +53,10 @@
         min-block-size: var(--target-size);
     }
 
+    .footer__link[href^="tel:"] {
+        white-space: nowrap;
+    }
+
     .footer__icon {
         flex: none;
         inline-size: 1.25em;
