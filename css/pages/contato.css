@@ -67,52 +67,6 @@
         font-size: var(--font-size-sm);
     }
 
-    .contact__form .field {
-        display: flex;
-        flex-direction: column;
-        margin-block-end: var(--space-3);
-    }
-
-    .contact__form .field label {
-        margin-block-end: var(--space-1);
-        font-size: var(--font-size-sm);
-        font-weight: var(--font-weight-bold);
-    }
-
-    .contact__form .field input,
-    .contact__form .field select,
-    .contact__form .field textarea {
-        inline-size: 100%;
-        min-block-size: var(--target-size);
-        padding: var(--space-2) var(--space-3);
-        border: var(--border-width) solid var(--color-border);
-        border-radius: var(--radius-1);
-        background-color: var(--color-surface-alt);
-        transition:
-            border-color var(--duration-base) var(--easing-standard),
-            background-color var(--duration-base) var(--easing-standard);
-    }
-
-    .contact__form .field textarea {
-        min-block-size: 8.5rem;
-        resize: vertical;
-    }
-
-    .contact__form .field input:focus,
-    .contact__form .field select:focus,
-    .contact__form .field textarea:focus {
-        border-color: var(--color-primary);
-        background-color: var(--color-surface);
-    }
-
-    .contact__form .field__error {
-        min-block-size: 1.25em;
-        margin-block-start: var(--space-1);
-        color: var(--color-danger);
-        font-size: var(--font-size-sm);
-        font-weight: var(--font-weight-bold);
-    }
-
     .contact__form .button {
         inline-size: 100%;
     }
