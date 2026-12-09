@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/caiogessercc/nb-termometria/compare/v1.1.1...v1.1.2) (2026-12-09)
+
+
+### Acessibilidade
+
+* entrega header e rodapé no HTML, sem depender de JavaScript ([#55](https://github.com/caiogessercc/nb-termometria/issues/55)) ([ac5ed88](https://github.com/caiogessercc/nb-termometria/commit/ac5ed8868e03d4414d7f4668d95a028474d647d3))
+
 ## [1.1.1](https://github.com/caiogessercc/nb-termometria/compare/v1.1.0...v1.1.1) (2026-12-09)
 
 
