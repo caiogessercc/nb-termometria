@@ -26,6 +26,8 @@ O projeto começou em um trabalho acadêmico e continua nesse meio, com outro fo
 - Nada entra na `main` sem Pull Request: não existe push direto nem `force push`.
 - O único método de merge é **Squash and merge**, e o histórico é linear.
 - Comentários abertos no PR precisam estar resolvidos antes do merge.
+- Os checks `ci` (formatação, lint, testes e validação dos workflows) e `pr-title` (padrão do título) precisam passar, e o resultado do CodeQL não pode ter alertas de severidade alta ou maior.
+- A branch precisa estar atualizada com a `main` antes do merge.
 - Não há aprovação obrigatória: o GitHub não permite que o autor aprove o próprio PR. A revisão é a autorrevisão descrita no passo 7.
 
 ## Fluxo de trabalho
@@ -112,7 +114,7 @@ Antes do merge, revise como se o código fosse de outra pessoa:
 
 1. Abra o **link de prévia** e teste no computador e no celular (ou reduza a janela para 360 px).
 2. Na aba **Files changed**, leia o diff inteiro. Para comentar uma linha, clique no `+` ao lado dela. Quando resolver um comentário, clique em **Resolve conversation**.
-3. Confira que os checks do PR (Cloudflare Pages e, quando existirem, os da CI) estão verdes.
+3. Confira que os checks do PR estão verdes: Cloudflare Pages, `ci`, `pr-title`, CodeQL, `gitleaks`, `audit`, `e2e` e `lighthouse`.
 4. Se achar um problema, **edite na mesma branch**, faça novos commits e rode `git push`. O PR atualiza sozinho. Não abra PR novo.
 
 ### 8. Merge
@@ -127,6 +129,26 @@ git pull
 ```
 
 Para a próxima tarefa, comece de novo do passo 2 com **uma branch nova**. Não reaproveite a branch antiga.
+
+## Versionamento e releases
+
+As versões seguem o [SemVer](https://semver.org/lang/pt-BR/) (`MAJOR.MINOR.PATCH`) e são geradas pelo [release-please](https://github.com/googleapis/release-please) a partir dos **títulos dos PRs**, que viram os commits da `main`.
+
+| Título do PR                       | Efeito na versão                               | Exemplo de versão |
+| ---------------------------------- | ---------------------------------------------- | ----------------- |
+| `feat:`                            | Sobe a **minor**                               | `1.0.0` → `1.1.0` |
+| `fix:`                             | Sobe a **patch**                               | `1.1.0` → `1.1.1` |
+| `feat!:` ou `BREAKING CHANGE:`     | Sobe a **major**                               | `1.1.1` → `2.0.0` |
+| `a11y`, `perf`, `refactor`, `docs` | Não geram versão sozinhos, entram no CHANGELOG | -                 |
+| `style`, `test`, `ci`, `chore`     | Não geram versão e ficam fora do CHANGELOG     | -                 |
+
+Os tipos que não geram versão ficam guardados e entram na próxima versão que um `feat` ou `fix` provocar. Se uma correção de acessibilidade ou de desempenho precisa de uma versão própria, use `fix:` no título.
+
+### Como uma versão é publicada
+
+1. Depois de cada merge na `main`, o workflow **Release** mantém aberto um PR chamado `chore(main): release X.Y.Z`, com o `CHANGELOG.md` e a versão do `package.json` atualizados.
+2. Quando quiser publicar uma versão, faça **Squash and merge** nesse PR. O merge cria a tag `vX.Y.Z` e a página da Release no GitHub.
+3. O **deploy do site é independente**: o Cloudflare publica a cada merge na `main`, com ou sem release.
 
 ## Como revisar o PR de outra pessoa
 
