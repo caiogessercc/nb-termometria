@@ -6,6 +6,12 @@
             "url": [
                 "http://localhost:4173/",
                 "http://localhost:4173/produtos/",
+                "http://localhost:4173/produtos/cabo-pendulo/",
+                "http://localhost:4173/produtos/cabo-sensor-termopar-tipo-k/",
+                "http://localhost:4173/produtos/termometro-digital-td4a/",
+                "http://localhost:4173/produtos/sensor-de-nivel-rotativo/",
+                "http://localhost:4173/produtos/termometria-thermo/",
+                "http://localhost:4173/produtos/caixas-de-tomadas-inteligentes/",
                 "http://localhost:4173/sobre/",
                 "http://localhost:4173/contato/",
                 "http://localhost:4173/agendamento/"
