@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.3](https://github.com/caiogessercc/nb-termometria/compare/v1.1.2...v1.1.3) (2026-12-10)
+
+
+### Refatoração
+
+* migra o site para Astro ([#60](https://github.com/caiogessercc/nb-termometria/issues/60)) ([e746b63](https://github.com/caiogessercc/nb-termometria/commit/e746b6322434b9d6e75e8b3fe174f9bfc6fbe2d9))
+
 ## [1.1.2](https://github.com/caiogessercc/nb-termometria/compare/v1.1.1...v1.1.2) (2026-12-09)
 
 
