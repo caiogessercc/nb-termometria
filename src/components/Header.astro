@@ -30,17 +30,15 @@ const { current } = Astro.props;
         </button>
         <nav class="header__nav" id="header-menu" aria-label="Principal">
             <ul class="header__list" role="list">
-                {NAV_ITEMS.map((item) => (
-                    <li>
-                        <a
-                            class="header__link"
-                            href={item.href}
-                            aria-current={item.key === current ? "page" : undefined}
-                        >
-                            {item.label}
-                        </a>
-                    </li>
-                ))}
+                {NAV_ITEMS.map((item) => <li>
+                    <a
+                        class="header__link"
+                        href={item.href}
+                        aria-current={item.key === current ? "page" : undefined}
+                    >
+                        {item.label}
+                    </a>
+                </li>)}
             </ul>
         </nav>
     </div>

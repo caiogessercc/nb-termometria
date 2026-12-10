@@ -116,8 +116,12 @@ const jsonLd = {
         <meta name="geo.position" content="-12.530466;-55.728754" />
         <meta name="ICBM" content="-12.530466, -55.728754" />
     </Fragment>
-    <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd, null, 4)} />
-
+    <script
+        slot="head"
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd, null, 4)}
+    />
     <main id="conteudo" class="contact container">
         <h1 class="contact__title">Contato</h1>
         <div class="contact__grid">
@@ -131,7 +135,9 @@ const jsonLd = {
                     <dt>Escritório</dt>
                     <dd><a href="tel:+556620132800">(66) 2013-2800</a></dd>
                     <dt>E-mail</dt>
-                    <dd><a href="mailto:vendas@nbtermometria.com.br">vendas@nbtermometria.com.br</a></dd>
+                    <dd>
+                        <a href="mailto:vendas@nbtermometria.com.br">vendas@nbtermometria.com.br</a>
+                    </dd>
                 </dl>
             </section>
             <section class="contact__form" aria-labelledby="contato-form-titulo">
@@ -140,22 +146,49 @@ const jsonLd = {
                 <form data-js="contact-form" novalidate>
                     <div class="field">
                         <label for="nome">Nome *</label>
-                        <input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="nome-erro" />
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            autocomplete="name"
+                            required
+                            aria-describedby="nome-erro"
+                        />
                         <p id="nome-erro" class="field__error" aria-live="polite"></p>
                     </div>
                     <div class="field">
                         <label for="email">E-mail *</label>
-                        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-erro" />
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            required
+                            aria-describedby="email-erro"
+                        />
                         <p id="email-erro" class="field__error" aria-live="polite"></p>
                     </div>
                     <div class="field">
                         <label for="telefone">Telefone com DDD, com ou sem +55 (opcional)</label>
-                        <input type="tel" id="telefone" name="telefone" inputmode="tel" data-js="phone" autocomplete="tel" aria-describedby="telefone-erro" />
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="telefone"
+                            inputmode="tel"
+                            data-js="phone"
+                            autocomplete="tel"
+                            aria-describedby="telefone-erro"
+                        />
                         <p id="telefone-erro" class="field__error" aria-live="polite"></p>
                     </div>
                     <div class="field">
                         <label for="assunto">Assunto *</label>
-                        <select id="assunto" name="assunto" required aria-describedby="assunto-erro">
+                        <select
+                            id="assunto"
+                            name="assunto"
+                            required
+                            aria-describedby="assunto-erro"
+                        >
                             <option value="">Selecione...</option>
                             <option value="duvidas">Dúvidas</option>
                             <option value="sugestoes">Sugestões</option>
@@ -166,7 +199,14 @@ const jsonLd = {
                     </div>
                     <div class="field">
                         <label for="mensagem">Mensagem *</label>
-                        <textarea id="mensagem" name="mensagem" rows="10" maxlength="1000" required aria-describedby="mensagem-erro"></textarea>
+                        <textarea
+                            id="mensagem"
+                            name="mensagem"
+                            rows="10"
+                            maxlength="1000"
+                            required
+                            aria-describedby="mensagem-erro"
+                        ></textarea>
                         <p id="mensagem-erro" class="field__error" aria-live="polite"></p>
                     </div>
                     <button type="submit" class="button button--primary">Enviar</button>

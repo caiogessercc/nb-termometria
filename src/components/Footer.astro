@@ -46,13 +46,11 @@ const TEAM = [
             <h2 class="footer__title">Navegação</h2>
             <nav aria-label="Rodapé">
                 <ul class="footer__list" role="list">
-                    {NAV_ITEMS.map((item) => (
-                        <li>
-                            <a class="footer__link" href={item.href}>
-                                {item.label}
-                            </a>
-                        </li>
-                    ))}
+                    {NAV_ITEMS.map((item) => <li>
+                        <a class="footer__link" href={item.href}>
+                            {item.label}
+                        </a>
+                    </li>)}
                 </ul>
             </nav>
         </div>
@@ -66,15 +64,11 @@ const TEAM = [
                 <ul class="footer__list" role="list">
                     <li>
                         Vendas:
-                        <a class="footer__link" href="tel:+5566984675119">
-                            (66) 98467-5119
-                        </a>
+                        <a class="footer__link" href="tel:+5566984675119"> (66) 98467-5119 </a>
                     </li>
                     <li>
                         Escritório:
-                        <a class="footer__link" href="tel:+556620132800">
-                            (66) 2013-2800
-                        </a>
+                        <a class="footer__link" href="tel:+556620132800"> (66) 2013-2800 </a>
                     </li>
                     <li>
                         E-mail:
@@ -85,19 +79,17 @@ const TEAM = [
                 </ul>
             </address>
             <ul class="footer__list footer__list--inline" role="list">
-                {SOCIAL_LINKS.map((link) => (
-                    <li>
-                        <a
-                            class="footer__link"
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {link.name}
-                            <span class="visually-hidden"> (abre em nova aba)</span>
-                        </a>
-                    </li>
-                ))}
+                {SOCIAL_LINKS.map((link) => <li>
+                    <a
+                        class="footer__link"
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {link.name}
+                        <span class="visually-hidden"> (abre em nova aba)</span>
+                    </a>
+                </li>)}
             </ul>
         </div>
 
@@ -118,28 +110,26 @@ const TEAM = [
             <details class="footer__team">
                 <summary>Equipe do projeto ({TEAM.length})</summary>
                 <ul class="footer__list footer__team-list" role="list">
-                    {TEAM.map((member) => (
-                        <li>
-                            <a
-                                class="footer__link"
-                                href={member.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                    {TEAM.map((member) => <li>
+                        <a
+                            class="footer__link"
+                            href={member.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <svg
+                                class="footer__icon"
+                                aria-hidden="true"
+                                focusable="false"
+                                viewBox="0 0 16 16"
                             >
-                                <svg
-                                    class="footer__icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                    viewBox="0 0 16 16"
-                                >
-                                    <use href="/img/icons/sprite.svg#github" />
-                                </svg>
-                                <span>{member.name}</span>
-                                <span class="visually-hidden"> (perfil no GitHub)</span>
-                                <span class="visually-hidden"> (abre em nova aba)</span>
-                            </a>
-                        </li>
-                    ))}
+                                <use href="/img/icons/sprite.svg#github" />
+                            </svg>
+                            <span>{member.name}</span>
+                            <span class="visually-hidden"> (perfil no GitHub)</span>
+                            <span class="visually-hidden"> (abre em nova aba)</span>
+                        </a>
+                    </li>)}
                 </ul>
             </details>
         </div>

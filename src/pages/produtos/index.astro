@@ -79,7 +79,6 @@ const jsonLd = {
         type="application/ld+json"
         set:html={JSON.stringify(jsonLd, null, 4)}
     />
-
     <main id="conteudo" class="products container">
         <h1 class="products__title">Produtos de termometria para silos</h1>
         <p class="products__intro">Conheça nossos equipamentos para silos e armazéns de grãos.</p>
@@ -99,35 +98,31 @@ const jsonLd = {
                 <span aria-hidden="true">&#10094;</span>
             </button>
             <div class="products__track" data-js="carousel-track">
-                {
-                    PRODUCTS.map((product, index) => (
-                        <article
-                            class="product"
-                            aria-roledescription="slide"
-                            aria-label={`${index + 1} de ${PRODUCTS.length}`}
-                        >
-                            <img
-                                class="product__image"
-                                width="480"
-                                height="600"
-                                src={`/img/produtos/${product.image}`}
-                                fetchpriority={index === 0 ? "high" : undefined}
-                                alt=""
-                                loading={index === 0 ? undefined : "lazy"}
-                                decoding={index === 0 ? undefined : "async"}
-                            />
-                            <h2 class="product__title">{product.name}</h2>
-                            <p class="product__text">{product.summary}</p>
-                            <a
-                                class="product__action button button--secondary"
-                                href={`/produtos/${product.slug}/`}
-                            >
-                                Ver produto
-                                <span class="visually-hidden">{product.name}</span>
-                            </a>
-                        </article>
-                    ))
-                }
+                {PRODUCTS.map((product, index) => <article
+                    class="product"
+                    aria-roledescription="slide"
+                    aria-label={`${index + 1} de ${PRODUCTS.length}`}
+                >
+                    <img
+                        class="product__image"
+                        width="480"
+                        height="600"
+                        src={`/img/produtos/${product.image}`}
+                        fetchpriority={index === 0 ? "high" : undefined}
+                        alt=""
+                        loading={index === 0 ? undefined : "lazy"}
+                        decoding={index === 0 ? undefined : "async"}
+                    />
+                    <h2 class="product__title">{product.name}</h2>
+                    <p class="product__text">{product.summary}</p>
+                    <a
+                        class="product__action button button--secondary"
+                        href={`/produtos/${product.slug}/`}
+                    >
+                        Ver produto
+                        <span class="visually-hidden">{product.name}</span>
+                    </a>
+                </article>)}
             </div>
             <button
                 type="button"

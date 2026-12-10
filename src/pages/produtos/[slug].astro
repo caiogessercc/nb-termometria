@@ -49,8 +49,12 @@ const jsonLd = {
     ogDescription={pitch}
     styles={["/css/components/buttons.css", "/css/pages/produto.css"]}
 >
-    <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd, null, 4)} />
-
+    <script
+        slot="head"
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd, null, 4)}
+    />
     <main id="conteudo" class="product-page container">
         <nav class="product-page__breadcrumb" aria-label="Você está em">
             <a href="/">Home</a> / <a href="/produtos/">Produtos</a> /
