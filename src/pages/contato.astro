@@ -1,0 +1,218 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const title = "Contato | NB Termometria em Sorriso, MT";
+const description =
+    "Fale com a NB Termometria: vendas (66) 98467-5119, escritório (66) 2013-2800 e vendas@nbtermometria.com.br. Avenida Mario Raiter, 2580, Sorriso, MT.";
+
+const url = (path: string) => new URL(path, Astro.site).href;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "LocalBusiness",
+            "@id": url("/#organization"),
+            name: "NB Termometria",
+            legalName: "NB Termometria LTDA ME",
+            url: url("/"),
+            logo: url("/img/logo/logo.png"),
+            image: url("/img/og/og-default.jpg"),
+            foundingDate: "2010-06-07",
+            telephone: "+55-66-2013-2800",
+            email: "vendas@nbtermometria.com.br",
+            address: {
+                "@type": "PostalAddress",
+                streetAddress: "Avenida Mario Raiter, 2580, Green Park",
+                addressLocality: "Sorriso",
+                addressRegion: "MT",
+                postalCode: "78891-180",
+                addressCountry: "BR",
+            },
+            geo: {
+                "@type": "GeoCoordinates",
+                latitude: -12.5304663934198,
+                longitude: -55.728753780631834,
+            },
+            contactPoint: [
+                {
+                    "@type": "ContactPoint",
+                    contactType: "sales",
+                    telephone: "+55-66-98467-5119",
+                    email: "vendas@nbtermometria.com.br",
+                    availableLanguage: "pt-BR",
+                },
+                {
+                    "@type": "ContactPoint",
+                    contactType: "customer service",
+                    telephone: "+55-66-2013-2800",
+                    availableLanguage: "pt-BR",
+                },
+            ],
+            sameAs: [
+                "https://nbtermometria.com.br/",
+                "https://www.instagram.com/nb_termometria_nied_e_cia_ltda",
+                "https://www.facebook.com/people/NB-Termometria/pfbid02qWMzsCd9SpKsgHwaoQxaxnfrcjLg335rNbw8VPU5QpsgB3HjymLL738UYYCqJeYcl/",
+                "https://www.linkedin.com/in/nb-termometria-nied-e-cia-ltda-678828205/",
+            ],
+        },
+        {
+            "@type": "WebSite",
+            "@id": url("/#website"),
+            url: url("/"),
+            name: "NB Termometria",
+            inLanguage: "pt-BR",
+        },
+        {
+            "@type": "ContactPage",
+            "@id": url("/contato/#webpage"),
+            url: url("/contato/"),
+            name: "Contato",
+            inLanguage: "pt-BR",
+            isPartOf: { "@id": url("/#website") },
+            about: { "@id": url("/#organization") },
+            breadcrumb: { "@id": url("/contato/#breadcrumb") },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": url("/contato/#breadcrumb"),
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: url("/") },
+                { "@type": "ListItem", position: 2, name: "Contato", item: url("/contato/") },
+            ],
+        },
+    ],
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    path="/contato/"
+    current="contato"
+    styles={[
+        "/css/components/buttons.css",
+        "/css/components/field.css",
+        "/css/components/dialog.css",
+        "/css/pages/contato.css",
+    ]}
+    preload={[
+        "/js/config/site.js",
+        "/js/pages/phone-mask.js",
+        "/js/components/phone-input.js",
+        "/js/utils/phone.js",
+        "/js/pages/contato.js",
+        "/js/utils/validators.js",
+        "/js/booking/field-rules.js",
+        "/js/pages/contato-dialog.js",
+        "/js/components/official-site-dialog.js",
+        "/js/components/dialog.js",
+    ]}
+    scripts={["/js/pages/phone-mask.js", "/js/pages/contato.js", "/js/pages/contato-dialog.js"]}
+>
+    <Fragment slot="meta">
+        <meta name="geo.region" content="BR-MT" />
+        <meta name="geo.placename" content="Sorriso" />
+        <meta name="geo.position" content="-12.530466;-55.728754" />
+        <meta name="ICBM" content="-12.530466, -55.728754" />
+    </Fragment>
+    <script
+        slot="head"
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd, null, 4)}
+    />
+    <main id="conteudo" class="contact container">
+        <h1 class="contact__title">Contato</h1>
+        <div class="contact__grid">
+            <section class="contact__info" aria-labelledby="contato-info-titulo">
+                <h2 id="contato-info-titulo">Informações</h2>
+                <dl class="contact__list">
+                    <dt>Horário de funcionamento</dt>
+                    <dd>Segunda a sexta, das 07h às 11h e das 13h às 17h</dd>
+                    <dt>Vendas</dt>
+                    <dd><a href="tel:+5566984675119">(66) 98467-5119</a></dd>
+                    <dt>Escritório</dt>
+                    <dd><a href="tel:+556620132800">(66) 2013-2800</a></dd>
+                    <dt>E-mail</dt>
+                    <dd>
+                        <a href="mailto:vendas@nbtermometria.com.br">vendas@nbtermometria.com.br</a>
+                    </dd>
+                </dl>
+            </section>
+            <section class="contact__form" aria-labelledby="contato-form-titulo">
+                <h2 id="contato-form-titulo">Entre em contato</h2>
+                <p>Campos marcados com * são obrigatórios.</p>
+                <form data-js="contact-form" novalidate>
+                    <div class="field">
+                        <label for="nome">Nome *</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            autocomplete="name"
+                            required
+                            aria-describedby="nome-erro"
+                        />
+                        <p id="nome-erro" class="field__error" aria-live="polite"></p>
+                    </div>
+                    <div class="field">
+                        <label for="email">E-mail *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            required
+                            aria-describedby="email-erro"
+                        />
+                        <p id="email-erro" class="field__error" aria-live="polite"></p>
+                    </div>
+                    <div class="field">
+                        <label for="telefone">Telefone com DDD, com ou sem +55 (opcional)</label>
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="telefone"
+                            inputmode="tel"
+                            data-js="phone"
+                            autocomplete="tel"
+                            aria-describedby="telefone-erro"
+                        />
+                        <p id="telefone-erro" class="field__error" aria-live="polite"></p>
+                    </div>
+                    <div class="field">
+                        <label for="assunto">Assunto *</label>
+                        <select
+                            id="assunto"
+                            name="assunto"
+                            required
+                            aria-describedby="assunto-erro"
+                        >
+                            <option value="">Selecione...</option>
+                            <option value="duvidas">Dúvidas</option>
+                            <option value="sugestoes">Sugestões</option>
+                            <option value="reclamacoes">Reclamações</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                        <p id="assunto-erro" class="field__error" aria-live="polite"></p>
+                    </div>
+                    <div class="field">
+                        <label for="mensagem">Mensagem *</label>
+                        <textarea
+                            id="mensagem"
+                            name="mensagem"
+                            rows="10"
+                            maxlength="1000"
+                            required
+                            aria-describedby="mensagem-erro"
+                        ></textarea>
+                        <p id="mensagem-erro" class="field__error" aria-live="polite"></p>
+                    </div>
+                    <button type="submit" class="button button--primary">Enviar</button>
+                    <p data-js="message" role="status"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+</Layout>

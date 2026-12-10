@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+    title="Página não encontrada | NB Termometria"
+    description="A página que você procurou não existe ou foi movida. Volte para a Home ou conheça os produtos da NB Termometria."
+    styles={["/css/components/buttons.css", "/css/pages/404.css"]}
+>
+    <main id="conteudo" class="not-found container">
+        <section class="not-found__panel" aria-labelledby="erro-titulo">
+            <p class="not-found__code" aria-hidden="true">404</p>
+            <h1 id="erro-titulo">Página não encontrada</h1>
+            <p class="not-found__text">
+                O endereço que você tentou abrir não existe ou foi movido. Confira se ele está
+                correto ou escolha um dos caminhos abaixo.
+            </p>
+            <div class="not-found__actions">
+                <a class="button button--primary" href="/"> Voltar para a Home </a>
+                <a class="button button--secondary" href="/produtos/"> Ver produtos </a>
+                <a class="button button--secondary" href="/contato/"> Falar com a gente </a>
+            </div>
+        </section>
+    </main>
+</Layout>

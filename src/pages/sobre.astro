@@ -1,0 +1,115 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const title = "Sobre a NB Termometria | Desde 2010 em Sorriso, MT";
+const description =
+    "Conheça a história da NB Termometria, fundada em 2010 em Sorriso (MT), com instalação e assistência técnica em sistemas de termometria para silos e armazéns.";
+
+const site = new URL("/", Astro.site).href;
+const pageUrl = `${site}sobre/`;
+const organizationId = `${site}#organization`;
+const websiteId = `${site}#website`;
+const breadcrumbId = `${pageUrl}#breadcrumb`;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": organizationId,
+            name: "NB Termometria",
+            legalName: "NB Termometria LTDA ME",
+            url: site,
+            foundingDate: "2010-06-07",
+        },
+        {
+            "@type": "WebSite",
+            "@id": websiteId,
+            url: site,
+            name: "NB Termometria",
+            inLanguage: "pt-BR",
+        },
+        {
+            "@type": "AboutPage",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: "Sobre a NB Termometria",
+            inLanguage: "pt-BR",
+            isPartOf: { "@id": websiteId },
+            about: { "@id": organizationId },
+            breadcrumb: { "@id": breadcrumbId },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": breadcrumbId,
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: site },
+                { "@type": "ListItem", position: 2, name: "Sobre", item: pageUrl },
+            ],
+        },
+    ],
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    path="/sobre/"
+    current="sobre"
+    styles={["/css/components/buttons.css", "/css/pages/sobre.css"]}
+>
+    <script
+        slot="head"
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd, null, 4)}
+    />
+    <main id="conteudo" class="about container">
+        <h1 class="about__title">Sobre a NB Termometria</h1>
+        <div class="about__grid">
+            <section class="about__card" aria-labelledby="sobre-historia">
+                <h2 id="sobre-historia">Nossa história</h2>
+                <p>
+                    A NB Termometria foi fundada em
+                    <time datetime="2010-06-07">07 de junho de 2010</time>, prestando serviços de
+                    instalação e assistência técnica em sistemas de termometria portáteis e central
+                    para silos e armazéns. Em <time datetime="2018-07-24">24 de julho de 2018</time
+                    >, foi fundada a Nied e Cia Ltda, com o objetivo de fornecer equipamentos e
+                    peças de reposição em sistemas de termometria. Atualmente, a NB Termometria e a
+                    Nied e Cia Ltda vêm se consolidando nos estados de Mato Grosso e Mato Grosso do
+                    Sul, buscando expandir para os demais estados do país.
+                </p>
+                <p>
+                    A Nied e Cia Ltda possui hoje sua própria linha de equipamentos de termometria
+                    portátil e central, além de termômetro digital para secador.
+                </p>
+            </section>
+            <section class="about__card" aria-labelledby="sobre-linha">
+                <h2 id="sobre-linha">Linha do tempo</h2>
+                <ol class="timeline">
+                    <li class="timeline__item">
+                        <time datetime="2010-06-07">07 de junho de 2010</time>
+                        <p>
+                            Fundação da NB Termometria, com instalação e assistência técnica em
+                            termometria.
+                        </p>
+                    </li>
+                    <li class="timeline__item">
+                        <time datetime="2018-07-24">24 de julho de 2018</time>
+                        <p>
+                            Fundação da Nied e Cia Ltda, para fornecer equipamentos e peças de
+                            reposição.
+                        </p>
+                    </li>
+                    <li class="timeline__item">
+                        <span class="timeline__label">Hoje</span>
+                        <p>
+                            Atuação em Mato Grosso e Mato Grosso do Sul, com linha própria de
+                            equipamentos.
+                        </p>
+                    </li>
+                </ol>
+            </section>
+        </div>
+    </main>
+</Layout>

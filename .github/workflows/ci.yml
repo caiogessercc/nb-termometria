@@ -28,6 +28,10 @@ jobs:
               run: pnpm install --frozen-lockfile
             - name: Formatação
               run: pnpm format:check
+            - name: Verifica tipos e componentes Astro
+              run: pnpm check
+            - name: Build
+              run: pnpm build
             - name: Lint
               run: pnpm lint
             - name: Testes e cobertura

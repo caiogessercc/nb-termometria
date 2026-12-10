@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { getPageSize, getScrollEdges } from "../js/components/carousel.js";
+import { getPageSize, getScrollEdges } from "../public/js/components/carousel.js";
 
 test("getScrollEdges reconhece começo, meio e fim", () => {
     const base = { scrollWidth: 1000, clientWidth: 400 };

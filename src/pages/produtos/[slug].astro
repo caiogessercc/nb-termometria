@@ -1,0 +1,83 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import { PRODUCTS } from "../../data/products";
+
+export function getStaticPaths() {
+    return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { product } = Astro.props as Props;
+const { slug, name, summary, image } = product;
+
+const url = (path: string) => new URL(path, Astro.site).href;
+const pagePath = `/produtos/${slug}/`;
+const pitch = `${name}: ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`;
+
+const title = `${name} | NB Termometria`;
+const description = `${pitch} Termometria para silos e armazéns de grãos.`;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Product",
+            "@id": url(`${pagePath}#produto`),
+            name,
+            description: summary,
+            image: url(`/img/produtos/${image}`),
+            brand: { "@type": "Brand", name: "NB Termometria" },
+        },
+        {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: url("/") },
+                { "@type": "ListItem", position: 2, name: "Produtos", item: url("/produtos/") },
+                { "@type": "ListItem", position: 3, name, item: url(pagePath) },
+            ],
+        },
+    ],
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    path={pagePath}
+    ogDescription={pitch}
+    styles={["/css/components/buttons.css", "/css/pages/produto.css"]}
+>
+    <script
+        slot="head"
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd, null, 4)}
+    />
+    <main id="conteudo" class="product-page container">
+        <nav class="product-page__breadcrumb" aria-label="Você está em">
+            <a href="/">Home</a> / <a href="/produtos/">Produtos</a> /
+            <span aria-current="page">{name}</span>
+        </nav>
+        <div class="product-page__layout">
+            <img
+                class="product-page__image"
+                width="480"
+                height="600"
+                src={`/img/produtos/${image}`}
+                alt={name}
+                fetchpriority="high"
+            />
+            <div class="product-page__content">
+                <h1>{name}</h1>
+                <p>{summary}</p>
+                <p>Para detalhes técnicos e condições comerciais, solicite um orçamento.</p>
+                <div class="product-page__actions">
+                    <a class="button" href="/agendamento/">Solicitar orçamento</a>
+                    <a class="button button--secondary" href="/produtos/">Voltar aos produtos</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</Layout>

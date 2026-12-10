@@ -1,0 +1,155 @@
+---
+import { NAV_ITEMS } from "../data/navigation";
+
+const SOCIAL_LINKS = [
+    { name: "Instagram", href: "https://www.instagram.com/nb_termometria_nied_e_cia_ltda" },
+    {
+        name: "Facebook",
+        href: "https://www.facebook.com/people/NB-Termometria/pfbid02qWMzsCd9SpKsgHwaoQxaxnfrcjLg335rNbw8VPU5QpsgB3HjymLL738UYYCqJeYcl/",
+    },
+    {
+        name: "LinkedIn",
+        href: "https://www.linkedin.com/in/nb-termometria-nied-e-cia-ltda-678828205/",
+    },
+];
+
+const TEAM = [
+    { name: "Caio Gesser Custodio", href: "https://github.com/caiogessercc" },
+    { name: "Carlos Rodolfo Nied", href: "https://github.com/carlos-nied" },
+    { name: "Eduardo Cardoso Cichella", href: "https://github.com/duduzera0234" },
+    { name: "Igor de Souza Bitencourt", href: "https://github.com/igorsbitencourt" },
+    { name: "Lucas Peruchi", href: "https://github.com/kuraco" },
+    { name: "Leonardo Z. M. Damazio", href: "https://github.com/SllotayZ" },
+];
+---
+
+<footer class="footer">
+    <div class="footer__inner container">
+        <div class="footer__section">
+            <h2 class="footer__title">Sobre este site</h2>
+            <p class="footer__text">
+                Projeto acadêmico da disciplina Desenvolvimento de Aplicações I (Ciência da
+                Computação, Unesc). Este não é o site oficial da empresa.
+            </p>
+            <a
+                class="footer__link"
+                href="https://nbtermometria.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Visitar o site oficial da empresa
+                <span class="visually-hidden">(abre em nova aba)</span>
+            </a>
+        </div>
+
+        <div class="footer__section">
+            <h2 class="footer__title">Navegação</h2>
+            <nav aria-label="Rodapé">
+                <ul class="footer__list" role="list">
+                    {NAV_ITEMS.map((item) => <li>
+                        <a class="footer__link" href={item.href}>
+                            {item.label}
+                        </a>
+                    </li>)}
+                </ul>
+            </nav>
+        </div>
+
+        <div class="footer__section">
+            <h2 class="footer__title">Contato da empresa</h2>
+            <address class="footer__address">
+                <span class="footer__line">Avenida Mario Raiter, 2580</span>
+                <span class="footer__line">Green Park</span>
+                <span class="footer__line">Sorriso – MT, 78891-180</span>
+                <ul class="footer__list" role="list">
+                    <li>
+                        Vendas:
+                        <a class="footer__link" href="tel:+5566984675119"> (66) 98467-5119 </a>
+                    </li>
+                    <li>
+                        Escritório:
+                        <a class="footer__link" href="tel:+556620132800"> (66) 2013-2800 </a>
+                    </li>
+                    <li>
+                        E-mail:
+                        <a class="footer__link" href="mailto:vendas@nbtermometria.com.br">
+                            vendas@nbtermometria.com.br
+                        </a>
+                    </li>
+                </ul>
+            </address>
+            <ul class="footer__list footer__list--inline" role="list">
+                {SOCIAL_LINKS.map((link) => <li>
+                    <a
+                        class="footer__link"
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {link.name}
+                        <span class="visually-hidden"> (abre em nova aba)</span>
+                    </a>
+                </li>)}
+            </ul>
+        </div>
+
+        <div class="footer__section">
+            <h2 class="footer__title">Projeto</h2>
+            <a
+                class="footer__link"
+                href="https://github.com/caiogessercc/nb-termometria"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <svg class="footer__icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+                    <use href="/img/icons/sprite.svg#github"></use>
+                </svg>
+                <span>Repositório do projeto</span>
+                <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+            <details class="footer__team">
+                <summary>Equipe do projeto ({TEAM.length})</summary>
+                <ul class="footer__list footer__team-list" role="list">
+                    {TEAM.map((member) => <li>
+                        <a
+                            class="footer__link"
+                            href={member.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <svg
+                                class="footer__icon"
+                                aria-hidden="true"
+                                focusable="false"
+                                viewBox="0 0 16 16"
+                            >
+                                <use href="/img/icons/sprite.svg#github" />
+                            </svg>
+                            <span>{member.name}</span>
+                            <span class="visually-hidden"> (perfil no GitHub)</span>
+                            <span class="visually-hidden"> (abre em nova aba)</span>
+                        </a>
+                    </li>)}
+                </ul>
+            </details>
+        </div>
+    </div>
+
+    <div class="footer__legal">
+        <div class="container">
+            <p class="footer__legal-text">© 2026 NB Termometria · Projeto acadêmico, Unesc.</p>
+            <p class="footer__legal-text">
+                Nome, marca, logotipo e informações institucionais pertencem à NB Termometria LTDA
+                ME e são usados neste projeto com autorização da empresa, formalizada em contrato.
+            </p>
+            <p class="footer__legal-text">
+                Código-fonte, estrutura e design deste site foram criados pela equipe do projeto
+                como trabalho acadêmico da Unesc.
+            </p>
+            <p class="footer__legal-text">
+                Uso restrito a fins acadêmicos. A reprodução ou o uso comercial do conteúdo da
+                empresa depende de autorização dela.
+            </p>
+        </div>
+    </div>
+</footer>

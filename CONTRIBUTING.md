@@ -74,7 +74,7 @@ git diff
 ### 4. Faça o commit
 
 ```bash
-git add arquivo1.html css/main.css
+git add src/pages/sobre.astro public/css/pages/sobre.css
 git commit -m "feat: cria estrutura da página Sobre"
 ```
 

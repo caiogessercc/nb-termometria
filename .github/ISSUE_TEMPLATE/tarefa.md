@@ -16,7 +16,7 @@ assignees: ""
 
 ## Arquivos ou páginas envolvidos
 
-<!-- Ex.: index.html, css/components/carousel.css -->
+<!-- Ex.: src/pages/index.astro, public/css/components/carousel.css -->
 
 ## Tipo de mudança esperado
 

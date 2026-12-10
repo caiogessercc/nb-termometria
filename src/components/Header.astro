@@ -1,0 +1,45 @@
+---
+import { NAV_ITEMS, type PageKey } from "../data/navigation";
+
+interface Props {
+    current?: PageKey;
+}
+
+const { current } = Astro.props;
+---
+
+<header class="header" data-js="header">
+    <div class="header__inner container">
+        <a class="header__brand" href="/">
+            <img
+                class="header__logo"
+                src="/img/logo/logo-header.webp"
+                alt="NB Termometria"
+                width="450"
+                height="109"
+                decoding="async"
+            />
+        </a>
+        <button
+            class="header__toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="header-menu"
+        >
+            Menu
+        </button>
+        <nav class="header__nav" id="header-menu" aria-label="Principal">
+            <ul class="header__list" role="list">
+                {NAV_ITEMS.map((item) => <li>
+                    <a
+                        class="header__link"
+                        href={item.href}
+                        aria-current={item.key === current ? "page" : undefined}
+                    >
+                        {item.label}
+                    </a>
+                </li>)}
+            </ul>
+        </nav>
+    </div>
+</header>
