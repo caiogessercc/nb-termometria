@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.4](https://github.com/caiogessercc/nb-termometria/compare/v1.1.3...v1.1.4) (2026-12-10)
+
+
+### Documentação
+
+* atualiza o README para a estrutura do Astro ([#62](https://github.com/caiogessercc/nb-termometria/issues/62)) ([349908b](https://github.com/caiogessercc/nb-termometria/commit/349908be55c0ae24ca288e79fe05d46db54902d5))
+
 ## [1.1.3](https://github.com/caiogessercc/nb-termometria/compare/v1.1.2...v1.1.3) (2026-12-10)
 
 
