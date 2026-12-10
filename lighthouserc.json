@@ -2,7 +2,7 @@
     "ci": {
         "collect": {
             "startServerCommand": "pnpm serve",
-            "startServerReadyPattern": "Available on",
+            "startServerReadyPattern": "localhost:4173",
             "url": [
                 "http://localhost:4173/",
                 "http://localhost:4173/produtos/",
