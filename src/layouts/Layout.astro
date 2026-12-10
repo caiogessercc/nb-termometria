@@ -6,7 +6,7 @@ import type { PageKey } from "../data/navigation";
 interface Props {
     title: string;
     description: string;
-    path: string;
+    path?: string;
     current?: PageKey;
     ogTitle?: string;
     ogDescription?: string;
@@ -31,7 +31,7 @@ const {
     scripts = [],
 } = Astro.props;
 
-const canonical = new URL(path, Astro.site).href;
+const canonical = path ? new URL(path, Astro.site).href : undefined;
 const ogImageUrl = new URL(ogImage, Astro.site).href;
 
 const BASE_STYLES = [
@@ -53,7 +53,7 @@ const BASE_PRELOAD = ["/js/pages/layout.js", "/js/utils/dom.js", "/js/components
         <title>{title}</title>
         <meta name="author" content="Equipe NB Termometria" />
         <meta name="description" content={description} />
-        <link rel="canonical" href={canonical} />
+        {canonical && <link rel="canonical" href={canonical} />}
         <meta name="robots" content="noindex, nofollow" />
         <meta name="theme-color" content="#0b3d6b" />
         <slot name="meta" />
@@ -62,46 +62,44 @@ const BASE_PRELOAD = ["/js/pages/layout.js", "/js/utils/dom.js", "/js/components
         <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
 
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="pt_BR" />
-        <meta property="og:site_name" content="NB Termometria (projeto acadêmico)" />
-        <meta property="og:title" content={ogTitle} />
-        <meta property="og:description" content={ogDescription} />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:image" content={ogImageUrl} />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={ogImageAlt} />
+        {
+            canonical && (
+                <>
+                    <meta property="og:type" content="website" />
+                    <meta property="og:locale" content="pt_BR" />
+                    <meta property="og:site_name" content="NB Termometria (projeto acadêmico)" />
+                    <meta property="og:title" content={ogTitle} />
+                    <meta property="og:description" content={ogDescription} />
+                    <meta property="og:url" content={canonical} />
+                    <meta property="og:image" content={ogImageUrl} />
+                    <meta property="og:image:type" content="image/jpeg" />
+                    <meta property="og:image:width" content="1200" />
+                    <meta property="og:image:height" content="630" />
+                    <meta property="og:image:alt" content={ogImageAlt} />
 
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={ogTitle} />
-        <meta name="twitter:description" content={ogDescription} />
-        <meta name="twitter:image" content={ogImageUrl} />
-        <meta name="twitter:image:alt" content={ogImageAlt} />
+                    <meta name="twitter:card" content="summary_large_image" />
+                    <meta name="twitter:title" content={ogTitle} />
+                    <meta name="twitter:description" content={ogDescription} />
+                    <meta name="twitter:image" content={ogImageUrl} />
+                    <meta name="twitter:image:alt" content={ogImageAlt} />
+                </>
+            )
+        }
 
         <script is:inline>
             document.documentElement.classList.add("js");
         </script>
 
-        {[...BASE_STYLES, ...styles].map((href) => (
-            <link rel="stylesheet" href={href} />
-        ))}
-        {[...BASE_PRELOAD, ...preload].map((href) => (
-            <link rel="modulepreload" href={href} />
-        ))}
+        {[...BASE_STYLES, ...styles].map((href) => <link rel="stylesheet" href={href} />)}
+        {[...BASE_PRELOAD, ...preload].map((href) => <link rel="modulepreload" href={href} />)}
         <slot name="head" />
     </head>
     <body>
-        <a class="skip-link" href="#conteudo">
-            Pular para o conteúdo
-        </a>
+        <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
         <Header current={current} />
         <slot />
         <Footer />
         <script is:inline type="module" src="/js/pages/layout.js"></script>
-        {scripts.map((src) => (
-            <script is:inline type="module" src={src} />
-        ))}
+        {scripts.map((src) => <script is:inline type="module" src={src} />)}
     </body>
 </html>
