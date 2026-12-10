@@ -7,5 +7,15 @@
     "trailingComma": "all",
     "endOfLine": "lf",
     "htmlWhitespaceSensitivity": "css",
-    "bracketSameLine": false
+    "bracketSameLine": false,
+    "plugins": ["prettier-plugin-astro"],
+    "overrides": [
+        {
+            "files": "*.astro",
+            "options": {
+                "parser": "astro",
+                "astroCompressHTML": "none"
+            }
+        }
+    ]
 }
