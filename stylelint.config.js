@@ -37,7 +37,7 @@ export default {
     },
     overrides: [
         {
-            files: ["css/base/variables.css"],
+            files: ["public/css/base/variables.css"],
             rules: { "scale-unlimited/declaration-strict-value": null },
         },
     ],

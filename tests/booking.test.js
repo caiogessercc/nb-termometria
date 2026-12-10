@@ -1,11 +1,11 @@
 import { expect, test } from "vitest";
-import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../js/config/booking.js";
-import { BookingError } from "../js/booking/booking-error.js";
-import { BookingRepository } from "../js/booking/booking-repository.js";
-import { BookingService } from "../js/booking/booking-service.js";
-import { BookingValidator } from "../js/booking/booking-validator.js";
-import { parseDateKey, toDateKey } from "../js/booking/date-utils.js";
-import { Schedule } from "../js/booking/schedule.js";
+import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../public/js/config/booking.js";
+import { BookingError } from "../public/js/booking/booking-error.js";
+import { BookingRepository } from "../public/js/booking/booking-repository.js";
+import { BookingService } from "../public/js/booking/booking-service.js";
+import { BookingValidator } from "../public/js/booking/booking-validator.js";
+import { parseDateKey, toDateKey } from "../public/js/booking/date-utils.js";
+import { Schedule } from "../public/js/booking/schedule.js";
 
 /** Segunda-feira, 30/11/2026. */
 const NOW = new Date(2026, 10, 30, 10, 0);

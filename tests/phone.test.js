@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { formatPhone, validatePhone, isValidPhone, toE164 } from "../js/utils/phone.js";
+import { formatPhone, validatePhone, isValidPhone, toE164 } from "../public/js/utils/phone.js";
 
 test("formata progressivamente sem +55 (celular)", () => {
     const steps = [

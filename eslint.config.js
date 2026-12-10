@@ -6,6 +6,7 @@ export default [
         ignores: [
             "node_modules/",
             "dist/",
+            ".astro/",
             "coverage/",
             "playwright-report/",
             "test-results/",
@@ -22,11 +23,11 @@ export default [
         },
     },
     {
-        files: ["js/**/*.js"],
+        files: ["public/js/**/*.js"],
         languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: globals.browser },
     },
     {
-        files: ["tests/**/*.js", "e2e/**/*.js", "*.config.js"],
+        files: ["tests/**/*.js", "e2e/**/*.js", "*.config.{js,mjs}"],
         languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: globals.node },
     },
 ];
