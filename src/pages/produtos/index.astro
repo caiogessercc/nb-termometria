@@ -1,0 +1,143 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { PRODUCTS } from "../../data/products";
+
+const title = "Produtos de termometria para silos | NB Termometria";
+const description =
+    "Sensores tipo K de 15 m e 25 m, termômetro digital, sensor de nível rotativo, cabo pêndulo e sistemas de termometria portátil e central para silos e armazéns.";
+
+const site = new URL("/", Astro.site).href;
+const pageUrl = `${site}produtos/`;
+const organizationId = `${site}#organization`;
+const websiteId = `${site}#website`;
+const listId = `${pageUrl}#lista`;
+const breadcrumbId = `${pageUrl}#breadcrumb`;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": organizationId,
+            name: "NB Termometria",
+            legalName: "NB Termometria LTDA ME",
+            url: site,
+        },
+        {
+            "@type": "WebSite",
+            "@id": websiteId,
+            url: site,
+            name: "NB Termometria",
+            inLanguage: "pt-BR",
+        },
+        {
+            "@type": "CollectionPage",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: "Produtos de termometria para silos",
+            inLanguage: "pt-BR",
+            isPartOf: { "@id": websiteId },
+            about: { "@id": organizationId },
+            breadcrumb: { "@id": breadcrumbId },
+            mainEntity: { "@id": listId },
+        },
+        {
+            "@type": "ItemList",
+            "@id": listId,
+            name: "Produtos NB Termometria",
+            numberOfItems: PRODUCTS.length,
+            itemListElement: PRODUCTS.map((product, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                item: { "@type": "Product", name: product.name },
+            })),
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": breadcrumbId,
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: site },
+                { "@type": "ListItem", position: 2, name: "Produtos", item: pageUrl },
+            ],
+        },
+    ],
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    path="/produtos/"
+    current="produtos"
+    styles={["/css/components/buttons.css", "/css/pages/produtos.css"]}
+    preload={["/js/pages/produtos.js", "/js/components/carousel.js"]}
+    scripts={["/js/pages/produtos.js"]}
+>
+    <script
+        slot="head"
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd, null, 4)}
+    />
+
+    <main id="conteudo" class="products container">
+        <h1 class="products__title">Produtos de termometria para silos</h1>
+        <p class="products__intro">Conheça nossos equipamentos para silos e armazéns de grãos.</p>
+        <section
+            class="products__carousel"
+            aria-roledescription="carrossel"
+            aria-label="Produtos"
+            data-js="carousel"
+        >
+            <button
+                type="button"
+                class="products__control"
+                aria-label="Produtos anteriores"
+                data-js="carousel-prev"
+                hidden
+            >
+                <span aria-hidden="true">&#10094;</span>
+            </button>
+            <div class="products__track" data-js="carousel-track">
+                {
+                    PRODUCTS.map((product, index) => (
+                        <article
+                            class="product"
+                            aria-roledescription="slide"
+                            aria-label={`${index + 1} de ${PRODUCTS.length}`}
+                        >
+                            <img
+                                class="product__image"
+                                width="480"
+                                height="600"
+                                src={`/img/produtos/${product.image}`}
+                                fetchpriority={index === 0 ? "high" : undefined}
+                                alt=""
+                                loading={index === 0 ? undefined : "lazy"}
+                                decoding={index === 0 ? undefined : "async"}
+                            />
+                            <h2 class="product__title">{product.name}</h2>
+                            <p class="product__text">{product.summary}</p>
+                            <a
+                                class="product__action button button--secondary"
+                                href={`/produtos/${product.slug}/`}
+                            >
+                                Ver produto
+                                <span class="visually-hidden">{product.name}</span>
+                            </a>
+                        </article>
+                    ))
+                }
+            </div>
+            <button
+                type="button"
+                class="products__control"
+                aria-label="Próximos produtos"
+                data-js="carousel-next"
+                hidden
+            >
+                <span aria-hidden="true">&#10095;</span>
+            </button>
+        </section>
+    </main>
+</Layout>
