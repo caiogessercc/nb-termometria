@@ -1,19 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { PAGES } from "./pages.js";
 
-const PAGINAS = [
-    "/",
-    "/sobre/",
-    "/produtos/",
-    "/agendamento/",
-    "/contato/",
-    "/404.html",
-    "/produtos/cabo-pendulo/",
-    "/produtos/cabo-sensor-termopar-tipo-k/",
-    "/produtos/termometro-digital-td4a/",
-    "/produtos/sensor-de-nivel-rotativo/",
-    "/produtos/termometria-thermo/",
-    "/produtos/caixas-de-tomadas-inteligentes/",
-];
+const PAGINAS = PAGES.map(({ path }) => path);
 
 /** Link do menu que deve estar marcado como página atual em cada caminho. */
 const ATUAL = {
