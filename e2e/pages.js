@@ -9,4 +9,16 @@ export const PAGES = [
     { name: "Contato", path: "/contato/" },
     { name: "Agendamento", path: "/agendamento/" },
     { name: "404", path: "/404.html" },
+    { name: "Produto: Cabo Pêndulo", path: "/produtos/cabo-pendulo/" },
+    {
+        name: "Produto: Cabo Sensor Termopar Tipo K",
+        path: "/produtos/cabo-sensor-termopar-tipo-k/",
+    },
+    { name: "Produto: Termômetro Digital TD4A", path: "/produtos/termometro-digital-td4a/" },
+    { name: "Produto: Sensor de Nível Rotativo", path: "/produtos/sensor-de-nivel-rotativo/" },
+    { name: "Produto: Thermo Smart", path: "/produtos/termometria-thermo/" },
+    {
+        name: "Produto: Caixas de Tomadas Inteligentes",
+        path: "/produtos/caixas-de-tomadas-inteligentes/",
+    },
 ];
