@@ -1,0 +1,238 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const title = "NB Termometria | Termometria para silos e armazéns de grãos";
+const description =
+    "Fornecimento e instalação de equipamentos de termometria para silos e armazéns de grãos em Sorriso, MT. Venda, instalação e assistência técnica.";
+
+const site = new URL("/", Astro.site).href;
+const organizationId = `${site}#organization`;
+const websiteId = `${site}#website`;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "LocalBusiness",
+            "@id": organizationId,
+            name: "NB Termometria",
+            legalName: "NB Termometria LTDA ME",
+            url: site,
+            logo: `${site}img/logo/logo.png`,
+            image: `${site}img/og/og-default.jpg`,
+            description:
+                "Fornecimento e instalação de equipamentos de termometria para silos e armazéns de grãos, com venda, instalação e assistência técnica.",
+            foundingDate: "2010-06-07",
+            telephone: "+55-66-2013-2800",
+            email: "vendas@nbtermometria.com.br",
+            address: {
+                "@type": "PostalAddress",
+                streetAddress: "Avenida Mario Raiter, 2580, Green Park",
+                addressLocality: "Sorriso",
+                addressRegion: "MT",
+                postalCode: "78891-180",
+                addressCountry: "BR",
+            },
+            geo: {
+                "@type": "GeoCoordinates",
+                latitude: -12.5304663934198,
+                longitude: -55.728753780631834,
+            },
+            areaServed: [
+                { "@type": "AdministrativeArea", name: "Mato Grosso" },
+                { "@type": "AdministrativeArea", name: "Mato Grosso do Sul" },
+            ],
+            contactPoint: [
+                {
+                    "@type": "ContactPoint",
+                    contactType: "sales",
+                    telephone: "+55-66-98467-5119",
+                    email: "vendas@nbtermometria.com.br",
+                    availableLanguage: "pt-BR",
+                },
+                {
+                    "@type": "ContactPoint",
+                    contactType: "customer service",
+                    telephone: "+55-66-2013-2800",
+                    availableLanguage: "pt-BR",
+                },
+            ],
+            hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Serviços",
+                itemListElement: [
+                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Venda" } },
+                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Instalação" } },
+                    {
+                        "@type": "Offer",
+                        itemOffered: { "@type": "Service", name: "Assistência técnica" },
+                    },
+                ],
+            },
+            sameAs: [
+                "https://nbtermometria.com.br/",
+                "https://www.instagram.com/nb_termometria_nied_e_cia_ltda",
+                "https://www.facebook.com/people/NB-Termometria/pfbid02qWMzsCd9SpKsgHwaoQxaxnfrcjLg335rNbw8VPU5QpsgB3HjymLL738UYYCqJeYcl/",
+                "https://www.linkedin.com/in/nb-termometria-nied-e-cia-ltda-678828205/",
+            ],
+        },
+        {
+            "@type": "WebSite",
+            "@id": websiteId,
+            url: site,
+            name: "NB Termometria",
+            inLanguage: "pt-BR",
+            publisher: { "@id": organizationId },
+        },
+        {
+            "@type": "WebPage",
+            "@id": `${site}#webpage`,
+            url: site,
+            name: title,
+            inLanguage: "pt-BR",
+            isPartOf: { "@id": websiteId },
+            about: { "@id": organizationId },
+        },
+    ],
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    path="/"
+    current="home"
+    styles={["/css/components/buttons.css", "/css/pages/home.css"]}
+    preload={["/js/pages/home.js", "/js/components/video-embed.js", "/js/components/map-embed.js"]}
+    scripts={["/js/pages/home.js"]}
+>
+    <Fragment slot="meta">
+        <meta name="geo.region" content="BR-MT" />
+        <meta name="geo.placename" content="Sorriso" />
+        <meta name="geo.position" content="-12.530466;-55.728754" />
+        <meta name="ICBM" content="-12.530466, -55.728754" />
+    </Fragment>
+
+    <Fragment slot="head">
+        <link
+            rel="preload"
+            as="image"
+            href="https://i.ytimg.com/vi/RWmI3KcM0ms/hqdefault.jpg"
+            fetchpriority="high"
+        />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd, null, 4)} />
+    </Fragment>
+
+    <main id="conteudo" class="home container">
+        <section class="home__hero" aria-labelledby="home-titulo">
+            <h1 id="home-titulo">Termometria para silos e armazéns de grãos</h1>
+            <p class="home__lead">
+                A NB Termometria fornece, instala e presta assistência técnica em sistemas de
+                termometria para ajudar você a acompanhar a temperatura dos grãos armazenados.
+            </p>
+            <div class="home__actions">
+                <a class="button button--primary" href="/produtos/">
+                    Conheça os produtos
+                </a>
+                <a class="button button--secondary" href="/contato/">
+                    Fale com a gente
+                </a>
+            </div>
+        </section>
+
+        <section class="home__split" aria-labelledby="home-conheca">
+            <div class="home__text">
+                <h2 id="home-conheca">Conheça a NB e a Nied &amp; Cia</h2>
+                <p>
+                    Visamos a agilidade e a qualidade no atendimento aos nossos clientes,
+                    colaborando para boas práticas e segurança no processo de armazenagem de grãos.
+                </p>
+                <p>Contamos com:</p>
+                <ul class="home__list">
+                    <li>Sistemas de termometria para silos e armazéns</li>
+                    <li>Termômetros digitais</li>
+                    <li>Sensores de temperatura</li>
+                    <li>Sensores de nível para secadores de grãos</li>
+                    <li>
+                        Assistência técnica em sistemas de termometria de diversas marcas existentes
+                        no mercado
+                    </li>
+                </ul>
+            </div>
+            <div
+                class="video"
+                data-js="video"
+                data-video-id="RWmI3KcM0ms"
+                data-video-title="Conheça a NB e Nied &amp; Cia"
+            >
+                <a
+                    class="video__fallback"
+                    href="https://www.youtube.com/watch?v=RWmI3KcM0ms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Assistir ao vídeo no YouTube
+                    <span class="visually-hidden">(abre em nova aba)</span>
+                </a>
+            </div>
+        </section>
+
+        <div class="home__cards">
+            <section class="home__card" aria-labelledby="home-solucoes">
+                <h2 id="home-solucoes">Soluções em termometria</h2>
+                <p>Conte com suporte para as etapas essenciais do seu sistema de termometria:</p>
+                <ul class="home__list">
+                    <li>Venda de equipamentos</li>
+                    <li>Instalação de sistemas</li>
+                    <li>Assistência técnica</li>
+                </ul>
+            </section>
+            <section class="home__card" aria-labelledby="home-controle">
+                <h2 id="home-controle">Mais controle para o armazenamento de grãos</h2>
+                <p>
+                    O acompanhamento da temperatura ajuda a identificar variações no interior do
+                    silo e contribui para decisões mais seguras durante o armazenamento.
+                </p>
+            </section>
+        </div>
+
+        <section class="home__location" aria-labelledby="home-local">
+            <div class="home__card">
+                <h2 id="home-local">Localização</h2>
+                <address class="home__address">
+                    <span>Avenida Mario Raiter, 2580</span>
+                    <span>Green Park</span>
+                    <span>Sorriso &ndash; MT, 78891-180</span>
+                </address>
+                <p>
+                    Estamos em Sorriso, Mato Grosso, e atendemos projetos em Mato Grosso e Mato
+                    Grosso do Sul.
+                </p>
+                <a
+                    class="home__map-link button button--secondary"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=-12.530466,-55.728754"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Abrir no Google Maps
+                    <span class="visually-hidden">(abre em nova aba)</span>
+                </a>
+            </div>
+            <div
+                class="home__map"
+                data-js="map"
+                data-map-latitude="-12.530466"
+                data-map-longitude="-55.728754"
+                data-map-zoom="15"
+                data-map-title="Mapa com a localização da NB Termometria em Sorriso, MT"
+            >
+                <div class="map__panel">
+                    <p class="map__hint">
+                        O mapa interativo precisa de JavaScript. Use o botão &ldquo;Abrir no Google
+                        Maps&rdquo; para ver a localização.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+</Layout>
