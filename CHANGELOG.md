@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/caiogessercc/nb-termometria/compare/v1.1.5...v1.2.0) (2026-12-11)
+
+
+### Funcionalidades
+
+* usa content collection e redesenha a página de produto ([#66](https://github.com/caiogessercc/nb-termometria/issues/66)) ([c1b449f](https://github.com/caiogessercc/nb-termometria/commit/c1b449f1f23010cdb1986753e62aefa31e8f618f))
+
 ## [1.1.5](https://github.com/caiogessercc/nb-termometria/compare/v1.1.4...v1.1.5) (2026-12-11)
 
 
