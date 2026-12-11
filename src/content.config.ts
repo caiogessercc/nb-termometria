@@ -15,4 +15,12 @@ const produtos = defineCollection({
         }),
 });
 
-export const collections = { produtos };
+const faq = defineCollection({
+    loader: glob({ pattern: "*.md", base: "./src/content/faq" }),
+    schema: z.object({
+        question: z.string().min(1),
+        order: z.number().int().positive(),
+    }),
+});
+
+export const collections = { produtos, faq };
