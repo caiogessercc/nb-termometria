@@ -2,7 +2,7 @@
 import { NAV_ITEMS, type PageKey } from "../data/navigation";
 
 interface Props {
-    current?: PageKey;
+    current?: PageKey | undefined;
 }
 
 const { current } = Astro.props;

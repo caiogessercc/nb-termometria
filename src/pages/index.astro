@@ -103,8 +103,6 @@ const jsonLd = {
     path="/"
     current="home"
     styles={["/css/components/buttons.css", "/css/pages/home.css"]}
-    preload={["/js/pages/home.js", "/js/components/video-embed.js", "/js/components/map-embed.js"]}
-    scripts={["/js/pages/home.js"]}
 >
     <Fragment slot="meta">
         <meta name="geo.region" content="BR-MT" />
@@ -230,4 +228,7 @@ const jsonLd = {
             </div>
         </section>
     </main>
+    <script>
+        import "../scripts/pages/home.ts";
+    </script>
 </Layout>

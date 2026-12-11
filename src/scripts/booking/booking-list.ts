@@ -1,0 +1,131 @@
+import { createElement } from "../utils/dom.ts";
+import type { Booking } from "./booking.ts";
+import type { BookingService } from "./booking-service.ts";
+import { formatDateLong } from "./date-utils.ts";
+
+export interface BookingListOptions {
+    readonly service: BookingService;
+    readonly onChange?: () => void;
+}
+
+/** Mostra os agendamentos salvos e permite cancelar. */
+export class BookingList {
+    readonly #container: HTMLElement;
+    readonly #service: BookingService;
+    readonly #onChange: () => void;
+    #abort: AbortController | null = null;
+
+    constructor(container: Element | null, { service, onChange }: BookingListOptions) {
+        if (!(container instanceof HTMLElement)) {
+            throw new TypeError("BookingList espera um elemento HTML.");
+        }
+        this.#container = container;
+        this.#service = service;
+        this.#onChange = onChange ?? (() => undefined);
+    }
+
+    init(): void {
+        this.destroy();
+        this.#abort = new AbortController();
+        this.#container.addEventListener(
+            "click",
+            (event) => {
+                this.#handleClick(event);
+            },
+            { signal: this.#abort.signal },
+        );
+        this.render();
+    }
+
+    destroy(): void {
+        this.#abort?.abort();
+        this.#abort = null;
+    }
+
+    render(): void {
+        const bookings = this.#service.list();
+        if (bookings.length === 0) {
+            this.#container.replaceChildren(
+                createElement("p", {
+                    className: "booking-list__empty",
+                    text: "Você ainda não tem agendamentos neste navegador.",
+                }),
+            );
+            return;
+        }
+        const items = bookings.map((booking) =>
+            createElement("li", {
+                className: "booking-card",
+                children: this.#createCardContent(booking),
+            }),
+        );
+        this.#container.replaceChildren(
+            createElement("ul", {
+                className: "booking-list__items",
+                attrs: { role: "list" },
+                children: items,
+            }),
+        );
+    }
+
+    #createCardContent(booking: Booking): HTMLElement[] {
+        const label = this.#service.getServiceType(booking.serviceId)?.label ?? "Serviço";
+        const when = createElement("p", {
+            className: "booking-card__when",
+            children: [
+                createElement("time", {
+                    text: formatDateLong(booking.date),
+                    attrs: { datetime: booking.date },
+                }),
+                `, das ${booking.start} às ${booking.end}`,
+            ],
+        });
+        const content: HTMLElement[] = [
+            createElement("h3", {
+                className: "booking-card__title",
+                text: label,
+            }),
+            when,
+            createElement("p", {
+                className: "booking-card__name",
+                text: booking.name,
+            }),
+        ];
+        if (booking.notes) {
+            content.push(
+                createElement("p", {
+                    className: "booking-card__notes",
+                    text: booking.notes,
+                }),
+            );
+        }
+        content.push(
+            createElement("button", {
+                className: "booking-card__cancel button button--secondary",
+                text: "Cancelar",
+                attrs: {
+                    type: "button",
+                    "data-action": "cancel",
+                    "data-id": booking.id,
+                    "aria-label": `Cancelar ${label} em ${formatDateLong(booking.date)} às ${booking.start}`,
+                },
+            }),
+        );
+        return content;
+    }
+
+    #handleClick(event: MouseEvent): void {
+        const button =
+            event.target instanceof Element
+                ? event.target.closest<HTMLElement>('[data-action="cancel"]')
+                : null;
+        const id = button?.dataset.id;
+        if (id === undefined) {
+            return;
+        }
+        this.#service.cancel(id);
+        this.render();
+        this.#container.focus({ preventScroll: true });
+        this.#onChange();
+    }
+}
