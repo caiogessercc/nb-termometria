@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/caiogessercc/nb-termometria/compare/v1.2.0...v1.3.0) (2026-12-11)
+
+
+### Funcionalidades
+
+* adiciona transições suaves entre páginas ([#68](https://github.com/caiogessercc/nb-termometria/issues/68)) ([0b41c46](https://github.com/caiogessercc/nb-termometria/commit/0b41c464287b16518408235114ead8e37bb51002))
+
 ## [1.2.0](https://github.com/caiogessercc/nb-termometria/compare/v1.1.5...v1.2.0) (2026-12-11)
 
 
