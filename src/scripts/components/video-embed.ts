@@ -4,14 +4,11 @@ const EMBED_URL = "https://www.youtube-nocookie.com/embed/";
 const POSTER_URL = "https://i.ytimg.com/vi/";
 
 export class VideoEmbed {
-    #element;
-    #videoId;
-    #title;
+    readonly #element: HTMLElement;
+    readonly #videoId: string;
+    readonly #title: string;
 
-    /**
-     * @param {HTMLElement} element Contêiner com data-video-id e data-video-title.
-     */
-    constructor(element) {
+    constructor(element: Element | null) {
         if (!(element instanceof HTMLElement)) {
             throw new TypeError("VideoEmbed espera um elemento HTML.");
         }
@@ -24,11 +21,11 @@ export class VideoEmbed {
         this.#title = videoTitle;
     }
 
-    init() {
+    init(): void {
         this.#element.replaceChildren(this.#createPlayButton());
     }
 
-    #createPlayButton() {
+    #createPlayButton(): HTMLButtonElement {
         const poster = createElement("img", {
             className: "video__poster",
             attrs: {
@@ -49,11 +46,17 @@ export class VideoEmbed {
             },
             children: [poster, icon],
         });
-        button.addEventListener("click", () => this.#play(), { once: true });
+        button.addEventListener(
+            "click",
+            () => {
+                this.#play();
+            },
+            { once: true },
+        );
         return button;
     }
 
-    #play() {
+    #play(): void {
         const frame = createElement("iframe", {
             className: "video__frame",
             attrs: {

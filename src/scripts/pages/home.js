@@ -1,5 +1,5 @@
 import { onReady } from "../utils/dom.ts";
-import { VideoEmbed } from "../components/video-embed.js";
+import { VideoEmbed } from "../components/video-embed.ts";
 import { MapEmbed } from "../components/map-embed.ts";
 
 onReady(() => {
