@@ -3,6 +3,11 @@ import globals from "globals";
 import astro from "eslint-plugin-astro";
 import tseslint from "typescript-eslint";
 
+const typescriptConfigs = [
+    ...tseslint.configs.strictTypeChecked,
+    ...tseslint.configs.stylisticTypeChecked,
+].map((config) => ({ ...config, files: ["**/*.ts"] }));
+
 export default [
     {
         ignores: [
@@ -16,7 +21,16 @@ export default [
         ],
     },
     js.configs.recommended,
-    ...tseslint.configs.recommended.map((config) => ({ ...config, files: ["**/*.ts"] })),
+    ...typescriptConfigs,
+    {
+        files: ["**/*.ts"],
+        languageOptions: {
+            parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+        },
+        rules: {
+            "@typescript-eslint/consistent-type-imports": "error",
+        },
+    },
     ...astro.configs.recommended,
     {
         linterOptions: { reportUnusedDisableDirectives: "error" },
