@@ -6,14 +6,15 @@ import {
     validateOptionalPhone,
     validateSubject,
 } from "../src/scripts/utils/validators.ts";
+import type { ContactField } from "../src/scripts/utils/validators.ts";
 
-const VALID_FORM = Object.freeze({
+const VALID_FORM = {
     nome: "Maria Silva",
     email: "maria@exemplo.com",
     telefone: "",
     assunto: "duvidas",
     mensagem: "Gostaria de saber mais sobre os produtos.",
-});
+} as const satisfies Record<ContactField, string>;
 
 test("formulário de contato válido não tem erros", () => {
     expect(validateContactForm(VALID_FORM)).toStrictEqual({});
