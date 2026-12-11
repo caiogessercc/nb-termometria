@@ -1,11 +1,11 @@
 import { expect, test } from "vitest";
-import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../src/scripts/config/booking.ts";
 import { BookingError } from "../src/scripts/booking/booking-error.ts";
 import { BookingRepository } from "../src/scripts/booking/booking-repository.ts";
 import { BookingService } from "../src/scripts/booking/booking-service.ts";
 import { BookingValidator } from "../src/scripts/booking/booking-validator.ts";
 import { parseDateKey, toDateKey } from "../src/scripts/booking/date-utils.ts";
 import { Schedule } from "../src/scripts/booking/schedule.ts";
+import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../src/scripts/config/booking.ts";
 
 /** Segunda-feira, 30/11/2026. */
 const NOW = new Date(2026, 10, 30, 10, 0);
@@ -41,23 +41,21 @@ function createService() {
     return { schedule, service };
 }
 
-/**
- * Executa a função e devolve o erro lançado, ou undefined se nada foi lançado.
- * @param {() => unknown} fn Função que deve lançar.
- * @returns {unknown} O erro capturado.
- */
-function captureError(fn) {
+function captureBookingError(fn: () => unknown): BookingError | undefined {
     try {
         fn();
     } catch (error) {
-        return error;
+        if (error instanceof BookingError) {
+            return error;
+        }
+        throw error;
     }
     return undefined;
 }
 
 test("parseDateKey rejeita datas que não existem", () => {
     expect(parseDateKey("2026-02-31")).toBe(null);
-    expect(toDateKey(parseDateKey("2026-12-01"))).toBe("2026-12-01");
+    expect(toDateKey(parseDateKey("2026-12-01") ?? new Date(Number.NaN))).toBe("2026-12-01");
 });
 
 test("Schedule não atende hoje nem fim de semana", () => {
@@ -76,7 +74,7 @@ test("Schedule gera os horários conforme a duração do serviço", () => {
         "13:00",
         "15:00",
     ]);
-    expect(schedule.getSlots(date, 60, NOW).length).toBe(8);
+    expect(schedule.getSlots(date, 60, NOW)).toHaveLength(8);
 });
 
 test("BookingService agenda e bloqueia horários que se sobrepõem", () => {
@@ -90,21 +88,21 @@ test("BookingService agenda e bloqueia horários que se sobrepõem", () => {
         .map((slot) => slot.start);
     expect(free).toStrictEqual(["09:00", "10:00", "13:00", "14:00", "15:00", "16:00"]);
 
-    const conflictError = captureError(() => service.book(VALID, NOW));
+    const conflictError = captureBookingError(() => service.book(VALID, NOW));
     expect(conflictError).toBeInstanceOf(BookingError);
-    expect(typeof conflictError.errors.time).toBe("string");
+    expect(typeof conflictError?.errors.time).toBe("string");
 });
 
 test("BookingService devolve erro por campo e cancela agendamento", () => {
     const { service } = createService();
-    const validationError = captureError(() =>
+    const validationError = captureBookingError(() =>
         service.book({ ...VALID, name: "", email: "x" }, NOW),
     );
     expect(validationError).toBeInstanceOf(BookingError);
-    expect(validationError.errors).toHaveProperty("name");
-    expect(validationError.errors).toHaveProperty("email");
+    expect(validationError?.errors).toHaveProperty("name");
+    expect(validationError?.errors).toHaveProperty("email");
 
     const booking = service.book(VALID, NOW);
     expect(service.cancel(booking.id)).toBe(true);
-    expect(service.list().length).toBe(0);
+    expect(service.list()).toHaveLength(0);
 });
