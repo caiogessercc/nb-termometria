@@ -1,15 +1,16 @@
-import { onReady } from "../utils/dom.ts";
-import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../config/booking.ts";
-import { openOfficialSiteDialog } from "../components/official-site-dialog.ts";
 import { BookingForm } from "../booking/booking-form.ts";
 import { BookingList } from "../booking/booking-list.ts";
 import { BookingRepository } from "../booking/booking-repository.ts";
 import { BookingService } from "../booking/booking-service.ts";
 import { BookingValidator } from "../booking/booking-validator.ts";
+import type { Booking } from "../booking/booking.ts";
 import { formatDateLong } from "../booking/date-utils.ts";
 import { Schedule } from "../booking/schedule.ts";
+import { openOfficialSiteDialog } from "../components/official-site-dialog.ts";
+import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../config/booking.ts";
+import { onReady } from "../utils/dom.ts";
 
-function getLocalStorage() {
+function getLocalStorage(): Storage | null {
     try {
         return window.localStorage;
     } catch {
@@ -17,8 +18,7 @@ function getLocalStorage() {
     }
 }
 
-/** Avisa que o agendamento foi registrado e convida a falar com a empresa. */
-function showConfirmation(booking, service) {
+function showConfirmation(booking: Booking, service: BookingService): void {
     const label = service.getServiceType(booking.serviceId)?.label ?? "Serviço";
     openOfficialSiteDialog({
         title: "Agendamento registrado",
@@ -28,8 +28,7 @@ function showConfirmation(booking, service) {
     });
 }
 
-/** Cria os objetos e liga um ao outro. */
-function initBooking(formElement, listElement) {
+function initBooking(formElement: Element, listElement: Element): void {
     const schedule = new Schedule({
         businessHours: BUSINESS_HOURS,
         minLeadDays: BOOKING_RULES.minLeadDays,
@@ -60,7 +59,9 @@ function initBooking(formElement, listElement) {
     });
     const list = new BookingList(listElement, {
         service,
-        onChange: () => form.refreshSlots(),
+        onChange: () => {
+            form.refreshSlots();
+        },
     });
 
     form.init();
