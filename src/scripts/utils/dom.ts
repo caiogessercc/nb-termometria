@@ -1,3 +1,5 @@
+export type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
 interface CreateElementOptions {
     className?: string;
     text?: string;
@@ -36,4 +38,12 @@ export function createElement<K extends keyof HTMLElementTagNameMap>(
     }
     element.append(...children);
     return element;
+}
+
+export function isFieldElement(target: unknown): target is FieldElement {
+    return (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLSelectElement ||
+        target instanceof HTMLTextAreaElement
+    );
 }

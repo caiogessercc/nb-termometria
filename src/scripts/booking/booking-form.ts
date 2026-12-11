@@ -1,5 +1,6 @@
 import type { ServiceType } from "../config/booking.ts";
-import { createElement } from "../utils/dom.ts";
+import { createElement, isFieldElement } from "../utils/dom.ts";
+import type { FieldElement } from "../utils/dom.ts";
 import type { Booking } from "./booking.ts";
 import { BookingError } from "./booking-error.ts";
 import type { BookingErrorMessages } from "./booking-error.ts";
@@ -9,8 +10,6 @@ import type { DateLimits } from "./schedule.ts";
 
 const GENERAL_ERROR_SELECTOR = '[data-js="booking-form-error"]';
 const SLOT_FIELDS = ["serviceId", "date"] as const satisfies readonly BookingField[];
-
-type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 export interface BookingFormOptions {
     readonly service: BookingService;
@@ -22,14 +21,6 @@ export interface BookingFormOptions {
 
 function createOption(value: string, text: string): HTMLOptionElement {
     return createElement("option", { text, attrs: { value } });
-}
-
-function isFieldElement(target: unknown): target is FieldElement {
-    return (
-        target instanceof HTMLInputElement ||
-        target instanceof HTMLSelectElement ||
-        target instanceof HTMLTextAreaElement
-    );
 }
 
 /**
