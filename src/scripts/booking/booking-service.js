@@ -12,7 +12,7 @@ export class BookingService {
     /**
      * @param {{ schedule: import("./schedule.ts").Schedule,
      *           repository: import("./booking-repository.js").BookingRepository,
-     *           validator: import("./booking-validator.js").BookingValidator,
+     *           validator: import("./booking-validator.ts").BookingValidator,
      *           serviceTypes: ReadonlyArray<{id: string, label: string, durationMinutes: number}> }} options
      */
     constructor({ schedule, repository, validator, serviceTypes }) {

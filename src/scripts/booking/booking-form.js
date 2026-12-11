@@ -24,7 +24,7 @@ export class BookingForm {
     /**
      * @param {HTMLFormElement} form
      * @param {{ service: import("./booking-service.js").BookingService,
-     *           validator: import("./booking-validator.js").BookingValidator,
+     *           validator: import("./booking-validator.ts").BookingValidator,
      *           serviceTypes: ReadonlyArray<{id: string, label: string}>,
      *           dateLimits: { min: string, max: string },
      *           onBooked?: (booking: import("./booking.ts").Booking) => void }} options
