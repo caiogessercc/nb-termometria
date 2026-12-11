@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/caiogessercc/nb-termometria/compare/v1.3.0...v1.4.0) (2026-12-11)
+
+
+### Funcionalidades
+
+* adiciona a página de FAQ com perguntas de exemplo ([#70](https://github.com/caiogessercc/nb-termometria/issues/70)) ([e582463](https://github.com/caiogessercc/nb-termometria/commit/e5824632c0837a2fd173c49ba3a4db5d9476eaa3))
+
 ## [1.3.0](https://github.com/caiogessercc/nb-termometria/compare/v1.2.0...v1.3.0) (2026-12-11)
 
 
