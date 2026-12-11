@@ -32,7 +32,7 @@ export class BookingValidator {
     #rules;
 
     /**
-     * @param {{ schedule: import("./schedule.js").Schedule,
+     * @param {{ schedule: import("./schedule.ts").Schedule,
      *           serviceTypes: ReadonlyArray<{id: string}>, notesMaxLength: number }} options
      */
     constructor({ schedule, serviceTypes, notesMaxLength }) {

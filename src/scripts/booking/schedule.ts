@@ -1,17 +1,37 @@
+import type { BusinessHours } from "../config/booking.ts";
 import { addDays, minutesToTime, startOfDay, timeToMinutes, toDateKey } from "./date-utils.ts";
+
+export type DateProblem = "too-soon" | "too-far" | "closed-day";
+
+export interface Slot {
+    readonly start: string;
+    readonly end: string;
+}
+
+export interface DateLimits {
+    readonly min: string;
+    readonly max: string;
+}
+
+export interface ScheduleOptions {
+    readonly businessHours: BusinessHours;
+    readonly minLeadDays: number;
+    readonly maxDaysAhead: number;
+}
+
+interface PeriodInMinutes {
+    readonly start: number;
+    readonly end: number;
+}
 
 /** Regras de calendário: dias úteis, horário de funcionamento, antecedência mínima e máxima. */
 export class Schedule {
-    #weekdays;
-    #periods;
-    #minLeadDays;
-    #maxDaysAhead;
+    readonly #weekdays: readonly number[];
+    readonly #periods: readonly PeriodInMinutes[];
+    readonly #minLeadDays: number;
+    readonly #maxDaysAhead: number;
 
-    /**
-     * @param {{ businessHours: { weekdays: ReadonlyArray<number>, periods: ReadonlyArray<{start: string, end: string}> },
-     *           minLeadDays: number, maxDaysAhead: number }} options
-     */
-    constructor({ businessHours, minLeadDays, maxDaysAhead }) {
+    constructor({ businessHours, minLeadDays, maxDaysAhead }: ScheduleOptions) {
         this.#weekdays = businessHours.weekdays;
         this.#periods = businessHours.periods.map(({ start, end }) => ({
             start: timeToMinutes(start),
@@ -21,17 +41,16 @@ export class Schedule {
         this.#maxDaysAhead = maxDaysAhead;
     }
 
-    get maxDaysAhead() {
+    get maxDaysAhead(): number {
         return this.#maxDaysAhead;
     }
 
     /**
-     * Explica por que a data não pode ser agendada.
-     * @param {Date} date
-     * @param {Date} [now]
-     * @returns {"too-soon"|"too-far"|"closed-day"|null} null = data permitida.
+     * @param date data desejada
+     * @param now instante de referência
+     * @returns o motivo, ou null quando a data é permitida
      */
-    getDateProblem(date, now = new Date()) {
+    getDateProblem(date: Date, now = new Date()): DateProblem | null {
         const day = startOfDay(date);
         const today = startOfDay(now);
         if (day < addDays(today, this.#minLeadDays)) {
@@ -46,12 +65,11 @@ export class Schedule {
         return null;
     }
 
-    isBookableDate(date, now = new Date()) {
+    isBookableDate(date: Date, now = new Date()): boolean {
         return this.getDateProblem(date, now) === null;
     }
 
-    /** Primeira e última data aceitas, no formato do <input type="date">. */
-    getDateLimits(now = new Date()) {
+    getDateLimits(now = new Date()): DateLimits {
         const today = startOfDay(now);
         return {
             min: toDateKey(addDays(today, this.#minLeadDays)),
@@ -61,13 +79,16 @@ export class Schedule {
 
     /**
      * Todos os horários do dia para um serviço com a duração informada.
-     * @returns {Array<{ start: string, end: string }>} Vazio se a data não for permitida.
+     * @param date data desejada
+     * @param durationMinutes duração do serviço, em minutos
+     * @param now instante de referência
+     * @returns os horários, ou vazio se a data não for permitida
      */
-    getSlots(date, durationMinutes, now = new Date()) {
+    getSlots(date: Date, durationMinutes: number, now = new Date()): Slot[] {
         if (!(durationMinutes > 0) || !this.isBookableDate(date, now)) {
             return [];
         }
-        const slots = [];
+        const slots: Slot[] = [];
         for (const period of this.#periods) {
             for (
                 let start = period.start;

@@ -5,7 +5,7 @@ import { BookingRepository } from "../src/scripts/booking/booking-repository.js"
 import { BookingService } from "../src/scripts/booking/booking-service.js";
 import { BookingValidator } from "../src/scripts/booking/booking-validator.js";
 import { parseDateKey, toDateKey } from "../src/scripts/booking/date-utils.ts";
-import { Schedule } from "../src/scripts/booking/schedule.js";
+import { Schedule } from "../src/scripts/booking/schedule.ts";
 
 /** Segunda-feira, 30/11/2026. */
 const NOW = new Date(2026, 10, 30, 10, 0);
