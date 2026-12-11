@@ -1,7 +1,6 @@
-import { onReady } from "../utils/dom.ts";
 import { Header } from "../components/header.ts";
+import { onReady } from "../utils/dom.ts";
 
-/** Liga o comportamento do menu. Header e footer já vêm prontos no HTML. */
 onReady(() => {
     const headerElement = document.querySelector('[data-js="header"]');
 

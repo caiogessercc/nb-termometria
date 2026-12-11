@@ -1,6 +1,6 @@
-import { onReady } from "../utils/dom.ts";
-import { VideoEmbed } from "../components/video-embed.ts";
 import { MapEmbed } from "../components/map-embed.ts";
+import { VideoEmbed } from "../components/video-embed.ts";
+import { onReady } from "../utils/dom.ts";
 
 onReady(() => {
     document.querySelectorAll('[data-js="video"]').forEach((element) => {
