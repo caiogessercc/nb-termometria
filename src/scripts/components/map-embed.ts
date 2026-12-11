@@ -5,26 +5,20 @@ const DEFAULT_ZOOM = 15;
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 21;
 
-/**
- * Converte o valor de um data-attribute em número.
- * Texto vazio ou ausente vira NaN, para ser rejeitado na validação.
- * @param {string|undefined} value
- * @returns {number}
- */
-function toNumber(value) {
+export interface MapUrlOptions {
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly zoom?: number;
+}
+
+function toNumber(value: string | undefined): number {
     if (value === undefined || value.trim() === "") {
         return Number.NaN;
     }
     return Number(value);
 }
 
-/**
- * Monta a URL do mapa incorporado do Google Maps.
- * @param {{ latitude: number, longitude: number, zoom?: number }} options
- * @returns {string}
- * @throws {TypeError} Se as coordenadas ou o zoom forem inválidos.
- */
-export function buildMapUrl({ latitude, longitude, zoom = DEFAULT_ZOOM }) {
+export function buildMapUrl({ latitude, longitude, zoom = DEFAULT_ZOOM }: MapUrlOptions): string {
     if (!Number.isFinite(latitude) || Math.abs(latitude) > 90) {
         throw new TypeError("Latitude inválida.");
     }
@@ -43,15 +37,11 @@ export function buildMapUrl({ latitude, longitude, zoom = DEFAULT_ZOOM }) {
  * logo na abertura da página.
  */
 export class MapEmbed {
-    #element;
-    #url;
-    #title;
+    readonly #element: HTMLElement;
+    readonly #url: string;
+    readonly #title: string;
 
-    /**
-     * @param {HTMLElement} element Contêiner com data-map-latitude,
-     * data-map-longitude, data-map-zoom (opcional) e data-map-title.
-     */
-    constructor(element) {
+    constructor(element: Element | null) {
         if (!(element instanceof HTMLElement)) {
             throw new TypeError("MapEmbed espera um elemento HTML.");
         }
@@ -65,11 +55,11 @@ export class MapEmbed {
         this.#title = mapTitle;
     }
 
-    init() {
+    init(): void {
         this.#element.replaceChildren(this.#createPanel());
     }
 
-    #createPanel() {
+    #createPanel(): HTMLElement {
         const hint = createElement("p", {
             className: "map__hint",
             text: "O mapa é fornecido pelo Google e só é carregado quando você pedir.",
@@ -79,14 +69,20 @@ export class MapEmbed {
             text: "Carregar mapa",
             attrs: { type: "button" },
         });
-        button.addEventListener("click", () => this.#load(), { once: true });
+        button.addEventListener(
+            "click",
+            () => {
+                this.#load();
+            },
+            { once: true },
+        );
         return createElement("div", {
             className: "map__panel",
             children: [hint, button],
         });
     }
 
-    #load() {
+    #load(): void {
         const frame = createElement("iframe", {
             attrs: {
                 src: this.#url,
