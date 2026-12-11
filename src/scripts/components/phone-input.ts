@@ -2,24 +2,18 @@ import { extractDigits, formatPhone, validatePhone } from "../utils/phone.ts";
 
 const DELETE_BACKWARD = "deleteContentBackward";
 
-/**
- * @param {string} value
- * @returns {boolean}
- */
-function hasPlus(value) {
+function hasPlus(value: string): boolean {
     return value.trimStart().startsWith("+");
 }
 
 /**
- * Índice do n-ésimo dígito (base 1) dentro do texto, ou -1.
- * @param {string} value
- * @param {number} position
- * @returns {number}
+ * @param value texto
+ * @param position posição do dígito, começando em 1
  */
-function indexOfDigit(value, position) {
+function indexOfDigit(value: string, position: number): number {
     let count = 0;
     for (let index = 0; index < value.length; index++) {
-        if (/\d/.test(value[index])) {
+        if (/\d/.test(value.charAt(index))) {
             count++;
             if (count === position) {
                 return index;
@@ -30,12 +24,10 @@ function indexOfDigit(value, position) {
 }
 
 /**
- * Posição do cursor logo após o n-ésimo dígito do texto formatado.
- * @param {string} formatted
- * @param {number} digitCount
- * @returns {number}
+ * @param formatted texto já formatado
+ * @param digitCount quantidade de dígitos antes do cursor
  */
-function caretIndex(formatted, digitCount) {
+function caretIndex(formatted: string, digitCount: number): number {
     if (digitCount <= 0) {
         return formatted.startsWith("+") ? 1 : 0;
     }
@@ -43,23 +35,21 @@ function caretIndex(formatted, digitCount) {
     return index === -1 ? formatted.length : index + 1;
 }
 
-/**
- * Máscara de telefone para um <input>: formata enquanto digita, cola ou
- * usa o autocomplete, preserva a posição do cursor e mantém a validade
- * nativa (setCustomValidity) alinhada com validatePhone.
- */
 export class PhoneMask {
-    #input;
+    readonly #input: HTMLInputElement;
     #previous = "";
 
-    /** @param {HTMLInputElement} input */
-    constructor(input) {
+    constructor(input: HTMLInputElement) {
         this.#input = input;
     }
 
-    init() {
-        this.#input.addEventListener("input", (event) => this.#apply(event.inputType));
-        this.#input.addEventListener("change", () => this.#apply());
+    init(): void {
+        this.#input.addEventListener("input", (event) => {
+            this.#apply(event instanceof InputEvent ? event.inputType : "");
+        });
+        this.#input.addEventListener("change", () => {
+            this.#apply();
+        });
         this.#apply();
     }
 
@@ -67,11 +57,10 @@ export class PhoneMask {
      * Backspace sobre um caractere de formatação ("-", ")", " ") não
      * mudaria nada após reformatar. Detecta o caso para apagar o dígito
      * anterior em vez de ficar "travado".
-     * @param {string} value
-     * @param {string} inputType
-     * @returns {boolean}
+     * @param value texto atual do campo
+     * @param inputType tipo da edição
      */
-    #deletedOnlyFormatting(value, inputType) {
+    #deletedOnlyFormatting(value: string, inputType: string): boolean {
         return (
             inputType === DELETE_BACKWARD &&
             this.#previous.length - value.length === 1 &&
@@ -80,8 +69,7 @@ export class PhoneMask {
         );
     }
 
-    /** @param {string} [inputType] */
-    #apply(inputType = "") {
+    #apply(inputType = ""): void {
         const input = this.#input;
         let value = input.value;
         let digitsBefore = extractDigits(
@@ -110,8 +98,12 @@ export class PhoneMask {
 
 /**
  * Ativa a máscara em todos os campos marcados com data-js="phone".
- * @param {ParentNode} [root]
+ * @param root onde procurar os campos
  */
-export function initPhoneInputs(root = document) {
-    root.querySelectorAll('[data-js="phone"]').forEach((input) => new PhoneMask(input).init());
+export function initPhoneInputs(root: ParentNode = document): void {
+    for (const element of root.querySelectorAll('[data-js="phone"]')) {
+        if (element instanceof HTMLInputElement) {
+            new PhoneMask(element).init();
+        }
+    }
 }
