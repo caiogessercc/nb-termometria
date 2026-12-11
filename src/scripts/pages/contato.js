@@ -1,5 +1,5 @@
 import { onReady } from "../utils/dom.ts";
-import { CONTACT_FIELDS, validateContactField, validateContactForm } from "../utils/validators.js";
+import { CONTACT_FIELDS, validateContactField, validateContactForm } from "../utils/validators.ts";
 
 const FORM_SELECTOR = '[data-js="contact-form"]';
 

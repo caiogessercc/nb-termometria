@@ -5,7 +5,7 @@ import {
     validateMessage,
     validateOptionalPhone,
     validateSubject,
-} from "../src/scripts/utils/validators.js";
+} from "../src/scripts/utils/validators.ts";
 
 const VALID_FORM = Object.freeze({
     nome: "Maria Silva",
