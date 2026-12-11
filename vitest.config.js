@@ -4,10 +4,10 @@ export default defineConfig({
     publicDir: false,
     test: {
         environment: "node",
-        include: ["tests/**/*.test.js"],
+        include: ["tests/**/*.test.{js,ts}"],
         coverage: {
             provider: "v8",
-            include: ["src/scripts/**/*.{js,ts}"],
+            include: ["src/scripts/**/*.ts"],
             reporter: ["text", "html"],
             thresholds: {
                 statements: 27,
