@@ -7,7 +7,7 @@ export default defineConfig({
         include: ["tests/**/*.test.js"],
         coverage: {
             provider: "v8",
-            include: ["src/scripts/**/*.js"],
+            include: ["src/scripts/**/*.{js,ts}"],
             reporter: ["text", "html"],
             thresholds: {
                 statements: 27,
