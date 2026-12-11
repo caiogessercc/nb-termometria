@@ -1,6 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { PRODUCTS } from "../../data/products";
+import { getCollection } from "astro:content";
+
+const products = (await getCollection("produtos")).sort((a, b) => a.data.order - b.data.order);
 
 const title = "Produtos de termometria para silos | NB Termometria";
 const description =
@@ -45,11 +47,11 @@ const jsonLd = {
             "@type": "ItemList",
             "@id": listId,
             name: "Produtos NB Termometria",
-            numberOfItems: PRODUCTS.length,
-            itemListElement: PRODUCTS.map((product, index) => ({
+            numberOfItems: products.length,
+            itemListElement: products.map((product, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
-                item: { "@type": "Product", name: product.name },
+                item: { "@type": "Product", name: product.data.name },
             })),
         },
         {
@@ -96,29 +98,29 @@ const jsonLd = {
                 <span aria-hidden="true">&#10094;</span>
             </button>
             <div class="products__track" data-js="carousel-track">
-                {PRODUCTS.map((product, index) => <article
+                {products.map((product, index) => <article
                     class="product"
                     aria-roledescription="slide"
-                    aria-label={`${index + 1} de ${PRODUCTS.length}`}
+                    aria-label={`${index + 1} de ${products.length}`}
                 >
                     <img
                         class="product__image"
                         width="480"
                         height="600"
-                        src={`/img/produtos/${product.image}`}
+                        src={`/img/produtos/${product.data.card}`}
                         fetchpriority={index === 0 ? "high" : undefined}
                         alt=""
                         loading={index === 0 ? undefined : "lazy"}
                         decoding={index === 0 ? undefined : "async"}
                     />
-                    <h2 class="product__title">{product.name}</h2>
-                    <p class="product__text">{product.summary}</p>
+                    <h2 class="product__title">{product.data.name}</h2>
+                    <p class="product__text">{product.data.summary}</p>
                     <a
                         class="product__action button button--secondary"
-                        href={`/produtos/${product.slug}/`}
+                        href={`/produtos/${product.id}/`}
                     >
                         Ver produto
-                        <span class="visually-hidden">{product.name}</span>
+                        <span class="visually-hidden">{product.data.name}</span>
                     </a>
                 </article>)}
             </div>

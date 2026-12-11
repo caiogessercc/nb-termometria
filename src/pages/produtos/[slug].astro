@@ -1,23 +1,35 @@
 ---
-import type { InferGetStaticPropsType } from "astro";
+import { Image, getImage } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import { PRODUCTS } from "../../data/products";
 
-export function getStaticPaths() {
-    return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+export async function getStaticPaths() {
+    const products = await getCollection("produtos");
+    return products.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+interface Props {
+    entry: CollectionEntry<"produtos">;
+}
 
-const { product } = Astro.props as Props;
-const { slug, name, summary, image } = product;
+const { entry } = Astro.props;
+const { name, summary, image, imageAlt } = entry.data;
+const { Content } = await render(entry);
+const hasText = (entry.body ?? "").trim().length > 0;
 
 const url = (path: string) => new URL(path, Astro.site).href;
-const pagePath = `/produtos/${slug}/`;
+const pagePath = `/produtos/${entry.id}/`;
 const pitch = `${name}: ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`;
 
 const title = `${name} | NB Termometria`;
 const description = `${pitch} Termometria para silos e armazéns de grãos.`;
+
+const schemaImage = await getImage({
+    src: image,
+    format: "webp",
+    width: Math.min(image.width, 1200),
+});
 
 const jsonLd = {
     "@context": "https://schema.org",
@@ -27,7 +39,7 @@ const jsonLd = {
             "@id": url(`${pagePath}#produto`),
             name,
             description: summary,
-            image: url(`/img/produtos/${image}`),
+            image: url(schemaImage.src),
             brand: { "@type": "Brand", name: "NB Termometria" },
         },
         {
@@ -60,23 +72,33 @@ const jsonLd = {
             <a href="/">Home</a> / <a href="/produtos/">Produtos</a> /
             <span aria-current="page">{name}</span>
         </nav>
-        <div class="product-page__layout">
-            <img
+        <header class="product-page__header">
+            <h1>{name}</h1>
+            <p class="product-page__summary">{summary}</p>
+        </header>
+        <figure class="product-page__figure">
+            <Image
                 class="product-page__image"
-                width="480"
-                height="600"
-                src={`/img/produtos/${image}`}
-                alt={name}
+                src={image}
+                alt={imageAlt}
+                widths={[480, 768, 1080, 1536]}
+                sizes="(min-width: 64em) 960px, 100vw"
+                format="webp"
+                loading="eager"
                 fetchpriority="high"
             />
-            <div class="product-page__content">
-                <h1>{name}</h1>
-                <p>{summary}</p>
-                <p>Para detalhes técnicos e condições comerciais, solicite um orçamento.</p>
-                <div class="product-page__actions">
-                    <a class="button" href="/agendamento/">Solicitar orçamento</a>
-                    <a class="button button--secondary" href="/produtos/">Voltar aos produtos</a>
-                </div>
+        </figure>
+        {hasText && <section class="product-page__about" aria-labelledby="produto-sobre">
+            <h2 id="produto-sobre">Sobre o produto</h2>
+            <div class="product-page__text">
+                <Content />
+            </div>
+        </section>}
+        <div class="product-page__cta">
+            <p>Para detalhes técnicos e condições comerciais, solicite um orçamento.</p>
+            <div class="product-page__actions">
+                <a class="button button--primary" href="/agendamento/">Solicitar orçamento</a>
+                <a class="button button--secondary" href="/produtos/">Voltar aos produtos</a>
             </div>
         </div>
     </main>
