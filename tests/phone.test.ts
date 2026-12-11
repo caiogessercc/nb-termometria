@@ -2,33 +2,22 @@ import { expect, test } from "vitest";
 import { formatPhone, validatePhone, isValidPhone, toE164 } from "../src/scripts/utils/phone.ts";
 
 test("formata progressivamente sem +55 (celular)", () => {
-    const steps = [
-        "6",
-        "66",
-        "669",
-        "6698",
-        "66984",
-        "669846",
-        "6698467",
-        "66984675",
-        "669846751",
-        "6698467511",
-        "66984675119",
+    const steps: readonly (readonly [string, string])[] = [
+        ["6", "(6"],
+        ["66", "(66"],
+        ["669", "(66) 9"],
+        ["6698", "(66) 98"],
+        ["66984", "(66) 984"],
+        ["669846", "(66) 9846"],
+        ["6698467", "(66) 98467"],
+        ["66984675", "(66) 98467-5"],
+        ["669846751", "(66) 98467-51"],
+        ["6698467511", "(66) 98467-511"],
+        ["66984675119", "(66) 98467-5119"],
     ];
-    const expected = [
-        "(6",
-        "(66",
-        "(66) 9",
-        "(66) 98",
-        "(66) 984",
-        "(66) 9846",
-        "(66) 98467",
-        "(66) 98467-5",
-        "(66) 98467-51",
-        "(66) 98467-511",
-        "(66) 98467-5119",
-    ];
-    steps.forEach((input, index) => expect(formatPhone(input)).toBe(expected[index]));
+    for (const [input, expected] of steps) {
+        expect(formatPhone(input)).toBe(expected);
+    }
 });
 
 test("formata fixo com 4-4", () => {
