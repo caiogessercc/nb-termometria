@@ -5,7 +5,7 @@ import {
     validateName,
     validateNotes,
     validatePhone,
-} from "./field-rules.js";
+} from "./field-rules.ts";
 
 const DATE_MESSAGES = Object.freeze({
     "too-soon": "Escolha uma data a partir de amanhã.",

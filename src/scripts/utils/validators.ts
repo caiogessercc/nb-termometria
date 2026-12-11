@@ -1,4 +1,4 @@
-import { isEmpty, validateEmail, validateName } from "../booking/field-rules.js";
+import { isEmpty, validateEmail, validateName } from "../booking/field-rules.ts";
 import { validatePhone } from "./phone.ts";
 
 export const SUBJECT_VALUES = ["duvidas", "sugestoes", "reclamacoes", "outro"] as const;
