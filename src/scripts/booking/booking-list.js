@@ -10,7 +10,7 @@ export class BookingList {
 
     /**
      * @param {HTMLElement} container
-     * @param {{ service: import("./booking-service.js").BookingService, onChange?: () => void }} options
+     * @param {{ service: import("./booking-service.ts").BookingService, onChange?: () => void }} options
      */
     constructor(container, { service, onChange }) {
         if (!(container instanceof HTMLElement)) {

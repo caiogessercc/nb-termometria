@@ -23,7 +23,7 @@ export class BookingForm {
 
     /**
      * @param {HTMLFormElement} form
-     * @param {{ service: import("./booking-service.js").BookingService,
+     * @param {{ service: import("./booking-service.ts").BookingService,
      *           validator: import("./booking-validator.ts").BookingValidator,
      *           serviceTypes: ReadonlyArray<{id: string, label: string}>,
      *           dateLimits: { min: string, max: string },

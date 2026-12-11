@@ -1,33 +1,48 @@
+import type { ServiceType } from "../config/booking.ts";
 import { Booking } from "./booking.ts";
 import { BookingError } from "./booking-error.ts";
+import type { BookingField, BookingValidator } from "./booking-validator.ts";
 import { parseDateKey, timeToMinutes } from "./date-utils.ts";
+import type { Schedule, Slot } from "./schedule.ts";
+
+export interface BookingStore {
+    findAll(): Booking[];
+    findByDate(date: string): Booking[];
+    add(booking: Booking): boolean;
+    remove(id: string): boolean;
+}
+
+export type BookingRequest = Record<Exclude<BookingField, "notes">, string> & {
+    notes?: string;
+};
+
+export interface BookingServiceOptions {
+    readonly schedule: Schedule;
+    readonly repository: BookingStore;
+    readonly validator: BookingValidator;
+    readonly serviceTypes: readonly ServiceType[];
+}
 
 /** Caso de uso do agendamento: consulta horários livres, agenda e cancela. */
 export class BookingService {
-    #schedule;
-    #repository;
-    #validator;
-    #serviceTypes;
+    readonly #schedule: Schedule;
+    readonly #repository: BookingStore;
+    readonly #validator: BookingValidator;
+    readonly #serviceTypes: readonly ServiceType[];
 
-    /**
-     * @param {{ schedule: import("./schedule.ts").Schedule,
-     *           repository: import("./booking-repository.js").BookingRepository,
-     *           validator: import("./booking-validator.ts").BookingValidator,
-     *           serviceTypes: ReadonlyArray<{id: string, label: string, durationMinutes: number}> }} options
-     */
-    constructor({ schedule, repository, validator, serviceTypes }) {
+    constructor({ schedule, repository, validator, serviceTypes }: BookingServiceOptions) {
         this.#schedule = schedule;
         this.#repository = repository;
         this.#validator = validator;
         this.#serviceTypes = serviceTypes;
     }
 
-    getServiceType(id) {
+    getServiceType(id: string): ServiceType | null {
         return this.#serviceTypes.find((type) => type.id === id) ?? null;
     }
 
     /** Horários do dia que não conflitam com agendamentos já feitos. */
-    getAvailableSlots(dateKey, serviceId, now = new Date()) {
+    getAvailableSlots(dateKey: string, serviceId: string, now = new Date()): Slot[] {
         const type = this.getServiceType(serviceId);
         const date = parseDateKey(dateKey);
         if (!type || !date) {
@@ -43,22 +58,18 @@ export class BookingService {
 
     /**
      * Valida, confere se o horário ainda está livre e salva.
-     * @param {{ name: string, email: string, phone: string, serviceId: string, date: string, time: string, notes?: string }} data
-     * @returns {Booking}
-     * @throws {BookingError} Com a mensagem de cada campo inválido.
+     * @param data dados do formulário
+     * @param now instante de referência
+     * @throws BookingError com a mensagem de cada campo inválido
      */
-    book(data, now = new Date()) {
+    book(data: BookingRequest, now = new Date()): Booking {
         const errors = this.#validator.validate(data, now);
         const canCheckSlot = !errors.serviceId && !errors.date && !errors.time;
-        const slot = canCheckSlot
-            ? this.getAvailableSlots(data.date, data.serviceId, now).find(
-                  (candidate) => candidate.start === data.time,
-              )
-            : null;
+        const slot = canCheckSlot ? this.#findSlot(data, now) : undefined;
         if (canCheckSlot && !slot) {
             errors.time = "Este horário não está mais disponível. Escolha outro.";
         }
-        if (Object.keys(errors).length > 0) {
+        if (!slot || Object.keys(errors).length > 0) {
             throw new BookingError(errors);
         }
 
@@ -83,12 +94,17 @@ export class BookingService {
         return booking;
     }
 
-    /** @returns {boolean} true se o agendamento existia. */
-    cancel(id) {
+    cancel(id: string): boolean {
         return this.#repository.remove(id);
     }
 
-    list() {
+    list(): Booking[] {
         return this.#repository.findAll();
+    }
+
+    #findSlot(data: BookingRequest, now: Date): Slot | undefined {
+        return this.getAvailableSlots(data.date, data.serviceId, now).find(
+            (candidate) => candidate.start === data.time,
+        );
     }
 }
