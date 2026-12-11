@@ -4,7 +4,7 @@ export default defineConfig({
     publicDir: false,
     test: {
         environment: "node",
-        include: ["tests/**/*.test.{js,ts}"],
+        include: ["tests/**/*.test.ts"],
         coverage: {
             provider: "v8",
             include: ["src/scripts/**/*.ts"],

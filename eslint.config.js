@@ -42,11 +42,7 @@ export default [
         },
     },
     {
-        files: ["src/scripts/**/*.js"],
-        languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: globals.browser },
-    },
-    {
-        files: ["tests/**/*.js", "e2e/**/*.js", "*.config.{js,mjs}"],
+        files: ["e2e/**/*.js", "*.config.{js,mjs}"],
         languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: globals.node },
     },
 ];

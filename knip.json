@@ -1,5 +1,5 @@
 {
-    "entry": ["src/scripts/pages/*.ts", "tests/**/*.{js,ts}", "e2e/**/*.spec.js"],
-    "project": ["src/**/*.{astro,ts}", "tests/**/*.{js,ts}", "e2e/**/*.js"],
+    "entry": ["src/scripts/pages/*.ts", "tests/**/*.test.ts", "e2e/**/*.spec.js"],
+    "project": ["src/**/*.{astro,ts}", "tests/**/*.ts", "e2e/**/*.js"],
     "ignoreExportsUsedInFile": true
 }
