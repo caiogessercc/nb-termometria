@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { buildMapUrl } from "../public/js/components/map-embed.js";
+import { buildMapUrl } from "../src/scripts/components/map-embed.js";
 
 test("buildMapUrl monta a URL de incorporação do Google Maps", () => {
     expect(buildMapUrl({ latitude: -12.530182, longitude: -55.728775, zoom: 15 })).toBe(

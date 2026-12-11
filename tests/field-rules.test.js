@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { validatePhone } from "../public/js/booking/field-rules.js";
+import { validatePhone } from "../src/scripts/booking/field-rules.js";
 
 test("telefone do agendamento aceita com e sem +55", () => {
     for (const value of [

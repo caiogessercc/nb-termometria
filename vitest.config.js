@@ -7,15 +7,20 @@ export default defineConfig({
         include: ["tests/**/*.test.js"],
         coverage: {
             provider: "v8",
-            include: ["public/js/**/*.js"],
+            include: ["src/scripts/**/*.js"],
             reporter: ["text", "html"],
             thresholds: {
                 statements: 27,
                 branches: 36,
                 functions: 29,
                 lines: 27,
-                "public/js/utils/**": { statements: 80, branches: 77, functions: 82, lines: 80 },
-                "public/js/booking/**": { statements: 44, branches: 44, functions: 55, lines: 44 },
+                "src/scripts/utils/**": { statements: 80, branches: 77, functions: 82, lines: 80 },
+                "src/scripts/booking/**": {
+                    statements: 44,
+                    branches: 44,
+                    functions: 55,
+                    lines: 44,
+                },
             },
         },
     },
