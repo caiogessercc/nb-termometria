@@ -9,14 +9,7 @@ import { Schedule } from "../booking/schedule.ts";
 import { openOfficialSiteDialog } from "../components/official-site-dialog.ts";
 import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../config/booking.ts";
 import { onReady } from "../utils/dom.ts";
-
-function getLocalStorage(): Storage | null {
-    try {
-        return window.localStorage;
-    } catch {
-        return null;
-    }
-}
+import { getLocalStorage } from "../utils/storage.ts";
 
 function showConfirmation(booking: Booking, service: BookingService): void {
     const label = service.getServiceType(booking.serviceId)?.label ?? "Serviço";
