@@ -1,4 +1,4 @@
-import { Booking } from "./booking.js";
+import { Booking } from "./booking.ts";
 import { BookingError } from "./booking-error.js";
 import { parseDateKey, timeToMinutes } from "./date-utils.ts";
 

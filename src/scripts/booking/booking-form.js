@@ -27,7 +27,7 @@ export class BookingForm {
      *           validator: import("./booking-validator.js").BookingValidator,
      *           serviceTypes: ReadonlyArray<{id: string, label: string}>,
      *           dateLimits: { min: string, max: string },
-     *           onBooked?: (booking: import("./booking.js").Booking) => void }} options
+     *           onBooked?: (booking: import("./booking.ts").Booking) => void }} options
      */
     constructor(form, { service, validator, serviceTypes, dateLimits, onBooked }) {
         if (!(form instanceof HTMLFormElement)) {

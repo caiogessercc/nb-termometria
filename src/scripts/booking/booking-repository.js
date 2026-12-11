@@ -1,4 +1,4 @@
-import { Booking } from "./booking.js";
+import { Booking } from "./booking.ts";
 
 /** Armazenamento em memória, usado quando o localStorage não está disponível. */
 function createMemoryStorage() {
