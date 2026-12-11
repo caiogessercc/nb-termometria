@@ -1,42 +1,52 @@
 import { createElement } from "../utils/dom.ts";
+import type { Booking } from "./booking.ts";
+import type { BookingService } from "./booking-service.ts";
 import { formatDateLong } from "./date-utils.ts";
+
+export interface BookingListOptions {
+    readonly service: BookingService;
+    readonly onChange?: () => void;
+}
 
 /** Mostra os agendamentos salvos e permite cancelar. */
 export class BookingList {
-    #container;
-    #service;
-    #onChange;
-    #abort = null;
+    readonly #container: HTMLElement;
+    readonly #service: BookingService;
+    readonly #onChange: () => void;
+    #abort: AbortController | null = null;
 
     /**
-     * @param {HTMLElement} container
-     * @param {{ service: import("./booking-service.ts").BookingService, onChange?: () => void }} options
+     * @param container
+     * @param options
      */
-    constructor(container, { service, onChange }) {
+    constructor(container: Element | null, { service, onChange }: BookingListOptions) {
         if (!(container instanceof HTMLElement)) {
             throw new TypeError("BookingList espera um elemento HTML.");
         }
         this.#container = container;
         this.#service = service;
-        this.#onChange = onChange ?? (() => {});
+        this.#onChange = onChange ?? (() => undefined);
     }
 
-    init() {
+    init(): void {
         this.destroy();
         this.#abort = new AbortController();
-        this.#container.addEventListener("click", (event) => this.#handleClick(event), {
-            signal: this.#abort.signal,
-        });
+        this.#container.addEventListener(
+            "click",
+            (event) => {
+                this.#handleClick(event);
+            },
+            { signal: this.#abort.signal },
+        );
         this.render();
     }
 
-    destroy() {
+    destroy(): void {
         this.#abort?.abort();
         this.#abort = null;
     }
 
-    /** Redesenha a lista com o que está salvo. */
-    render() {
+    render(): void {
         const bookings = this.#service.list();
         if (bookings.length === 0) {
             this.#container.replaceChildren(
@@ -62,7 +72,7 @@ export class BookingList {
         );
     }
 
-    #createCardContent(booking) {
+    #createCardContent(booking: Booking): HTMLElement[] {
         const label = this.#service.getServiceType(booking.serviceId)?.label ?? "Serviço";
         const when = createElement("p", {
             className: "booking-card__when",
@@ -74,7 +84,7 @@ export class BookingList {
                 `, das ${booking.start} às ${booking.end}`,
             ],
         });
-        const content = [
+        const content: HTMLElement[] = [
             createElement("h3", {
                 className: "booking-card__title",
                 text: label,
@@ -108,13 +118,16 @@ export class BookingList {
         return content;
     }
 
-    #handleClick(event) {
+    #handleClick(event: MouseEvent): void {
         const button =
-            event.target instanceof Element ? event.target.closest('[data-action="cancel"]') : null;
-        if (!button) {
+            event.target instanceof Element
+                ? event.target.closest<HTMLElement>('[data-action="cancel"]')
+                : null;
+        const id = button?.dataset.id;
+        if (id === undefined) {
             return;
         }
-        this.#service.cancel(button.dataset.id);
+        this.#service.cancel(id);
         this.render();
         this.#container.focus({ preventScroll: true });
         this.#onChange();
