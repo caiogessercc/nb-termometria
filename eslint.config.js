@@ -29,6 +29,7 @@ export default [
         },
         rules: {
             "@typescript-eslint/consistent-type-imports": "error",
+            "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
         },
     },
     ...astro.configs.recommended,
