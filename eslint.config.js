@@ -27,7 +27,7 @@ export default [
         },
     },
     {
-        files: ["public/js/**/*.js"],
+        files: ["src/scripts/**/*.js"],
         languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: globals.browser },
     },
     {

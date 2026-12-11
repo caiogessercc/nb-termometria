@@ -62,27 +62,6 @@ const jsonLd = {
         "/css/components/dialog.css",
         "/css/pages/agendamento.css",
     ]}
-    preload={[
-        "/js/config/site.js",
-        "/js/pages/phone-mask.js",
-        "/js/components/phone-input.js",
-        "/js/utils/phone.js",
-        "/js/pages/agendamento.js",
-        "/js/config/booking.js",
-        "/js/components/official-site-dialog.js",
-        "/js/components/dialog.js",
-        "/js/booking/booking-form.js",
-        "/js/booking/booking-error.js",
-        "/js/booking/booking-list.js",
-        "/js/booking/booking-repository.js",
-        "/js/booking/booking.js",
-        "/js/booking/booking-service.js",
-        "/js/booking/booking-validator.js",
-        "/js/booking/date-utils.js",
-        "/js/booking/field-rules.js",
-        "/js/booking/schedule.js",
-    ]}
-    scripts={["/js/pages/phone-mask.js", "/js/pages/agendamento.js"]}
 >
     <script
         slot="head"
@@ -192,4 +171,8 @@ const jsonLd = {
             <div data-js="booking-list" tabindex="-1" aria-live="polite"></div>
         </section>
     </main>
+    <script>
+        import "../scripts/pages/phone-mask.js";
+        import "../scripts/pages/agendamento.js";
+    </script>
 </Layout>

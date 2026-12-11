@@ -13,8 +13,6 @@ interface Props {
     ogImage?: string;
     ogImageAlt?: string;
     styles?: string[];
-    preload?: string[];
-    scripts?: string[];
 }
 
 const {
@@ -27,8 +25,6 @@ const {
     ogImage = "/img/og/og-default.jpg",
     ogImageAlt = "NB Termometria: termometria para silos e armazéns de grãos",
     styles = [],
-    preload = [],
-    scripts = [],
 } = Astro.props;
 
 const canonical = path ? new URL(path, Astro.site).href : undefined;
@@ -41,7 +37,6 @@ const BASE_STYLES = [
     "/css/components/header.css",
     "/css/components/footer.css",
 ];
-const BASE_PRELOAD = ["/js/pages/layout.js", "/js/utils/dom.js", "/js/components/header.js"];
 ---
 
 <!doctype html>
@@ -91,19 +86,15 @@ const BASE_PRELOAD = ["/js/pages/layout.js", "/js/utils/dom.js", "/js/components
         {[...BASE_STYLES, ...styles].map((href) => (
             <link rel="stylesheet" href={href} />
         ))}
-        {[...BASE_PRELOAD, ...preload].map((href) => (
-            <link rel="modulepreload" href={href} />
-        ))}
         <slot name="head" />
     </head>
     <body>
+        <script>
+            import "../scripts/pages/layout.js";
+        </script>
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
         <Header current={current} />
         <slot />
         <Footer />
-        <script is:inline type="module" src="/js/pages/layout.js"></script>
-        {scripts.map((src) => (
-            <script is:inline type="module" src={src} />
-        ))}
     </body>
 </html>

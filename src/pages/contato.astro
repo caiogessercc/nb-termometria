@@ -96,19 +96,6 @@ const jsonLd = {
         "/css/components/dialog.css",
         "/css/pages/contato.css",
     ]}
-    preload={[
-        "/js/config/site.js",
-        "/js/pages/phone-mask.js",
-        "/js/components/phone-input.js",
-        "/js/utils/phone.js",
-        "/js/pages/contato.js",
-        "/js/utils/validators.js",
-        "/js/booking/field-rules.js",
-        "/js/pages/contato-dialog.js",
-        "/js/components/official-site-dialog.js",
-        "/js/components/dialog.js",
-    ]}
-    scripts={["/js/pages/phone-mask.js", "/js/pages/contato.js", "/js/pages/contato-dialog.js"]}
 >
     <Fragment slot="meta">
         <meta name="geo.region" content="BR-MT" />
@@ -215,4 +202,9 @@ const jsonLd = {
             </section>
         </div>
     </main>
+    <script>
+        import "../scripts/pages/phone-mask.js";
+        import "../scripts/pages/contato.js";
+        import "../scripts/pages/contato-dialog.js";
+    </script>
 </Layout>

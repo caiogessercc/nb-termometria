@@ -70,8 +70,6 @@ const jsonLd = {
     path="/produtos/"
     current="produtos"
     styles={["/css/components/buttons.css", "/css/pages/produtos.css"]}
-    preload={["/js/pages/produtos.js", "/js/components/carousel.js"]}
-    scripts={["/js/pages/produtos.js"]}
 >
     <script
         slot="head"
@@ -135,4 +133,7 @@ const jsonLd = {
             </button>
         </section>
     </main>
+    <script>
+        import "../../scripts/pages/produtos.js";
+    </script>
 </Layout>
