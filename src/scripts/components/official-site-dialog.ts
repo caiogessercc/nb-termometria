@@ -1,15 +1,20 @@
-import { createElement } from "../utils/dom.ts";
 import { CONTACT } from "../config/site.ts";
+import { createElement } from "../utils/dom.ts";
 import { Dialog } from "./dialog.ts";
 
 const OFFICIAL_CONTACT_URL = "https://nbtermometria.com.br/contato/";
 
+export interface OfficialSiteDialogOptions {
+    readonly title: string;
+    readonly summary: string;
+}
+
 /**
  * Abre o diálogo que avisa que este é um site acadêmico (nada é enviado à empresa)
  * e convida a falar com a NB Termometria pelo telefone ou pela página de contato oficial.
- * @param {{ title: string, summary: string }} options
+ * @param options título e resumo do que acabou de acontecer
  */
-export function openOfficialSiteDialog({ title, summary }) {
+export function openOfficialSiteDialog({ title, summary }: OfficialSiteDialogOptions): void {
     const [sales] = CONTACT.phones;
     new Dialog({
         title,

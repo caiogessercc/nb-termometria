@@ -1,6 +1,6 @@
 import { onReady } from "../utils/dom.ts";
 import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../config/booking.ts";
-import { openOfficialSiteDialog } from "../components/official-site-dialog.js";
+import { openOfficialSiteDialog } from "../components/official-site-dialog.ts";
 import { BookingForm } from "../booking/booking-form.ts";
 import { BookingList } from "../booking/booking-list.ts";
 import { BookingRepository } from "../booking/booking-repository.ts";

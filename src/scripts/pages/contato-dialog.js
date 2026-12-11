@@ -1,5 +1,5 @@
 import { onReady } from "../utils/dom.ts";
-import { openOfficialSiteDialog } from "../components/official-site-dialog.js";
+import { openOfficialSiteDialog } from "../components/official-site-dialog.ts";
 
 const FORM_SELECTOR = '[data-js="contact-form"]';
 
