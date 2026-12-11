@@ -1,5 +1,5 @@
 import { createElement } from "../utils/dom.ts";
-import { formatDateLong } from "./date-utils.js";
+import { formatDateLong } from "./date-utils.ts";
 
 /** Mostra os agendamentos salvos e permite cancelar. */
 export class BookingList {

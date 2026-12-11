@@ -4,7 +4,7 @@ import { BookingError } from "../src/scripts/booking/booking-error.js";
 import { BookingRepository } from "../src/scripts/booking/booking-repository.js";
 import { BookingService } from "../src/scripts/booking/booking-service.js";
 import { BookingValidator } from "../src/scripts/booking/booking-validator.js";
-import { parseDateKey, toDateKey } from "../src/scripts/booking/date-utils.js";
+import { parseDateKey, toDateKey } from "../src/scripts/booking/date-utils.ts";
 import { Schedule } from "../src/scripts/booking/schedule.js";
 
 /** Segunda-feira, 30/11/2026. */

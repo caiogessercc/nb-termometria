@@ -1,6 +1,6 @@
 import { Booking } from "./booking.js";
 import { BookingError } from "./booking-error.js";
-import { parseDateKey, timeToMinutes } from "./date-utils.js";
+import { parseDateKey, timeToMinutes } from "./date-utils.ts";
 
 /** Caso de uso do agendamento: consulta horários livres, agenda e cancela. */
 export class BookingService {

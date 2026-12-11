@@ -6,7 +6,7 @@ import { BookingList } from "../booking/booking-list.js";
 import { BookingRepository } from "../booking/booking-repository.js";
 import { BookingService } from "../booking/booking-service.js";
 import { BookingValidator } from "../booking/booking-validator.js";
-import { formatDateLong } from "../booking/date-utils.js";
+import { formatDateLong } from "../booking/date-utils.ts";
 import { Schedule } from "../booking/schedule.js";
 
 function getLocalStorage() {

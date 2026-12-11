@@ -1,4 +1,4 @@
-import { parseDateKey } from "./date-utils.js";
+import { parseDateKey } from "./date-utils.ts";
 import {
     isEmpty,
     validateEmail,

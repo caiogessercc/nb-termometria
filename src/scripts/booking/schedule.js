@@ -1,4 +1,4 @@
-import { addDays, minutesToTime, startOfDay, timeToMinutes, toDateKey } from "./date-utils.js";
+import { addDays, minutesToTime, startOfDay, timeToMinutes, toDateKey } from "./date-utils.ts";
 
 /** Regras de calendário: dias úteis, horário de funcionamento, antecedência mínima e máxima. */
 export class Schedule {

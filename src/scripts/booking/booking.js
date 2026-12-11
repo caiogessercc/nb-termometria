@@ -1,4 +1,4 @@
-import { timeToMinutes } from "./date-utils.js";
+import { timeToMinutes } from "./date-utils.ts";
 
 const REQUIRED_FIELDS = [
     "id",
