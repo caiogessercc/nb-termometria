@@ -1,5 +1,5 @@
 import { createElement } from "../utils/dom.ts";
-import { BookingError } from "./booking-error.js";
+import { BookingError } from "./booking-error.ts";
 
 const GENERAL_ERROR_SELECTOR = '[data-js="booking-form-error"]';
 const SLOT_FIELDS = Object.freeze(["serviceId", "date"]);
