@@ -1,8 +1,10 @@
 import { Booking } from "./booking.ts";
+import type { BookingStore } from "./booking-service.ts";
 
-/** Armazenamento em memória, usado quando o localStorage não está disponível. */
-function createMemoryStorage() {
-    const values = new Map();
+type KeyValueStorage = Pick<Storage, "getItem" | "setItem">;
+
+function createMemoryStorage(): KeyValueStorage {
+    const values = new Map<string, string>();
     return {
         getItem: (key) => values.get(key) ?? null,
         setItem: (key, value) => {
@@ -11,44 +13,44 @@ function createMemoryStorage() {
     };
 }
 
-function compareBookings(a, b) {
+function compareBookings(a: Booking, b: Booking): number {
     return a.date.localeCompare(b.date) || a.start.localeCompare(b.start);
 }
 
 /** Guarda os agendamentos. */
-export class BookingRepository {
-    #storage;
-    #key;
+export class BookingRepository implements BookingStore {
+    readonly #storage: KeyValueStorage;
+    readonly #key: string;
 
     /**
-     * @param {{ getItem(key: string): string|null, setItem(key: string, value: string): void }|null} storage
-     * @param {string} key
+     * @param storage
+     * @param key
      */
-    constructor(storage, key) {
+    constructor(storage: KeyValueStorage | null, key: string) {
         this.#storage = storage ?? createMemoryStorage();
         this.#key = key;
     }
 
-    /** @returns {Booking[]} Ordenados por data e horário. */
-    findAll() {
+    /** @returns Ordenados por data e horário. */
+    findAll(): Booking[] {
         return this.#read()
             .map((item) => Booking.fromJSON(item))
             .filter((booking) => booking !== null)
             .sort(compareBookings);
     }
 
-    /** @param {string} date "AAAA-MM-DD" */
-    findByDate(date) {
+    /** @param date "AAAA-MM-DD" */
+    findByDate(date: string): Booking[] {
         return this.findAll().filter((booking) => booking.date === date);
     }
 
-    /** @returns {boolean} true se conseguiu salvar. */
-    add(booking) {
+    /** @returns true se conseguiu salvar. */
+    add(booking: Booking): boolean {
         return this.#write([...this.findAll(), booking]);
     }
 
-    /** @returns {boolean} true se o agendamento existia e foi removido. */
-    remove(id) {
+    /** @returns true se o agendamento existia e foi removido. */
+    remove(id: string): boolean {
         const all = this.findAll();
         const remaining = all.filter((booking) => booking.id !== id);
         if (remaining.length === all.length) {
@@ -57,17 +59,17 @@ export class BookingRepository {
         return this.#write(remaining);
     }
 
-    #read() {
+    #read(): unknown[] {
         try {
             const raw = this.#storage.getItem(this.#key);
-            const parsed = raw ? JSON.parse(raw) : [];
-            return Array.isArray(parsed) ? parsed : [];
+            const parsed: unknown = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? (parsed as unknown[]) : [];
         } catch {
             return [];
         }
     }
 
-    #write(bookings) {
+    #write(bookings: readonly Booking[]): boolean {
         try {
             this.#storage.setItem(this.#key, JSON.stringify(bookings));
             return true;

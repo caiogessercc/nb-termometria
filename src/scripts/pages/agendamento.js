@@ -3,7 +3,7 @@ import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../config/booking.
 import { openOfficialSiteDialog } from "../components/official-site-dialog.js";
 import { BookingForm } from "../booking/booking-form.js";
 import { BookingList } from "../booking/booking-list.js";
-import { BookingRepository } from "../booking/booking-repository.js";
+import { BookingRepository } from "../booking/booking-repository.ts";
 import { BookingService } from "../booking/booking-service.ts";
 import { BookingValidator } from "../booking/booking-validator.ts";
 import { formatDateLong } from "../booking/date-utils.ts";
