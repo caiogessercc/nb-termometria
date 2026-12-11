@@ -1,4 +1,4 @@
-import { createElement } from "../utils/dom.js";
+import { createElement } from "../utils/dom.ts";
 
 const EMBED_URL = "https://www.google.com/maps";
 const DEFAULT_ZOOM = 15;

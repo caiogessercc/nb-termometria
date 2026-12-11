@@ -1,4 +1,4 @@
-import { onReady } from "../utils/dom.js";
+import { onReady } from "../utils/dom.ts";
 import { Carousel } from "../components/carousel.js";
 
 onReady(() => {

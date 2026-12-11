@@ -1,4 +1,4 @@
-import { onReady } from "../utils/dom.js";
+import { onReady } from "../utils/dom.ts";
 import { VideoEmbed } from "../components/video-embed.js";
 import { MapEmbed } from "../components/map-embed.js";
 

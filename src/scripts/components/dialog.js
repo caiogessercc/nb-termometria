@@ -1,4 +1,4 @@
-import { createElement } from "../utils/dom.js";
+import { createElement } from "../utils/dom.ts";
 
 let dialogCount = 0;
 

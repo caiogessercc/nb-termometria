@@ -1,4 +1,4 @@
-import { createElement } from "../utils/dom.js";
+import { createElement } from "../utils/dom.ts";
 
 const EMBED_URL = "https://www.youtube-nocookie.com/embed/";
 const POSTER_URL = "https://i.ytimg.com/vi/";

@@ -1,4 +1,4 @@
-import { createElement } from "../utils/dom.js";
+import { createElement } from "../utils/dom.ts";
 import { BookingError } from "./booking-error.js";
 
 const GENERAL_ERROR_SELECTOR = '[data-js="booking-form-error"]';

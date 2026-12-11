@@ -1,4 +1,4 @@
-import { createElement } from "../utils/dom.js";
+import { createElement } from "../utils/dom.ts";
 import { formatDateLong } from "./date-utils.js";
 
 /** Mostra os agendamentos salvos e permite cancelar. */

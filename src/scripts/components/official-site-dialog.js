@@ -1,4 +1,4 @@
-import { createElement } from "../utils/dom.js";
+import { createElement } from "../utils/dom.ts";
 import { CONTACT } from "../config/site.ts";
 import { Dialog } from "./dialog.js";
 

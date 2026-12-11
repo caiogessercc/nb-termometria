@@ -1,4 +1,4 @@
-import { onReady } from "../utils/dom.js";
+import { onReady } from "../utils/dom.ts";
 import { Header } from "../components/header.js";
 
 /** Liga o comportamento do menu. Header e footer já vêm prontos no HTML. */
