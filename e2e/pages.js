@@ -8,6 +8,7 @@ export const PAGES = [
     { name: "Sobre", path: "/sobre/" },
     { name: "Contato", path: "/contato/" },
     { name: "Agendamento", path: "/agendamento/" },
+    { name: "FAQ", path: "/faq/" },
     { name: "404", path: "/404.html" },
     { name: "Produto: Cabo Pêndulo", path: "/produtos/cabo-pendulo/" },
     {
