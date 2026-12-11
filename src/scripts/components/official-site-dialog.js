@@ -1,5 +1,5 @@
 import { createElement } from "../utils/dom.js";
-import { CONTACT } from "../config/site.js";
+import { CONTACT } from "../config/site.ts";
 import { Dialog } from "./dialog.js";
 
 const OFFICIAL_CONTACT_URL = "https://nbtermometria.com.br/contato/";

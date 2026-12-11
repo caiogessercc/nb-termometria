@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../src/scripts/config/booking.js";
+import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../src/scripts/config/booking.ts";
 import { BookingError } from "../src/scripts/booking/booking-error.js";
 import { BookingRepository } from "../src/scripts/booking/booking-repository.js";
 import { BookingService } from "../src/scripts/booking/booking-service.js";

@@ -1,5 +1,5 @@
 import { onReady } from "../utils/dom.js";
-import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../config/booking.js";
+import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../config/booking.ts";
 import { openOfficialSiteDialog } from "../components/official-site-dialog.js";
 import { BookingForm } from "../booking/booking-form.js";
 import { BookingList } from "../booking/booking-list.js";
