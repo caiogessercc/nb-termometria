@@ -2,6 +2,22 @@ import { createElement } from "../utils/dom.ts";
 
 let dialogCount = 0;
 
+export type DialogVariant = "primary" | "secondary";
+
+export interface DialogAction {
+    readonly label: string;
+    readonly href?: string;
+    readonly external?: boolean;
+    readonly variant?: DialogVariant;
+    readonly onClick?: () => void;
+}
+
+export interface DialogOptions {
+    readonly title: string;
+    readonly content?: readonly (Node | string)[];
+    readonly actions?: readonly DialogAction[];
+}
+
 /**
  * Janela modal sobre o <dialog> nativo (foco preso, Esc fecha e o foco volta ao botão de origem).
  * Cada open() cria um <dialog> novo e o remove ao fechar.
@@ -13,40 +29,36 @@ let dialogCount = 0;
  * }).open();
  */
 export class Dialog {
-    #title;
-    #content;
-    #actions;
-    #element = null;
+    readonly #title: string;
+    readonly #content: readonly (Node | string)[];
+    readonly #actions: readonly DialogAction[];
+    #element: HTMLDialogElement | null = null;
 
-    /**
-     * @param {{ title: string, content?: Array<Node|string>,
-     *           actions?: Array<{ label: string, href?: string, external?: boolean,
-     *                             variant?: "primary"|"secondary", onClick?: () => void }> }} options
-     */
-    constructor({ title, content = [], actions = [] }) {
+    constructor({ title, content = [], actions = [] }: DialogOptions) {
         this.#title = title;
         this.#content = content;
         this.#actions = actions;
     }
 
-    get isOpen() {
+    get isOpen(): boolean {
         return this.#element?.open === true;
     }
 
-    open() {
+    open(): void {
         if (this.isOpen) {
             return;
         }
-        this.#element = this.#build();
-        document.body.append(this.#element);
-        this.#element.showModal();
+        const element = this.#build();
+        this.#element = element;
+        document.body.append(element);
+        element.showModal();
     }
 
-    close() {
+    close(): void {
         this.#element?.close();
     }
 
-    #build() {
+    #build(): HTMLDialogElement {
         dialogCount += 1;
         const titleId = `dialog-title-${dialogCount}`;
         const body = createElement("div", {
@@ -77,16 +89,26 @@ export class Dialog {
                 element.close();
             }
         });
-        element.addEventListener("close", () => element.remove(), {
-            once: true,
-        });
+        element.addEventListener(
+            "close",
+            () => {
+                element.remove();
+            },
+            { once: true },
+        );
         return element;
     }
 
-    #createAction({ label, href, external = false, variant = "secondary", onClick }) {
+    #createAction({
+        label,
+        href,
+        external = false,
+        variant = "secondary",
+        onClick,
+    }: DialogAction): HTMLElement {
         const className = `button button--${variant}`;
         if (href) {
-            const attrs = external
+            const attrs: Record<string, string> = external
                 ? { href, target: "_blank", rel: "noopener noreferrer" }
                 : { href };
             const hint = external
