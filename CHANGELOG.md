@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.5](https://github.com/caiogessercc/nb-termometria/compare/v1.1.4...v1.1.5) (2026-12-11)
+
+
+### Refatoração
+
+* migra os scripts do site para TypeScript ([#64](https://github.com/caiogessercc/nb-termometria/issues/64)) ([604623a](https://github.com/caiogessercc/nb-termometria/commit/604623a35f303513165a88e187edb9d701a56092))
+
 ## [1.1.4](https://github.com/caiogessercc/nb-termometria/compare/v1.1.3...v1.1.4) (2026-12-10)
 
 
