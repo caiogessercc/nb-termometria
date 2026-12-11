@@ -1,5 +1,5 @@
 import { onReady } from "../utils/dom.ts";
-import { Carousel } from "../components/carousel.js";
+import { Carousel } from "../components/carousel.ts";
 
 onReady(() => {
     document
