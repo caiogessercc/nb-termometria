@@ -1,5 +1,5 @@
 import { onReady } from "../utils/dom.ts";
-import { Header } from "../components/header.js";
+import { Header } from "../components/header.ts";
 
 /** Liga o comportamento do menu. Header e footer já vêm prontos no HTML. */
 onReady(() => {

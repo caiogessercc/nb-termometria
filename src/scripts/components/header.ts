@@ -1,26 +1,22 @@
-/** Deve ser igual ao breakpoint de header.css (mobile-first). */
 const DESKTOP_QUERY = "(min-width: 56.25em)";
 
 /**
  * Comportamento do menu do header no celular.
  * O HTML (marca, botão e navegação) já vem pronto na página. Sem JavaScript o menu
- * fica sempre visível e o botão fica escondido (ver a classe "js" em header.css).
+ * fica sempre visível e o botão fica escondido.
  * @example
  * new Header(document.querySelector('[data-js="header"]')).init();
  */
 export class Header {
-    #element;
-    #toggle;
-    #abort = null;
+    readonly #element: HTMLElement;
+    readonly #toggle: HTMLElement;
+    #abort: AbortController | null = null;
 
-    /**
-     * @param {HTMLElement} element O <header> com um botão .header__toggle.
-     */
-    constructor(element) {
+    constructor(element: Element | null) {
         if (!(element instanceof HTMLElement)) {
             throw new TypeError("Header espera um elemento HTML.");
         }
-        const toggle = element.querySelector(".header__toggle");
+        const toggle = element.querySelector<HTMLElement>(".header__toggle");
         if (!toggle) {
             throw new TypeError("Header precisa de um botão .header__toggle.");
         }
@@ -28,21 +24,29 @@ export class Header {
         this.#toggle = toggle;
     }
 
-    /** @returns {boolean} true se o menu do celular estiver aberto. */
-    get isOpen() {
+    get isOpen(): boolean {
         return this.#toggle.getAttribute("aria-expanded") === "true";
     }
 
-    /** Registra os eventos do menu. */
-    init() {
+    init(): void {
         this.destroy();
         this.#abort = new AbortController();
         const { signal } = this.#abort;
 
-        this.#toggle.addEventListener("click", () => this.#setOpen(!this.isOpen), { signal });
-        this.#element.addEventListener("keydown", (event) => this.#closeOnEscape(event), {
-            signal,
-        });
+        this.#toggle.addEventListener(
+            "click",
+            () => {
+                this.#setOpen(!this.isOpen);
+            },
+            { signal },
+        );
+        this.#element.addEventListener(
+            "keydown",
+            (event) => {
+                this.#closeOnEscape(event);
+            },
+            { signal },
+        );
         window.matchMedia(DESKTOP_QUERY).addEventListener(
             "change",
             (event) => {
@@ -54,18 +58,17 @@ export class Header {
         );
     }
 
-    /** Remove os eventos e fecha o menu. */
-    destroy() {
+    destroy(): void {
         this.#abort?.abort();
         this.#abort = null;
         this.#setOpen(false);
     }
 
-    #setOpen(isOpen) {
+    #setOpen(isOpen: boolean): void {
         this.#toggle.setAttribute("aria-expanded", String(isOpen));
     }
 
-    #closeOnEscape(event) {
+    #closeOnEscape(event: KeyboardEvent): void {
         if (event.key === "Escape" && this.isOpen) {
             this.#setOpen(false);
             this.#toggle.focus();
