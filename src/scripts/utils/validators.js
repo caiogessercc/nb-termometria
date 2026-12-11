@@ -1,5 +1,5 @@
 import { isEmpty, validateEmail, validateName } from "../booking/field-rules.js";
-import { validatePhone } from "./phone.js";
+import { validatePhone } from "./phone.ts";
 
 /**
  * Regras de validação do formulário de contato. Cada regra recebe o valor

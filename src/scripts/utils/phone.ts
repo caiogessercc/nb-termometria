@@ -1,3 +1,5 @@
+import { toText } from "./text.ts";
+
 export const COUNTRY_CODE = "55";
 
 const COUNTRY_CODE_LENGTH = 2;
@@ -11,24 +13,31 @@ export const PHONE_COUNTRY_MESSAGE = "Use o código +55 ou digite apenas o DDD e
 export const PHONE_INVALID_MESSAGE =
     "Informe um telefone válido, como (99) 99999-9999 ou +55 (99) 99999-9999.";
 
+export interface ParsedPhone {
+    international: boolean;
+    countryCode: string;
+    national: string;
+}
+
+interface PhoneValidationOptions {
+    required?: boolean;
+}
+
 /**
- * Mantém apenas os dígitos de um texto.
- * @param {unknown} value
- * @returns {string}
+ * @param value qualquer valor; é convertido para texto
  */
-export function extractDigits(value) {
-    return String(value ?? "").replace(/\D/g, "");
+export function extractDigits(value: unknown): string {
+    return toText(value).replace(/\D/g, "");
 }
 
 /**
  * Decide se o valor está no modo internacional. Com "+" é sempre
  * internacional. Sem "+", mais de 11 dígitos começando por 55 só podem
- * ser um número com código do país (caso típico do autocomplete).
- * @param {string} raw
- * @param {string} digits
- * @returns {boolean}
+ * ser um número com código do país.
+ * @param raw texto original
+ * @param digits somente os dígitos do texto original
  */
-function isInternational(raw, digits) {
+function isInternational(raw: string, digits: string): boolean {
     if (raw.trimStart().startsWith("+")) {
         return true;
     }
@@ -36,12 +45,10 @@ function isInternational(raw, digits) {
 }
 
 /**
- * Separa um telefone em código do país e número nacional.
- * @param {unknown} value
- * @returns {{international: boolean, countryCode: string, national: string}}
+ * @param value telefone em qualquer formato
  */
-export function parsePhone(value) {
-    const raw = String(value ?? "");
+export function parsePhone(value: unknown): ParsedPhone {
+    const raw = toText(value);
     const digits = extractDigits(raw);
     const international = isInternational(raw, digits);
     if (!international) {
@@ -59,13 +66,10 @@ export function parsePhone(value) {
 }
 
 /**
- * Formata o número nacional de forma progressiva. Não acrescenta
- * caracteres literais "sobrando" no fim, para o Backspace funcionar.
  * Celular (começa com 9) usa 5-4; fixo usa 4-4.
- * @param {string} national somente dígitos
- * @returns {string}
+ * @param national somente dígitos
  */
-function formatNational(national) {
+function formatNational(national: string): string {
     if (national.length === 0) {
         return "";
     }
@@ -87,10 +91,9 @@ function formatNational(national) {
 
 /**
  * Formata para "+55 (99) 99999-9999" (com "+") ou "(99) 99999-9999" (sem).
- * @param {unknown} value
- * @returns {string}
+ * @param value telefone em qualquer formato
  */
-export function formatPhone(value) {
+export function formatPhone(value: unknown): string {
     const { international, countryCode, national } = parsePhone(value);
     const nationalText = formatNational(national);
     if (!international) {
@@ -102,11 +105,13 @@ export function formatPhone(value) {
 
 /**
  * Valida o telefone. Retorna a mensagem de erro ou "" quando válido.
- * @param {unknown} value
- * @param {{required?: boolean}} [options]
- * @returns {string}
+ * @param value telefone em qualquer formato
+ * @param options required: exige o preenchimento
  */
-export function validatePhone(value, { required = false } = {}) {
+export function validatePhone(
+    value: unknown,
+    { required = false }: PhoneValidationOptions = {},
+): string {
     if (extractDigits(value).length === 0) {
         return required ? PHONE_REQUIRED_MESSAGE : "";
     }
@@ -123,19 +128,18 @@ export function validatePhone(value, { required = false } = {}) {
 }
 
 /**
- * @param {unknown} value
- * @returns {boolean} true se for um telefone preenchido e válido
+ * @param value telefone em qualquer formato
+ * @returns true se for um telefone preenchido e válido
  */
-export function isValidPhone(value) {
+export function isValidPhone(value: unknown): boolean {
     return validatePhone(value, { required: true }) === "";
 }
 
 /**
  * Converte para o formato E.164 (+5566984675119), útil para armazenar.
- * @param {unknown} value
- * @returns {string}
+ * @param value telefone em qualquer formato
  */
-export function toE164(value) {
+export function toE164(value: unknown): string {
     const { international, countryCode, national } = parsePhone(value);
     return `+${international ? countryCode : COUNTRY_CODE}${national}`;
 }

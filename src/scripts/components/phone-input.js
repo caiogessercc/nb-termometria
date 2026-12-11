@@ -1,4 +1,4 @@
-import { extractDigits, formatPhone, validatePhone } from "../utils/phone.js";
+import { extractDigits, formatPhone, validatePhone } from "../utils/phone.ts";
 
 const DELETE_BACKWARD = "deleteContentBackward";
 
