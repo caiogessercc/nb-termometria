@@ -15,10 +15,6 @@ export class BookingList {
     readonly #onChange: () => void;
     #abort: AbortController | null = null;
 
-    /**
-     * @param container
-     * @param options
-     */
     constructor(container: Element | null, { service, onChange }: BookingListOptions) {
         if (!(container instanceof HTMLElement)) {
             throw new TypeError("BookingList espera um elemento HTML.");

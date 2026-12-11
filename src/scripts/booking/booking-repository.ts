@@ -22,10 +22,6 @@ export class BookingRepository implements BookingStore {
     readonly #storage: KeyValueStorage;
     readonly #key: string;
 
-    /**
-     * @param storage
-     * @param key
-     */
     constructor(storage: KeyValueStorage | null, key: string) {
         this.#storage = storage ?? createMemoryStorage();
         this.#key = key;
