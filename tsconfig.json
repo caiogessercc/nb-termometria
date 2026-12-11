@@ -1,5 +1,12 @@
 {
     "extends": "astro/tsconfigs/strict",
+    "compilerOptions": {
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true
+    },
     "include": [".astro/types.d.ts", "**/*"],
     "exclude": ["dist", "coverage", "playwright-report", "test-results", ".lighthouseci"]
 }
