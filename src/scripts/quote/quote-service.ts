@@ -22,7 +22,7 @@ function trim(value: string | undefined): string {
     return (value ?? "").trim();
 }
 
-function normalize(data: QuoteInput): NewQuoteFields {
+export function normalizeQuoteInput(data: QuoteInput): NewQuoteFields {
     const requestType = trim(data.requestType);
     const unitType = trim(data.unitType);
     const capacityValue = parseDecimal(trim(data.capacityValue));
@@ -67,7 +67,7 @@ export class QuoteService {
         if (Object.keys(errors).length > 0) {
             throw new QuoteError(errors);
         }
-        const quote = Quote.create(normalize(data), now);
+        const quote = Quote.create(normalizeQuoteInput(data), now);
         if (!(await this.#repository.add(quote))) {
             throw new QuoteError({ form: "Não foi possível salvar o orçamento neste navegador." });
         }
