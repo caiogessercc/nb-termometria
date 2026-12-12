@@ -45,14 +45,6 @@ const REQUIRED_TEXT_FIELDS = [
     "createdAt",
 ] as const satisfies readonly (keyof QuoteData)[];
 
-const OPTIONAL_TEXT_FIELDS = [
-    "requestTypeOther",
-    "unitTypeOther",
-    "capacityUnit",
-    "company",
-    "notes",
-] as const satisfies readonly (keyof QuoteData)[];
-
 /**
  * Protocolo legível, no formato ORC-AAAAMMDD-XXXX.
  * @param now instante de criação
@@ -216,5 +208,3 @@ export class Quote {
         };
     }
 }
-
-export { OPTIONAL_TEXT_FIELDS };
