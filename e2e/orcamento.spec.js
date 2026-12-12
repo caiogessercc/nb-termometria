@@ -136,6 +136,22 @@ test.describe("orçamento com JavaScript", () => {
         ).toBeVisible();
     });
 
+    test("pagina a lista de 3 em 3", async ({ page }) => {
+        for (let index = 0; index < 4; index += 1) {
+            await createQuote(page);
+        }
+
+        const cards = page.locator(".quote-card");
+        await expect(cards).toHaveCount(3);
+        await expect(page.getByText("Página 1 de 2", { exact: true })).toBeVisible();
+        await expect(page.getByRole("button", { name: "Anterior" })).toBeDisabled();
+
+        await page.getByRole("button", { name: "Próxima" }).click();
+        await expect(cards).toHaveCount(1);
+        await expect(page.getByText("Página 2 de 2", { exact: true })).toBeVisible();
+        await expect(page.getByRole("button", { name: "Anterior" })).toBeFocused();
+    });
+
     test("lembra os dados de contato e permite apagá-los", async ({ page }) => {
         await createQuote(page, { remember: true });
         await page.reload();

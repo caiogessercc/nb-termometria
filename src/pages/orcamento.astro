@@ -152,16 +152,10 @@ const jsonLd = {
                                     id={`quote-productSlugs-${product.id}`}
                                     name="productSlugs[]"
                                     value={product.id}
-                                    aria-describedby={`quote-productSlugs-${product.id}-hint`}
                                 />
                                 <label for={`quote-productSlugs-${product.id}`}>
                                     {product.data.name}
                                 </label>
-                                <span
-                                    id={`quote-productSlugs-${product.id}-hint`}
-                                    class="choice__hint"
-                                    >{product.data.summary}</span
-                                >
                             </div>)}
                         </div>
                         <p
@@ -191,7 +185,7 @@ const jsonLd = {
                     <TextField
                         name="unitCount"
                         label="Quantidade de unidades"
-                        hint="Quantos silos ou armazéns este pedido inclui."
+                        hint="Quantos silos ou armazéns este pedido inclui. Exemplo: 2"
                         inputmode="numeric"
                         autocomplete="off"
                         required
@@ -203,19 +197,22 @@ const jsonLd = {
                     >
                         <legend class="group__legend">Capacidade de armazenagem (opcional)</legend>
                         <p id="quote-capacity-hint" class="group__hint">
-                            Capacidade estática de cada unidade. Se não souber, deixe em branco.
+                            Capacidade de cada unidade, não a soma de todas. Se não souber, deixe em
+                            branco.
                         </p>
                         <div class="field-row">
                             <TextField
                                 name="capacityValue"
-                                label="Valor"
+                                label="Capacidade de cada unidade"
+                                hint="Exemplo: 12000"
                                 suffix=""
                                 inputmode="decimal"
                                 autocomplete="off"
                             />
                             <SelectField
                                 name="capacityUnit"
-                                label="Unidade"
+                                label="Medida"
+                                hint="Toneladas ou metros cúbicos"
                                 suffix=""
                                 options={capacityUnits}
                             />
@@ -225,6 +222,7 @@ const jsonLd = {
                         <TextField
                             name="city"
                             label="Cidade da unidade"
+                            hint="Exemplo: Sorriso"
                             autocomplete="address-level2"
                             maxlength={QUOTE_RULES.cityMaxLength}
                             required
@@ -232,6 +230,7 @@ const jsonLd = {
                         <SelectField
                             name="state"
                             label="Estado (UF)"
+                            hint="Exemplo: MT"
                             autocomplete="address-level1"
                             options={states}
                             required
@@ -363,10 +362,13 @@ const jsonLd = {
                 </div>
             </form>
         </section>
-        <section class="quote__section" aria-labelledby="orcamento-lista-titulo">
+        <section
+            class="quote__section quote__section--list"
+            aria-labelledby="orcamento-lista-titulo"
+        >
             <h2 id="orcamento-lista-titulo">Meus orçamentos</h2>
             <p>Os orçamentos ficam salvos apenas neste navegador.</p>
-            <div data-js="quote-list" tabindex="-1" aria-live="polite"></div>
+            <div class="quote-list" data-js="quote-list" tabindex="-1" aria-live="polite"></div>
         </section>
     </main>
     <script>
