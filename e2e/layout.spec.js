@@ -11,6 +11,7 @@ const ATUAL = {
     "/agendamento/": "Agendamento",
     "/contato/": "Contato",
     "/faq/": "FAQ",
+    "/orcamento/": "Orçamento",
 };
 
 test.use({ javaScriptEnabled: false });
@@ -59,7 +60,7 @@ test("menu e rodapé funcionam sem JavaScript", async ({ page }) => {
 
     const nav = page.getByRole("navigation", { name: "Principal" });
     await expect(nav).toBeVisible();
-    await expect(nav.getByRole("link")).toHaveCount(6);
+    await expect(nav.getByRole("link")).toHaveCount(7);
     await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
 

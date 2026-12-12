@@ -1,0 +1,227 @@
+@layer components {
+    .quote [hidden] {
+        display: none;
+    }
+
+    .quote {
+        display: grid;
+        gap: var(--space-4);
+        padding-block: var(--space-6);
+    }
+
+    .quote > * {
+        inline-size: min(100%, 52rem);
+        margin-inline: auto;
+    }
+
+    .quote > p {
+        margin-block: 0;
+    }
+
+    .quote__section {
+        padding: var(--space-4);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-2);
+        background: var(--color-surface-alt);
+    }
+
+    .quote__section > h2 {
+        margin: 0 0 var(--space-2);
+    }
+
+    .quote__section > p {
+        margin: 0 0 var(--space-4);
+        color: var(--color-text-muted);
+    }
+
+    .quote-progress {
+        display: flex;
+        gap: var(--space-2);
+        margin: 0 0 var(--space-4);
+        padding: 0;
+        list-style: none;
+    }
+
+    .quote-progress__item {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--space-1);
+        padding-block-start: var(--space-2);
+        border-block-start: var(--space-1) solid var(--color-border);
+        color: var(--color-text-muted);
+        font-size: var(--font-size-sm);
+    }
+
+    .quote-progress__item[data-state="done"] {
+        border-color: var(--color-primary);
+    }
+
+    .quote-progress__item[aria-current="step"] {
+        border-color: var(--color-primary);
+        color: var(--color-text);
+        font-weight: var(--font-weight-bold);
+    }
+
+    .quote__form > .field__error:not(:empty) {
+        margin: 0 0 var(--space-4);
+        padding: var(--space-3);
+        border-left: var(--space-1) solid var(--color-danger);
+        background: var(--color-surface);
+        font-size: var(--font-size-base);
+    }
+
+    .quote-step__title {
+        margin: 0 0 var(--space-4);
+        font-size: var(--font-size-xl);
+        scroll-margin-block-start: calc(var(--header-height) + var(--space-4));
+    }
+
+    .quote-step > p {
+        margin: 0 0 var(--space-4);
+    }
+
+    .quote__notice {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        margin-block-end: var(--space-4);
+        padding: var(--space-3);
+        border-left: var(--space-1) solid var(--color-primary);
+        background: var(--color-surface);
+    }
+
+    .quote__notice > p {
+        margin: 0;
+    }
+
+    .quote__actions {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: var(--space-3);
+        margin-block-start: var(--space-4);
+    }
+
+    .quote__actions .button {
+        inline-size: 100%;
+    }
+
+    .quote-summary__block {
+        margin-block-end: var(--space-3);
+        padding: var(--space-3) var(--space-4);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-2);
+        background: var(--color-surface);
+    }
+
+    .quote-summary__header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        margin-block-end: var(--space-2);
+    }
+
+    .quote-summary__title {
+        margin: 0;
+        font-size: var(--font-size-lg);
+    }
+
+    .quote-summary__list {
+        display: grid;
+        gap: var(--space-2);
+        margin: 0;
+    }
+
+    .quote-summary__list > div {
+        display: grid;
+        gap: var(--space-1);
+    }
+
+    .quote-summary__list dt {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-sm);
+    }
+
+    .quote-summary__list dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .quote-list__items {
+        display: grid;
+        gap: var(--space-3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .quote-list__empty {
+        margin: 0;
+        color: var(--color-text-muted);
+    }
+
+    .quote-card {
+        display: grid;
+        gap: var(--space-1);
+        justify-items: start;
+        padding: var(--space-3) var(--space-4);
+        border: var(--border-width) solid var(--color-border);
+        border-left: var(--space-1) solid var(--color-primary);
+        border-radius: var(--radius-2);
+        background: var(--color-surface);
+    }
+
+    .quote-card__protocol {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: var(--font-size-sm);
+    }
+
+    .quote-card__title {
+        margin: 0;
+        font-size: var(--font-size-lg);
+    }
+
+    .quote-card__line {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .quote-card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-block-start: var(--space-2);
+    }
+
+    @media (min-width: 37.5em) {
+        .quote__actions {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        .quote__actions .button {
+            inline-size: auto;
+        }
+
+        .quote__next,
+        .quote__submit {
+            margin-inline-start: auto;
+        }
+
+        .quote-summary__list > div {
+            grid-template-columns: minmax(8rem, 12rem) 1fr;
+            gap: var(--space-3);
+        }
+    }
+
+    @media (min-width: 56.25em) {
+        .quote__section {
+            padding: var(--space-6);
+        }
+    }
+}
