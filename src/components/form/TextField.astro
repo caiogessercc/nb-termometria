@@ -1,0 +1,52 @@
+---
+interface Props {
+    name: string;
+    label: string;
+    required?: boolean;
+    suffix?: string;
+    hint?: string;
+    type?: "text" | "email" | "tel";
+    inputmode?: "text" | "numeric" | "decimal" | "tel" | "email";
+    autocomplete?: string;
+    maxlength?: number;
+    mask?: "phone";
+    startHidden?: boolean;
+    otherFor?: string;
+}
+
+const {
+    name,
+    label,
+    required = false,
+    suffix,
+    hint,
+    type = "text",
+    inputmode,
+    autocomplete,
+    maxlength,
+    mask,
+    startHidden = false,
+    otherFor,
+} = Astro.props;
+
+const id = `quote-${name}`;
+const describedBy = [hint ? `${id}-hint` : null, `${id}-erro`].filter(Boolean).join(" ");
+const marker = suffix ?? (required ? " *" : " (opcional)");
+---
+
+<div class="field" data-field={name} data-other-for={otherFor} hidden={startHidden}>
+    <label for={id}>{label}{marker}</label>
+    {hint && <p id={`${id}-hint`} class="field__hint">{hint}</p>}
+    <input
+        type={type}
+        id={id}
+        name={name}
+        inputmode={inputmode}
+        autocomplete={autocomplete}
+        maxlength={maxlength}
+        required={required}
+        aria-describedby={describedBy}
+        data-js={mask}
+    />
+    <p id={`${id}-erro`} class="field__error" data-error-for={name} aria-live="polite"></p>
+</div>
