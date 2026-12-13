@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/caiogessercc/nb-termometria/compare/v1.4.0...v1.5.0) (2026-12-13)
+
+
+### Funcionalidades
+
+* adiciona a página de orçamento em etapas com perfil de contato compartilhado ([#72](https://github.com/caiogessercc/nb-termometria/issues/72)) ([d1a4213](https://github.com/caiogessercc/nb-termometria/commit/d1a42138e276ec78037fa37fa46372394f70cbf3))
+
 ## [1.4.0](https://github.com/caiogessercc/nb-termometria/compare/v1.3.0...v1.4.0) (2026-12-11)
 
 
