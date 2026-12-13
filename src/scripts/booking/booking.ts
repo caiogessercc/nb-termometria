@@ -1,4 +1,5 @@
 import { timeToMinutes } from "./date-utils.ts";
+import { generateId } from "../utils/id.ts";
 
 export interface BookingData {
     readonly id: string;
@@ -36,13 +37,6 @@ function isStoredBooking(data: unknown): data is StoredBooking {
         const value = fields[field];
         return typeof value === "string" && value !== "";
     });
-}
-
-function generateId(): string {
-    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-        return crypto.randomUUID();
-    }
-    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
 export class Booking {

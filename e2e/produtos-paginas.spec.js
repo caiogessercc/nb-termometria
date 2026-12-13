@@ -17,7 +17,7 @@ for (const { name, path } of PRODUTOS) {
         ).toBeVisible();
         await expect(page.getByRole("link", { name: "Solicitar orçamento" })).toHaveAttribute(
             "href",
-            "/agendamento/",
+            /^\/orcamento\/\?produto=[a-z0-9-]+$/,
         );
         await expect(page.getByRole("link", { name: "Voltar aos produtos" })).toHaveAttribute(
             "href",

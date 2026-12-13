@@ -1,0 +1,41 @@
+---
+import type { QuoteOption } from "../../scripts/config/quote.ts";
+import TextField from "./TextField.astro";
+
+interface Props {
+    name: string;
+    legend: string;
+    options: readonly QuoteOption[];
+    required?: boolean;
+    hint?: string;
+    other?: { name: string; label: string };
+}
+
+const { name, legend, options, required = false, hint, other } = Astro.props;
+
+const id = `quote-${name}`;
+const describedBy = [hint ? `${id}-hint` : null, `${id}-erro`].filter(Boolean).join(" ");
+---
+
+<fieldset class="group" id={id} role="radiogroup" aria-describedby={describedBy} data-field={name}>
+    <legend class="group__legend">{legend}{required ? " *" : " (opcional)"}</legend>
+    {hint && <p id={`${id}-hint`} class="group__hint">{hint}</p>}
+    <div class="group__options">
+        {options.map((option) => <div class="choice">
+            <input
+                type="radio"
+                id={`${id}-${option.id}`}
+                name={name}
+                value={option.id}
+                required={required}
+                aria-describedby={option.hint ? `${id}-${option.id}-hint` : undefined}
+            />
+            <label for={`${id}-${option.id}`}>{option.label}</label>
+            {option.hint && <span id={`${id}-${option.id}-hint`} class="choice__hint"
+                >{option.hint}</span
+            >}
+        </div>)}
+    </div>
+    <p id={`${id}-erro`} class="field__error" data-error-for={name} aria-live="polite"></p>
+</fieldset>
+{other && <TextField name={other.name} label={other.label} required startHidden otherFor={name} />}

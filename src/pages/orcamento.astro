@@ -1,0 +1,378 @@
+---
+import { getCollection } from "astro:content";
+import RadioGroup from "../components/form/RadioGroup.astro";
+import SelectField from "../components/form/SelectField.astro";
+import TextField from "../components/form/TextField.astro";
+import Layout from "../layouts/Layout.astro";
+import {
+    CAPACITY_UNITS,
+    CONTACT_METHODS,
+    QUOTE_RULES,
+    REQUEST_TYPES,
+    STATES,
+    UNIT_TYPES,
+} from "../scripts/config/quote.ts";
+import { QUOTE_STEPS } from "../scripts/quote/quote-validator.ts";
+
+const title = "Orçamento de termometria para silos e armazéns | NB Termometria";
+const description =
+    "Monte o pedido de orçamento de termometria para silos e armazéns de grãos com a NB Termometria, em Sorriso, MT.";
+
+const products = (await getCollection("produtos")).sort((a, b) => a.data.order - b.data.order);
+
+const REVIEW_TITLE = "Revisão";
+const stepTitles = [...QUOTE_STEPS.map((step) => step.title), REVIEW_TITLE];
+const total = stepTitles.length;
+const stepHeading = (index: number) => `Passo ${index + 1} de ${total}: ${stepTitles[index]}`;
+
+const capacityUnits = CAPACITY_UNITS.map(({ id, label }) => ({ value: id, label }));
+const states = STATES.map((state) => ({ value: state, label: state }));
+
+const url = (path: string) => new URL(path, Astro.site).href;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": url("/#organization"),
+            name: "NB Termometria",
+            legalName: "NB Termometria LTDA ME",
+            url: url("/"),
+        },
+        {
+            "@type": "WebSite",
+            "@id": url("/#website"),
+            url: url("/"),
+            name: "NB Termometria",
+            inLanguage: "pt-BR",
+        },
+        {
+            "@type": "WebPage",
+            "@id": url("/orcamento/#webpage"),
+            url: url("/orcamento/"),
+            name: "Orçamento de termometria para silos e armazéns",
+            inLanguage: "pt-BR",
+            isPartOf: { "@id": url("/#website") },
+            about: { "@id": url("/#organization") },
+            breadcrumb: { "@id": url("/orcamento/#breadcrumb") },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": url("/orcamento/#breadcrumb"),
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: url("/") },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Orçamento",
+                    item: url("/orcamento/"),
+                },
+            ],
+        },
+    ],
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    path="/orcamento/"
+    current="orcamento"
+    styles={[
+        "/css/components/buttons.css",
+        "/css/components/field.css",
+        "/css/components/choice.css",
+        "/css/components/dialog.css",
+        "/css/pages/orcamento.css",
+    ]}
+>
+    <script
+        slot="head"
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd, null, 4)}
+    />
+    <main id="conteudo" class="quote container">
+        <h1>Orçamento</h1>
+        <p>
+            Responda em poucos passos para montar o pedido. Quanto mais detalhes, mais preciso é o
+            dimensionamento do sistema de termometria.
+        </p>
+        <noscript>
+            <p>
+                Para criar o orçamento, ative o JavaScript no navegador. Se preferir, fale com a
+                empresa pela página de <a href="/contato/">Contato</a>.
+            </p>
+        </noscript>
+        <section class="quote__section" aria-labelledby="orcamento-form-titulo">
+            <h2 id="orcamento-form-titulo">Novo orçamento</h2>
+            <p>Campos marcados com * são obrigatórios.</p>
+            <ol class="quote-progress" data-js="quote-progress" hidden>
+                {stepTitles.map((stepTitle, index) => <li
+                    class="quote-progress__item"
+                    data-step-index={index}
+                >
+                    <span class="quote-progress__number" aria-hidden="true">{index + 1}</span>
+                    <span>{stepTitle}</span>
+                </li>)}
+            </ol>
+            <form class="quote__form" data-js="quote-form" novalidate>
+                <p class="field__error" data-js="quote-form-error" role="alert"></p>
+
+                <section
+                    class="quote-step"
+                    data-js="quote-step"
+                    aria-labelledby="orcamento-passo-1"
+                >
+                    <h3 id="orcamento-passo-1" class="quote-step__title" tabindex="-1">
+                        {stepHeading(0)}
+                    </h3>
+                    <RadioGroup
+                        name="requestType"
+                        legend="Tipo de pedido"
+                        options={REQUEST_TYPES}
+                        required
+                        other={{ name: "requestTypeOther", label: "Descreva o que você precisa" }}
+                    />
+                    <fieldset
+                        class="group"
+                        id="quote-productSlugs"
+                        aria-describedby="quote-productSlugs-hint quote-productSlugs-erro"
+                        data-field="productSlugs"
+                    >
+                        <legend class="group__legend">Produtos de interesse (opcional)</legend>
+                        <p id="quote-productSlugs-hint" class="group__hint">
+                            Marque quantos quiser. Se ainda não sabe, deixe em branco.
+                        </p>
+                        <div class="group__options">
+                            {products.map((product) => <div class="choice">
+                                <input
+                                    type="checkbox"
+                                    id={`quote-productSlugs-${product.id}`}
+                                    name="productSlugs[]"
+                                    value={product.id}
+                                />
+                                <label for={`quote-productSlugs-${product.id}`}>
+                                    {product.data.name}
+                                </label>
+                            </div>)}
+                        </div>
+                        <p
+                            id="quote-productSlugs-erro"
+                            class="field__error"
+                            data-error-for="productSlugs"
+                            aria-live="polite"
+                        ></p>
+                    </fieldset>
+                </section>
+
+                <section
+                    class="quote-step"
+                    data-js="quote-step"
+                    aria-labelledby="orcamento-passo-2"
+                >
+                    <h3 id="orcamento-passo-2" class="quote-step__title" tabindex="-1">
+                        {stepHeading(1)}
+                    </h3>
+                    <RadioGroup
+                        name="unitType"
+                        legend="Tipo de unidade armazenadora"
+                        options={UNIT_TYPES}
+                        required
+                        other={{ name: "unitTypeOther", label: "Descreva o tipo de unidade" }}
+                    />
+                    <TextField
+                        name="unitCount"
+                        label="Quantidade de unidades"
+                        hint="Quantos silos ou armazéns este pedido inclui. Exemplo: 2"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        required
+                    />
+                    <fieldset
+                        class="group"
+                        id="quote-capacity"
+                        aria-describedby="quote-capacity-hint"
+                    >
+                        <legend class="group__legend">Capacidade de armazenagem (opcional)</legend>
+                        <p id="quote-capacity-hint" class="group__hint">
+                            Capacidade de cada unidade, não a soma de todas. Se não souber, deixe em
+                            branco.
+                        </p>
+                        <div class="field-row">
+                            <TextField
+                                name="capacityValue"
+                                label="Capacidade de cada unidade"
+                                hint="Exemplo: 12000"
+                                suffix=""
+                                inputmode="decimal"
+                                autocomplete="off"
+                            />
+                            <SelectField
+                                name="capacityUnit"
+                                label="Medida"
+                                hint="Toneladas ou metros cúbicos"
+                                suffix=""
+                                options={capacityUnits}
+                            />
+                        </div>
+                    </fieldset>
+                    <div class="field-row">
+                        <TextField
+                            name="city"
+                            label="Cidade da unidade"
+                            hint="Exemplo: Sorriso"
+                            autocomplete="address-level2"
+                            maxlength={QUOTE_RULES.cityMaxLength}
+                            required
+                        />
+                        <SelectField
+                            name="state"
+                            label="Estado (UF)"
+                            hint="Exemplo: MT"
+                            autocomplete="address-level1"
+                            options={states}
+                            required
+                        />
+                    </div>
+                </section>
+
+                <section
+                    class="quote-step"
+                    data-js="quote-step"
+                    aria-labelledby="orcamento-passo-3"
+                >
+                    <h3 id="orcamento-passo-3" class="quote-step__title" tabindex="-1">
+                        {stepHeading(2)}
+                    </h3>
+                    <div class="quote__notice" data-js="contact-profile-notice" hidden>
+                        <p role="status" data-js="contact-profile-message"></p>
+                        <button
+                            type="button"
+                            class="button button--secondary"
+                            data-js="contact-profile-clear"
+                        >
+                            Limpar dados salvos
+                        </button>
+                    </div>
+                    <TextField name="name" label="Nome" autocomplete="name" required />
+                    <TextField
+                        name="company"
+                        label="Empresa"
+                        autocomplete="organization"
+                        maxlength={QUOTE_RULES.companyMaxLength}
+                    />
+                    <TextField
+                        name="phone"
+                        label="Telefone com DDD, com ou sem +55"
+                        type="tel"
+                        inputmode="tel"
+                        autocomplete="tel"
+                        mask="phone"
+                        required
+                    />
+                    <TextField
+                        name="email"
+                        label="E-mail"
+                        type="email"
+                        autocomplete="email"
+                        required
+                    />
+                    <RadioGroup
+                        name="contactMethod"
+                        legend="Como prefere ser contatado"
+                        options={CONTACT_METHODS}
+                        required
+                    />
+                    <div class="field" data-field="notes">
+                        <label for="quote-notes">Observações (opcional)</label>
+                        <p id="quote-notes-hint" class="field__hint">
+                            Prazos, detalhes da unidade ou qualquer informação que ajude.
+                        </p>
+                        <textarea
+                            id="quote-notes"
+                            name="notes"
+                            rows="4"
+                            maxlength={QUOTE_RULES.notesMaxLength}
+                            aria-describedby="quote-notes-hint quote-notes-erro"
+                        ></textarea>
+                        <p
+                            id="quote-notes-erro"
+                            class="field__error"
+                            data-error-for="notes"
+                            aria-live="polite"
+                        ></p>
+                    </div>
+                    <div class="choice">
+                        <input
+                            type="checkbox"
+                            id="quote-rememberContact"
+                            name="rememberContact"
+                            aria-describedby="quote-rememberContact-hint"
+                        />
+                        <label for="quote-rememberContact"
+                            >Lembrar meus dados neste navegador</label
+                        >
+                        <span id="quote-rememberContact-hint" class="choice__hint">
+                            Nome, e-mail e telefone ficam salvos só neste aparelho e preenchem
+                            também o agendamento. Você pode apagá-los quando quiser.
+                        </span>
+                    </div>
+                </section>
+
+                <section
+                    class="quote-step quote-review"
+                    data-js="quote-review"
+                    aria-labelledby="orcamento-passo-4"
+                    hidden
+                >
+                    <h3 id="orcamento-passo-4" class="quote-step__title" tabindex="-1">
+                        {stepHeading(3)}
+                    </h3>
+                    <p>Confira os dados. Use “Editar” para corrigir qualquer bloco.</p>
+                    <div data-js="quote-summary"></div>
+                </section>
+
+                <div class="quote__actions">
+                    <button
+                        type="button"
+                        class="quote__back button button--secondary"
+                        data-js="quote-back"
+                        hidden
+                    >
+                        Voltar
+                    </button>
+                    <button
+                        type="button"
+                        class="quote__next button button--primary"
+                        data-js="quote-next"
+                        hidden
+                    >
+                        Continuar
+                    </button>
+                    <button
+                        type="submit"
+                        class="quote__submit button button--primary"
+                        data-js="quote-submit"
+                        hidden
+                    >
+                        Criar orçamento
+                    </button>
+                </div>
+            </form>
+        </section>
+        <section
+            class="quote__section quote__section--list"
+            aria-labelledby="orcamento-lista-titulo"
+        >
+            <h2 id="orcamento-lista-titulo">Meus orçamentos</h2>
+            <p>Os orçamentos ficam salvos apenas neste navegador.</p>
+            <div class="quote-list" data-js="quote-list" tabindex="-1" aria-live="polite"></div>
+        </section>
+    </main>
+    <script>
+        import "../scripts/pages/phone-mask.ts";
+        import "../scripts/pages/orcamento.ts";
+    </script>
+</Layout>

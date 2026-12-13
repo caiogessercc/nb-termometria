@@ -1,0 +1,38 @@
+---
+interface Option {
+    value: string;
+    label: string;
+}
+
+interface Props {
+    name: string;
+    label: string;
+    options: readonly Option[];
+    required?: boolean;
+    suffix?: string;
+    hint?: string;
+    autocomplete?: string;
+}
+
+const { name, label, options, required = false, suffix, hint, autocomplete } = Astro.props;
+
+const id = `quote-${name}`;
+const describedBy = [hint ? `${id}-hint` : null, `${id}-erro`].filter(Boolean).join(" ");
+const marker = suffix ?? (required ? " *" : " (opcional)");
+---
+
+<div class="field" data-field={name}>
+    <label for={id}>{label}{marker}</label>
+    {hint && <p id={`${id}-hint`} class="field__hint">{hint}</p>}
+    <select
+        id={id}
+        name={name}
+        autocomplete={autocomplete}
+        required={required}
+        aria-describedby={describedBy}
+    >
+        <option value="">Selecione...</option>
+        {options.map((option) => <option value={option.value}>{option.label}</option>)}
+    </select>
+    <p id={`${id}-erro`} class="field__error" data-error-for={name} aria-live="polite"></p>
+</div>
