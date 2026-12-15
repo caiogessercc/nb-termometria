@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.4](https://github.com/caiogessercc/nb-termometria/compare/v1.7.3...v1.7.4) (2026-12-15)
+
+
+### Refatoração
+
+* prepara o site para vários idiomas ([#92](https://github.com/caiogessercc/nb-termometria/issues/92)) ([d26b542](https://github.com/caiogessercc/nb-termometria/commit/d26b5425083f3f3a43b64ae954a3239fe21268a4))
+
 ## [1.7.3](https://github.com/caiogessercc/nb-termometria/compare/v1.7.2...v1.7.3) (2026-12-15)
 
 
