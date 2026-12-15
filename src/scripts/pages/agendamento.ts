@@ -15,7 +15,10 @@ import {
     SERVICE_TYPES,
     STANDARD_SERVICE_TYPES,
 } from "../config/booking.ts";
+import { CONTACT_PROFILE_KEY } from "../config/contact-profile.ts";
 import { QUOTE_RULES } from "../config/quote.ts";
+import { ContactPrefill } from "../contact/contact-prefill.ts";
+import { ContactProfileStore } from "../contact/contact-profile.ts";
 import type { Quote } from "../quote/quote.ts";
 import { LocalQuoteRepository } from "../quote/quote-repository.ts";
 import { createCatalog, describeRequest, describeUnits } from "../quote/quote-summary.ts";
@@ -76,6 +79,7 @@ function initBooking(
     context: BookingContext | undefined,
     protocols: ReadonlyMap<string, string>,
 ): void {
+    const storage = getLocalStorage();
     const schedule = new Schedule({
         businessHours: BUSINESS_HOURS,
         minLeadDays: BOOKING_RULES.minLeadDays,
@@ -86,13 +90,15 @@ function initBooking(
         serviceTypes: SERVICE_TYPES,
         notesMaxLength: BOOKING_RULES.notesMaxLength,
     });
-    const repository = new BookingRepository(getLocalStorage(), BOOKING_RULES.storageKey);
+    const repository = new BookingRepository(storage, BOOKING_RULES.storageKey);
     const service = new BookingService({
         schedule,
         repository,
         validator,
         serviceTypes: SERVICE_TYPES,
     });
+    const profileStore = new ContactProfileStore(storage, CONTACT_PROFILE_KEY);
+    const prefill = context ? null : new ContactPrefill(formElement, profileStore);
 
     const form = new BookingForm(formElement, {
         service,
@@ -100,7 +106,15 @@ function initBooking(
         serviceTypes: context ? SERVICE_TYPES : STANDARD_SERVICE_TYPES,
         dateLimits: schedule.getDateLimits(),
         ...(context ? { context } : {}),
-        onBooked: (booking) => {
+        onBooked: (booking, { rememberContact }) => {
+            if (rememberContact) {
+                profileStore.save({
+                    name: booking.name,
+                    email: booking.email,
+                    phone: booking.phone,
+                });
+            }
+            prefill?.refresh();
             list.render();
             showConfirmation(booking, service);
         },
@@ -113,6 +127,7 @@ function initBooking(
         },
     });
 
+    prefill?.init();
     form.init();
     list.init();
 }

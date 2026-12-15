@@ -15,13 +15,17 @@ const SLOT_FIELDS = ["serviceId", "date"] as const satisfies readonly BookingFie
 const HIDDEN_FIELD_ERROR =
     "Os dados de contato do orçamento não foram aceitos pelo agendamento. Crie o orçamento novamente.";
 
+export interface BookedOptions {
+    readonly rememberContact: boolean;
+}
+
 export interface BookingFormOptions {
     readonly service: BookingService;
     readonly validator: BookingValidator;
     readonly serviceTypes: readonly Pick<ServiceType, "id" | "label">[];
     readonly dateLimits: DateLimits;
     readonly context?: BookingContext;
-    readonly onBooked?: (booking: Booking) => void;
+    readonly onBooked?: (booking: Booking, options: BookedOptions) => void;
 }
 
 function createOption(value: string, text: string): HTMLOptionElement {
@@ -39,7 +43,7 @@ export class BookingForm {
     readonly #serviceTypes: readonly Pick<ServiceType, "id" | "label">[];
     readonly #dateLimits: DateLimits;
     readonly #context: BookingContext | undefined;
-    readonly #onBooked: (booking: Booking) => void;
+    readonly #onBooked: (booking: Booking, options: BookedOptions) => void;
     #abort: AbortController | null = null;
 
     constructor(
@@ -202,16 +206,22 @@ export class BookingForm {
                 ...this.#readValues(),
                 quoteId: this.#context?.quoteId ?? "",
             });
+            const rememberContact = this.#wantsToRememberContact();
             this.#form.reset();
             this.#applyContext();
             this.refreshSlots();
-            this.#onBooked(booking);
+            this.#onBooked(booking, { rememberContact });
         } catch (error) {
             if (!(error instanceof BookingError)) {
                 throw error;
             }
             this.#showErrors(error.errors);
         }
+    }
+
+    #wantsToRememberContact(): boolean {
+        const checkbox = this.#form.elements.namedItem("rememberContact");
+        return checkbox instanceof HTMLInputElement && checkbox.checked;
     }
 
     #handleChange(event: Event): void {

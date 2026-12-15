@@ -59,6 +59,7 @@ const jsonLd = {
     styles={[
         "/css/components/buttons.css",
         "/css/components/field.css",
+        "/css/components/choice.css",
         "/css/components/dialog.css",
         "/css/pages/agendamento.css",
     ]}
@@ -84,6 +85,16 @@ const jsonLd = {
             <form class="booking__form" data-js="booking-form" novalidate>
                 <p class="field__error" data-js="booking-form-error" role="alert"></p>
                 <div data-js="booking-contact">
+                    <div class="booking-profile" data-js="contact-profile-notice" hidden>
+                        <p role="status" data-js="contact-profile-message"></p>
+                        <button
+                            type="button"
+                            class="button button--secondary"
+                            data-js="contact-profile-clear"
+                        >
+                            Limpar dados salvos
+                        </button>
+                    </div>
                     <div class="field">
                         <label for="nome">Nome *</label>
                         <input
@@ -121,6 +132,21 @@ const jsonLd = {
                             aria-describedby="telefone-erro"
                         />
                         <p id="telefone-erro" class="field__error" aria-live="polite"></p>
+                    </div>
+                    <div class="choice">
+                        <input
+                            type="checkbox"
+                            id="agendamento-rememberContact"
+                            name="rememberContact"
+                            aria-describedby="agendamento-rememberContact-hint"
+                        />
+                        <label for="agendamento-rememberContact"
+                            >Lembrar meus dados neste navegador</label
+                        >
+                        <span id="agendamento-rememberContact-hint" class="choice__hint">
+                            Nome, e-mail e telefone ficam salvos só neste aparelho e preenchem
+                            também o orçamento. Você pode apagá-los quando quiser.
+                        </span>
                     </div>
                 </div>
                 <div class="field">
