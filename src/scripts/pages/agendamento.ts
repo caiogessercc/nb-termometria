@@ -74,6 +74,7 @@ function initBooking(
     formElement: Element,
     listElement: Element,
     context: BookingContext | undefined,
+    protocols: ReadonlyMap<string, string>,
 ): void {
     const schedule = new Schedule({
         businessHours: BUSINESS_HOURS,
@@ -106,6 +107,7 @@ function initBooking(
     });
     const list = new BookingList(listElement, {
         service,
+        quoteProtocol: (quoteId) => protocols.get(quoteId) ?? null,
         onChange: () => {
             form.refreshSlots();
         },
@@ -116,19 +118,21 @@ function initBooking(
 }
 
 async function start(formElement: Element, listElement: Element): Promise<void> {
+    const quotes = await new LocalQuoteRepository(
+        getLocalStorage(),
+        QUOTE_RULES.storageKey,
+    ).findAll();
+    const protocols = new Map(quotes.map((quote) => [quote.id, quote.protocol]));
+
     const quoteId = parseQuoteId(window.location.search);
-    let quote: Quote | null = null;
-    if (quoteId !== null) {
-        const quotes = new LocalQuoteRepository(getLocalStorage(), QUOTE_RULES.storageKey);
-        quote = await quotes.findById(quoteId);
-        if (quote === null) {
-            showMissingQuote();
-        }
+    const quote = quoteId === null ? undefined : quotes.find(({ id }) => id === quoteId);
+    if (quoteId !== null && quote === undefined) {
+        showMissingQuote();
     }
-    if (quote !== null) {
+    if (quote !== undefined) {
         showQuoteContext(quote);
     }
-    initBooking(formElement, listElement, quote ? createVisitContext(quote) : undefined);
+    initBooking(formElement, listElement, quote ? createVisitContext(quote) : undefined, protocols);
 }
 
 onReady(() => {

@@ -5,6 +5,7 @@ import { formatDateLong } from "./date-utils.ts";
 
 export interface BookingListOptions {
     readonly service: BookingService;
+    readonly quoteProtocol?: (quoteId: string) => string | null;
     readonly onChange?: () => void;
 }
 
@@ -12,15 +13,20 @@ export interface BookingListOptions {
 export class BookingList {
     readonly #container: HTMLElement;
     readonly #service: BookingService;
+    readonly #quoteProtocol: (quoteId: string) => string | null;
     readonly #onChange: () => void;
     #abort: AbortController | null = null;
 
-    constructor(container: Element | null, { service, onChange }: BookingListOptions) {
+    constructor(
+        container: Element | null,
+        { service, quoteProtocol, onChange }: BookingListOptions,
+    ) {
         if (!(container instanceof HTMLElement)) {
             throw new TypeError("BookingList espera um elemento HTML.");
         }
         this.#container = container;
         this.#service = service;
+        this.#quoteProtocol = quoteProtocol ?? (() => null);
         this.#onChange = onChange ?? (() => undefined);
     }
 
@@ -68,6 +74,13 @@ export class BookingList {
         );
     }
 
+    #describeQuote(quoteId: string): string {
+        const protocol = this.#quoteProtocol(quoteId);
+        return protocol === null
+            ? "Referente a um orçamento que não está mais neste navegador"
+            : `Referente ao orçamento ${protocol}`;
+    }
+
     #createCardContent(booking: Booking): HTMLElement[] {
         const label = this.#service.getServiceType(booking.serviceId)?.label ?? "Serviço";
         const when = createElement("p", {
@@ -91,6 +104,14 @@ export class BookingList {
                 text: booking.name,
             }),
         ];
+        if (booking.quoteId !== "") {
+            content.push(
+                createElement("p", {
+                    className: "booking-card__quote",
+                    text: this.#describeQuote(booking.quoteId),
+                }),
+            );
+        }
         if (booking.notes) {
             content.push(
                 createElement("p", {
