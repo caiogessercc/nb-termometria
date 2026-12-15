@@ -1,10 +1,10 @@
-import { test, expect } from "./fixtures.js";
-import { PAGES } from "./pages.js";
+import type { Page } from "@playwright/test";
+import { test, expect } from "./fixtures.ts";
+import { PAGES } from "./pages.ts";
 
 const PAGINAS = PAGES.map(({ path }) => path);
 
-/** Link do menu que deve estar marcado como página atual em cada caminho. */
-const ATUAL = {
+const ATUAL: Record<string, string> = {
     "/": "Home",
     "/sobre/": "Sobre",
     "/produtos/": "Produtos",
@@ -16,12 +16,11 @@ const ATUAL = {
 
 test.use({ javaScriptEnabled: false });
 
-/** Remove o que varia por página (aria-current) e normaliza espaços. */
-function normalizar(html) {
+function normalizar(html: string): string {
     return html.replace(/\s+aria-current="page"/g, "").replace(/\s+/g, " ");
 }
 
-async function lerLayout(page, caminho) {
+async function lerLayout(page: Page, caminho: string): Promise<{ header: string; footer: string }> {
     await page.goto(caminho);
     return {
         header: normalizar(await page.locator("header.header").evaluate((el) => el.outerHTML)),
@@ -30,9 +29,10 @@ async function lerLayout(page, caminho) {
 }
 
 test("header e footer são iguais em todas as páginas", async ({ page }) => {
-    const referencia = await lerLayout(page, PAGINAS[0]);
+    const [primeira = "/", ...demais] = PAGINAS;
+    const referencia = await lerLayout(page, primeira);
 
-    for (const caminho of PAGINAS.slice(1)) {
+    for (const caminho of demais) {
         const atual = await lerLayout(page, caminho);
         expect(atual.header, `header de ${caminho}`).toBe(referencia.header);
         expect(atual.footer, `footer de ${caminho}`).toBe(referencia.footer);
@@ -45,12 +45,13 @@ test("cada página marca o próprio link do menu como atual", async ({ page }) =
         const atuais = page
             .getByRole("navigation", { name: "Principal" })
             .locator('[aria-current="page"]');
+        const esperado = ATUAL[caminho];
 
-        if (caminho in ATUAL) {
-            await expect(atuais, `link atual de ${caminho}`).toHaveCount(1);
-            await expect(atuais, `link atual de ${caminho}`).toHaveText(ATUAL[caminho]);
-        } else {
+        if (esperado === undefined) {
             await expect(atuais, `link atual de ${caminho}`).toHaveCount(0);
+        } else {
+            await expect(atuais, `link atual de ${caminho}`).toHaveCount(1);
+            await expect(atuais, `link atual de ${caminho}`).toHaveText(esperado);
         }
     }
 });

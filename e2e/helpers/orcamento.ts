@@ -1,19 +1,24 @@
 import { expect } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
-export const heading = (page, step) =>
+interface ContactOptions {
+    remember?: boolean;
+}
+
+export const heading = (page: Page, step: number): Locator =>
     page.getByRole("heading", { name: new RegExp(`Passo ${step} de 4`) });
-export const next = (page) => page.getByRole("button", { name: "Continuar" });
+export const next = (page: Page): Locator => page.getByRole("button", { name: "Continuar" });
 
-export async function choose(page, label) {
+export async function choose(page: Page, label: string): Promise<void> {
     await page.locator("label:visible", { hasText: new RegExp(`^${label}$`) }).click();
 }
 
-export async function fillRequestStep(page) {
+export async function fillRequestStep(page: Page): Promise<void> {
     await choose(page, "Instalação nova");
     await next(page).click();
 }
 
-export async function fillUnitStep(page) {
+export async function fillUnitStep(page: Page): Promise<void> {
     await choose(page, "Silo metálico");
     await page.getByLabel("Quantidade de unidades *").fill("2");
     await page.getByLabel("Cidade da unidade *").fill("Sorriso");
@@ -21,7 +26,10 @@ export async function fillUnitStep(page) {
     await next(page).click();
 }
 
-async function fillContactStep(page, { remember = false } = {}) {
+async function fillContactStep(
+    page: Page,
+    { remember = false }: ContactOptions = {},
+): Promise<void> {
     await page.getByLabel("Nome *").fill("Maria da Silva");
     await page.getByLabel(/^Telefone com DDD/).fill("66999991234");
     await page.getByLabel("E-mail *").fill("maria@example.com");
@@ -32,13 +40,13 @@ async function fillContactStep(page, { remember = false } = {}) {
     await next(page).click();
 }
 
-export async function fillUntilReview(page, options) {
+export async function fillUntilReview(page: Page, options?: ContactOptions): Promise<void> {
     await fillRequestStep(page);
     await fillUnitStep(page);
     await fillContactStep(page, options);
 }
 
-export async function createQuote(page, options) {
+export async function createQuote(page: Page, options?: ContactOptions): Promise<void> {
     await fillUntilReview(page, options);
     await page.getByRole("button", { name: "Criar orçamento" }).click();
     const dialog = page.getByRole("dialog", { name: "Orçamento criado" });

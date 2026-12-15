@@ -1,8 +1,10 @@
-/**
- * Páginas do site cobertas pelos testes e2e.
- * @type {{ name: string, path: string }[]}
- */
-export const PAGES = [
+interface SitePage {
+    name: string;
+    path: string;
+}
+
+/** Páginas do site cobertas pelos testes e2e. */
+export const PAGES: readonly SitePage[] = [
     { name: "Início", path: "/" },
     { name: "Produtos", path: "/produtos/" },
     { name: "Sobre", path: "/sobre/" },

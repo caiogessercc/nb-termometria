@@ -1,19 +1,17 @@
-import { test, expect } from "./fixtures.js";
 import AxeBuilder from "@axe-core/playwright";
-import { PAGES } from "./pages.js";
+import { test, expect } from "./fixtures.ts";
+import { PAGES } from "./pages.ts";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-/**
- * Resume as violações do axe em um formato curto para a saída do teste.
- * @param {{ id: string, impact?: string | null, nodes: { target: string[] }[] }[]} violations
- * @returns {{ id: string, impact?: string | null, nodes: string[] }[]}
- */
-function summarize(violations) {
+type AxeViolations = Awaited<ReturnType<AxeBuilder["analyze"]>>["violations"];
+
+/** Resume as violações do axe em um formato curto para a saída do teste. */
+function summarize(violations: AxeViolations) {
     return violations.map((violation) => ({
         id: violation.id,
         impact: violation.impact,
-        nodes: violation.nodes.map((node) => node.target.join(" ")),
+        nodes: violation.nodes.map((node) => JSON.stringify(node.target)),
     }));
 }
 

@@ -1,6 +1,6 @@
-import { test, expect } from "./fixtures.js";
+import { test, expect } from "./fixtures.ts";
 
-const PRODUTOS = [
+const PRODUTOS: [nome: string, caminho: string][] = [
     ["Cabo Pêndulo", "/produtos/cabo-pendulo/"],
     ["Cabo Sensor Termopar Tipo K", "/produtos/cabo-sensor-termopar-tipo-k/"],
     ["Termômetro Digital TD4A", "/produtos/termometro-digital-td4a/"],
