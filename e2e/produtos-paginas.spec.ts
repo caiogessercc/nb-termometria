@@ -1,5 +1,5 @@
-import { expect, test } from "./fixtures.js";
-import { PAGES } from "./pages.js";
+import { expect, test } from "./fixtures.ts";
+import { PAGES } from "./pages.ts";
 
 const PRODUTOS = PAGES.filter(({ name }) => name.startsWith("Produto: "));
 
@@ -10,7 +10,11 @@ for (const { name, path } of PRODUTOS) {
         const imagem = page.locator("figure img");
         await expect(imagem).toBeVisible();
         await expect(imagem).toHaveAttribute("alt", /\S/);
-        await expect.poll(() => imagem.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+        await expect
+            .poll(() =>
+                imagem.evaluate((img) => (img instanceof HTMLImageElement ? img.naturalWidth : 0)),
+            )
+            .toBeGreaterThan(0);
 
         await expect(
             page.getByRole("heading", { level: 2, name: "Sobre o produto" }),

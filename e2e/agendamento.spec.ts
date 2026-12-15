@@ -1,28 +1,32 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "./fixtures.js";
-import { choose, createQuote } from "./helpers/orcamento.js";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
+import { choose, createQuote } from "./helpers/orcamento.ts";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const PROTOCOL = /ORC-\d{8}-[A-Z2-9]{4}/;
 
-function nextBusinessDay() {
+function nextBusinessDay(): string {
     const date = new Date();
     date.setDate(date.getDate() + 2);
     while ([0, 6].includes(date.getDay())) {
         date.setDate(date.getDate() + 1);
     }
-    const pad = (value) => String(value).padStart(2, "0");
+    const pad = (value: number): string => String(value).padStart(2, "0");
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-async function openBookingFromQuote(page) {
+async function openBookingFromQuote(page: Page): Promise<void> {
     await page.goto("/orcamento/");
     await createQuote(page);
     await page.getByRole("link", { name: /^Agendar visita técnica/ }).click();
     await expect(page).toHaveURL(/\/agendamento\/\?orcamento=.+/);
 }
 
-async function fillBooking(page, { remember = false } = {}) {
+async function fillBooking(
+    page: Page,
+    { remember = false }: { remember?: boolean } = {},
+): Promise<void> {
     await page.getByLabel("Nome *").fill("Maria da Silva");
     await page.getByLabel("E-mail *").fill("maria@example.com");
     await page.getByLabel(/^Telefone com DDD/).fill("66999991234");
@@ -34,7 +38,7 @@ async function fillBooking(page, { remember = false } = {}) {
     }
 }
 
-async function submitBooking(page) {
+async function submitBooking(page: Page): Promise<void> {
     await page.getByRole("button", { name: "Agendar" }).click();
     const dialog = page.getByRole("dialog", { name: "Agendamento registrado" });
     await expect(dialog).toBeVisible();
