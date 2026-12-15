@@ -20,3 +20,11 @@ export function getLocalStorage(): Storage | null {
         return null;
     }
 }
+
+export function getSessionStorage(): Storage | null {
+    try {
+        return window.sessionStorage;
+    } catch {
+        return null;
+    }
+}

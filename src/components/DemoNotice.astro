@@ -1,0 +1,13 @@
+---
+interface Props {
+    message: string;
+    popup: string;
+}
+
+const { message, popup } = Astro.props;
+---
+
+<p class="demo-notice" data-js="demo-notice" data-popup={popup}>
+    <strong>Demonstração:</strong>
+    {message}
+</p>

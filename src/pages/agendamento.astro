@@ -1,4 +1,5 @@
 ---
+import DemoNotice from "../components/DemoNotice.astro";
 import Layout from "../layouts/Layout.astro";
 
 const title = "Agendamento de instalação e assistência | NB Termometria";
@@ -60,6 +61,7 @@ const jsonLd = {
         "/css/components/buttons.css",
         "/css/components/field.css",
         "/css/components/choice.css",
+        "/css/components/demo-notice.css",
         "/css/components/dialog.css",
         "/css/pages/agendamento.css",
     ]}
@@ -72,6 +74,10 @@ const jsonLd = {
     />
     <main id="conteudo" class="booking container">
         <h1>Agendamento</h1>
+        <DemoNotice
+            message="Nada é enviado à empresa. Os dados ficam só neste navegador."
+            popup="Esta página mostra como seria o agendamento do site. Nenhum agendamento é enviado: ele fica salvo só neste navegador."
+        />
         <p>
             Agende a instalação ou a assistência técnica. Atendemos de segunda a sexta, das 07h às
             11h e das 13h às 17h.
@@ -204,5 +210,6 @@ const jsonLd = {
     <script>
         import "../scripts/pages/phone-mask.ts";
         import "../scripts/pages/agendamento.ts";
+        import "../scripts/pages/demo-popup.ts";
     </script>
 </Layout>

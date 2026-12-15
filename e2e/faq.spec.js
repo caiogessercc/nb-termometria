@@ -7,9 +7,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("avisa que a página é uma demonstração", async ({ page }) => {
-    await expect(
-        page.getByRole("heading", { level: 2, name: "Página de demonstração" }),
-    ).toBeVisible();
+    const notice = page.locator('[data-js="demo-notice"]');
+
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText("Demonstração");
+    await expect(notice).toContainText("Lorem Ipsum");
 });
 
 test("mostra as perguntas fechadas", async ({ page }) => {

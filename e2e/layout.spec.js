@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import { PAGES } from "./pages.js";
 
 const PAGINAS = PAGES.map(({ path }) => path);
