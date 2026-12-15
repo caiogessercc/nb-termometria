@@ -11,6 +11,7 @@ export interface BookingData {
     readonly start: string;
     readonly end: string;
     readonly notes?: string;
+    readonly quoteId?: string;
     readonly createdAt: string;
 }
 
@@ -26,7 +27,10 @@ const REQUIRED_FIELDS = [
     "createdAt",
 ] as const satisfies readonly (keyof BookingData)[];
 
-type StoredBooking = Record<(typeof REQUIRED_FIELDS)[number], string> & { notes?: unknown };
+type StoredBooking = Record<(typeof REQUIRED_FIELDS)[number], string> & {
+    notes?: unknown;
+    quoteId?: unknown;
+};
 
 function isStoredBooking(data: unknown): data is StoredBooking {
     if (typeof data !== "object" || data === null) {
@@ -49,6 +53,7 @@ export class Booking {
     readonly start: string;
     readonly end: string;
     readonly notes: string;
+    readonly quoteId: string;
     readonly createdAt: string;
 
     constructor({
@@ -61,6 +66,7 @@ export class Booking {
         start,
         end,
         notes = "",
+        quoteId = "",
         createdAt,
     }: BookingData) {
         this.id = id;
@@ -72,6 +78,7 @@ export class Booking {
         this.start = start;
         this.end = end;
         this.notes = notes;
+        this.quoteId = quoteId;
         this.createdAt = createdAt;
         Object.freeze(this);
     }
@@ -100,6 +107,7 @@ export class Booking {
         return new Booking({
             ...data,
             notes: typeof data.notes === "string" ? data.notes : "",
+            quoteId: typeof data.quoteId === "string" ? data.quoteId : "",
         });
     }
 
@@ -111,14 +119,13 @@ export class Booking {
         return timeToMinutes(this.end);
     }
 
-    /** Diz se este agendamento ocupa algum pedaço do intervalo informado. */
     overlaps(date: string, startMinutes: number, endMinutes: number): boolean {
         return (
             this.date === date && this.startMinutes < endMinutes && startMinutes < this.endMinutes
         );
     }
 
-    toJSON(): Required<BookingData> {
+    toJSON(): BookingData {
         return {
             id: this.id,
             name: this.name,
@@ -129,6 +136,7 @@ export class Booking {
             start: this.start,
             end: this.end,
             notes: this.notes,
+            ...(this.quoteId === "" ? {} : { quoteId: this.quoteId }),
             createdAt: this.createdAt,
         };
     }
