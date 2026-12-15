@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/caiogessercc/nb-termometria/compare/v1.6.0...v1.7.0) (2026-12-15)
+
+
+### Funcionalidades
+
+* avisa que Orçamento, FAQ e Agendamento são páginas de demonstração ([#79](https://github.com/caiogessercc/nb-termometria/issues/79)) ([10195ff](https://github.com/caiogessercc/nb-termometria/commit/10195ff12d5b25675d31257f46c3a41bc09eb6fb))
+
 ## [1.6.0](https://github.com/caiogessercc/nb-termometria/compare/v1.5.0...v1.6.0) (2026-12-15)
 
 
