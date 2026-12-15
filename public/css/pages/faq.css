@@ -16,6 +16,7 @@
     }
 
     .faq .demo-notice {
+        justify-self: center;
         text-align: center;
     }
 
