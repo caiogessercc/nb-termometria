@@ -61,7 +61,12 @@ const items = await Promise.all(
     description={description}
     path="/faq/"
     current="faq"
-    styles={["/css/components/demo-notice.css", "/css/pages/faq.css"]}
+    styles={[
+        "/css/components/buttons.css",
+        "/css/components/demo-notice.css",
+        "/css/components/dialog.css",
+        "/css/pages/faq.css",
+    ]}
 >
     <script
         slot="head"
@@ -85,4 +90,7 @@ const items = await Promise.all(
             </details>)}
         </section>
     </main>
+    <script>
+        import "../scripts/pages/demo-popup.ts";
+    </script>
 </Layout>
