@@ -7,7 +7,12 @@ import type { Booking } from "../booking/booking.ts";
 import { formatDateLong } from "../booking/date-utils.ts";
 import { Schedule } from "../booking/schedule.ts";
 import { openOfficialSiteDialog } from "../components/official-site-dialog.ts";
-import { BOOKING_RULES, BUSINESS_HOURS, SERVICE_TYPES } from "../config/booking.ts";
+import {
+    BOOKING_RULES,
+    BUSINESS_HOURS,
+    SERVICE_TYPES,
+    STANDARD_SERVICE_TYPES,
+} from "../config/booking.ts";
 import { onReady } from "../utils/dom.ts";
 import { getLocalStorage } from "../utils/storage.ts";
 
@@ -43,7 +48,7 @@ function initBooking(formElement: Element, listElement: Element): void {
     const form = new BookingForm(formElement, {
         service,
         validator,
-        serviceTypes: SERVICE_TYPES,
+        serviceTypes: STANDARD_SERVICE_TYPES,
         dateLimits: schedule.getDateLimits(),
         onBooked: (booking) => {
             list.render();

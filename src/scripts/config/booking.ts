@@ -2,6 +2,7 @@ export interface ServiceType {
     readonly id: string;
     readonly label: string;
     readonly durationMinutes: number;
+    readonly onlyInContext?: boolean;
 }
 
 export interface BusinessPeriod {
@@ -21,10 +22,17 @@ export interface BookingRules {
     readonly storageKey: string;
 }
 
+export const VISIT_SERVICE_ID = "visita-tecnica";
+
 export const SERVICE_TYPES = [
     { id: "instalacao", label: "Instalação de termometria", durationMinutes: 120 },
     { id: "assistencia", label: "Assistência técnica", durationMinutes: 60 },
+    { id: VISIT_SERVICE_ID, label: "Visita técnica", durationMinutes: 120, onlyInContext: true },
 ] as const satisfies readonly ServiceType[];
+
+export const STANDARD_SERVICE_TYPES: readonly ServiceType[] = SERVICE_TYPES.filter(
+    (service: ServiceType) => service.onlyInContext !== true,
+);
 
 export const BUSINESS_HOURS: BusinessHours = {
     weekdays: [1, 2, 3, 4, 5],
