@@ -153,6 +153,14 @@ export class QuoteList {
                     }),
                 ],
             }),
+            createElement("a", {
+                className: "button button--secondary",
+                text: "Agendar visita técnica",
+                attrs: {
+                    href: `/agendamento/?orcamento=${encodeURIComponent(quote.id)}`,
+                    "aria-label": `Agendar visita técnica para o orçamento ${quote.protocol}`,
+                },
+            }),
             createElement("div", {
                 className: "quote-card__actions",
                 children: [
