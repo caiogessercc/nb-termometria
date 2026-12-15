@@ -115,7 +115,12 @@ export class BookingForm {
         select.replaceChildren();
 
         if (!serviceId || !date) {
-            select.append(createOption("", "Escolha o serviço e a data primeiro"));
+            select.append(
+                createOption(
+                    "",
+                    serviceId ? "Escolha a data primeiro" : "Escolha o serviço e a data primeiro",
+                ),
+            );
             select.disabled = true;
             return;
         }
