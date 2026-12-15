@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import DemoNotice from "../components/DemoNotice.astro";
 import RadioGroup from "../components/form/RadioGroup.astro";
 import SelectField from "../components/form/SelectField.astro";
 import TextField from "../components/form/TextField.astro";
@@ -83,6 +84,7 @@ const jsonLd = {
         "/css/components/buttons.css",
         "/css/components/field.css",
         "/css/components/choice.css",
+        "/css/components/demo-notice.css",
         "/css/components/dialog.css",
         "/css/pages/orcamento.css",
     ]}
@@ -95,6 +97,10 @@ const jsonLd = {
     />
     <main id="conteudo" class="quote container">
         <h1>Orçamento</h1>
+        <DemoNotice
+            message="Nada é enviado à empresa. Os dados ficam só neste navegador."
+            popup="Esta página mostra como seria o orçamento do site. Nenhum pedido é enviado: ele fica salvo só neste navegador."
+        />
         <p>
             Responda em poucos passos para montar o pedido. Quanto mais detalhes, mais preciso é o
             dimensionamento do sistema de termometria.
