@@ -154,7 +154,7 @@ export class QuoteList {
                 ],
             }),
             createElement("a", {
-                className: "button button--primary",
+                className: "button button--secondary",
                 text: "Agendar visita técnica",
                 attrs: {
                     href: `/agendamento/?orcamento=${encodeURIComponent(quote.id)}`,
