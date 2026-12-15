@@ -2,6 +2,7 @@ import type { ServiceType } from "../config/booking.ts";
 import { createElement, isFieldElement } from "../utils/dom.ts";
 import type { FieldElement } from "../utils/dom.ts";
 import type { Booking } from "./booking.ts";
+import type { BookingContext } from "./booking-context.ts";
 import { BookingError } from "./booking-error.ts";
 import type { BookingErrorMessages } from "./booking-error.ts";
 import type { BookingService } from "./booking-service.ts";
@@ -9,13 +10,17 @@ import type { BookingField, BookingValidator } from "./booking-validator.ts";
 import type { DateLimits } from "./schedule.ts";
 
 const GENERAL_ERROR_SELECTOR = '[data-js="booking-form-error"]';
+const CONTACT_SELECTOR = '[data-js="booking-contact"]';
 const SLOT_FIELDS = ["serviceId", "date"] as const satisfies readonly BookingField[];
+const HIDDEN_FIELD_ERROR =
+    "Os dados de contato do orçamento não foram aceitos pelo agendamento. Crie o orçamento novamente.";
 
 export interface BookingFormOptions {
     readonly service: BookingService;
     readonly validator: BookingValidator;
     readonly serviceTypes: readonly Pick<ServiceType, "id" | "label">[];
     readonly dateLimits: DateLimits;
+    readonly context?: BookingContext;
     readonly onBooked?: (booking: Booking) => void;
 }
 
@@ -33,12 +38,13 @@ export class BookingForm {
     readonly #validator: BookingValidator;
     readonly #serviceTypes: readonly Pick<ServiceType, "id" | "label">[];
     readonly #dateLimits: DateLimits;
+    readonly #context: BookingContext | undefined;
     readonly #onBooked: (booking: Booking) => void;
     #abort: AbortController | null = null;
 
     constructor(
         form: Element | null,
-        { service, validator, serviceTypes, dateLimits, onBooked }: BookingFormOptions,
+        { service, validator, serviceTypes, dateLimits, context, onBooked }: BookingFormOptions,
     ) {
         if (!(form instanceof HTMLFormElement)) {
             throw new TypeError("BookingForm espera um elemento <form>.");
@@ -48,6 +54,7 @@ export class BookingForm {
         this.#validator = validator;
         this.#serviceTypes = serviceTypes;
         this.#dateLimits = dateLimits;
+        this.#context = context;
         this.#onBooked = onBooked ?? (() => undefined);
     }
 
@@ -57,6 +64,8 @@ export class BookingForm {
         const { signal } = this.#abort;
 
         this.#fillServiceOptions();
+        this.#applyContext();
+        this.#toggleContactFields();
         const date = this.#field("date");
         if (date instanceof HTMLInputElement) {
             date.min = this.#dateLimits.min;
@@ -153,16 +162,43 @@ export class BookingForm {
     }
 
     #fillServiceOptions(): void {
-        const options = this.#serviceTypes.map(({ id, label }) => createOption(id, label));
-        this.#field("serviceId").replaceChildren(createOption("", "Selecione..."), ...options);
+        const context = this.#context;
+        const types = context
+            ? this.#serviceTypes.filter(({ id }) => id === context.serviceId)
+            : this.#serviceTypes;
+        const options = types.map(({ id, label }) => createOption(id, label));
+        const placeholder = context ? [] : [createOption("", "Selecione...")];
+        this.#field("serviceId").replaceChildren(...placeholder, ...options);
+    }
+
+    #applyContext(): void {
+        const context = this.#context;
+        if (!context) {
+            return;
+        }
+        this.#field("serviceId").value = context.serviceId;
+        this.#field("name").value = context.contact.name;
+        this.#field("email").value = context.contact.email;
+        this.#field("phone").value = context.contact.phone;
+    }
+
+    #toggleContactFields(): void {
+        const contact = this.#form.querySelector<HTMLElement>(CONTACT_SELECTOR);
+        if (contact) {
+            contact.hidden = this.#context !== undefined;
+        }
     }
 
     #handleSubmit(event: SubmitEvent): void {
         event.preventDefault();
         this.#clearAllErrors();
         try {
-            const booking = this.#service.book(this.#readValues());
+            const booking = this.#service.book({
+                ...this.#readValues(),
+                quoteId: this.#context?.quoteId ?? "",
+            });
             this.#form.reset();
+            this.#applyContext();
             this.refreshSlots();
             this.#onBooked(booking);
         } catch (error) {
@@ -202,16 +238,23 @@ export class BookingForm {
 
     #showErrors(errors: Readonly<BookingErrorMessages>): void {
         let firstInvalid: FieldElement | null = null;
+        let hiddenInvalid = false;
         for (const name of this.#validator.fields) {
             const message = errors[name];
-            if (message) {
-                const field = this.#field(name);
-                this.#showError(field, message);
-                firstInvalid ??= field;
+            if (!message) {
+                continue;
             }
+            const field = this.#field(name);
+            if (field.closest("[hidden]")) {
+                hiddenInvalid = true;
+                continue;
+            }
+            this.#showError(field, message);
+            firstInvalid ??= field;
         }
-        if (errors.form) {
-            this.#setGeneralError(errors.form);
+        const general = errors.form ?? (hiddenInvalid ? HIDDEN_FIELD_ERROR : "");
+        if (general) {
+            this.#setGeneralError(general);
         }
         firstInvalid?.focus();
     }
