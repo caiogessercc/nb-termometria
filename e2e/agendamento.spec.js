@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { createQuote } from "./helpers/orcamento.js";
+import { choose, createQuote } from "./helpers/orcamento.js";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const PROTOCOL = /ORC-\d{8}-[A-Z2-9]{4}/;
@@ -20,6 +20,26 @@ async function openBookingFromQuote(page) {
     await createQuote(page);
     await page.getByRole("link", { name: /^Agendar visita técnica/ }).click();
     await expect(page).toHaveURL(/\/agendamento\/\?orcamento=.+/);
+}
+
+async function fillBooking(page, { remember = false } = {}) {
+    await page.getByLabel("Nome *").fill("Maria da Silva");
+    await page.getByLabel("E-mail *").fill("maria@example.com");
+    await page.getByLabel(/^Telefone com DDD/).fill("66999991234");
+    await page.getByLabel("Tipo de serviço *").selectOption("instalacao");
+    await page.getByLabel("Data *").fill(nextBusinessDay());
+    await page.getByLabel("Horário *").selectOption("07:00");
+    if (remember) {
+        await choose(page, "Lembrar meus dados neste navegador");
+    }
+}
+
+async function submitBooking(page) {
+    await page.getByRole("button", { name: "Agendar" }).click();
+    const dialog = page.getByRole("dialog", { name: "Agendamento registrado" });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
 }
 
 test.describe("agendamento a partir de um orçamento", () => {
@@ -46,12 +66,7 @@ test.describe("agendamento a partir de um orçamento", () => {
 
         await page.getByLabel("Data *").fill(nextBusinessDay());
         await page.getByLabel("Horário *").selectOption("07:00");
-        await page.getByRole("button", { name: "Agendar" }).click();
-
-        const dialog = page.getByRole("dialog", { name: "Agendamento registrado" });
-        await expect(dialog).toBeVisible();
-        await page.keyboard.press("Escape");
-        await expect(dialog).toBeHidden();
+        await submitBooking(page);
 
         const list = page.locator('[data-js="booking-list"]');
         await expect(list).toContainText("Visita técnica");
@@ -88,5 +103,48 @@ test.describe("agendamento sem orçamento", () => {
         await expect(page.getByRole("heading", { name: "Novo agendamento" })).toBeVisible();
         await expect(page.locator("#servico")).not.toContainText("Visita técnica");
         await expect(page.locator('[data-js="booking-notice"]')).toBeHidden();
+    });
+});
+
+test.describe("contato lembrado no agendamento", () => {
+    test("lembra os dados depois de agendar e permite apagá-los", async ({ page }) => {
+        await page.goto("/agendamento/");
+        await fillBooking(page, { remember: true });
+        await submitBooking(page);
+
+        await expect(page.getByLabel("Nome *")).toHaveValue("Maria da Silva");
+        await expect(page.getByText(/Preenchemos nome, e-mail e telefone/)).toBeVisible();
+
+        await page.getByRole("button", { name: "Limpar dados salvos" }).click();
+        await expect(page.getByLabel("Nome *")).toHaveValue("");
+        await expect(page.getByText(/foram apagados deste navegador/)).toBeVisible();
+    });
+
+    test("não guarda os dados sem a caixa marcada", async ({ page }) => {
+        await page.goto("/agendamento/");
+        await fillBooking(page);
+        await submitBooking(page);
+        await page.reload();
+
+        await expect(page.getByLabel("Nome *")).toHaveValue("");
+    });
+
+    test("usa os dados lembrados no orçamento", async ({ page }) => {
+        await page.goto("/orcamento/");
+        await createQuote(page, { remember: true });
+        await page.goto("/agendamento/");
+
+        await expect(page.getByLabel("Nome *")).toHaveValue("Maria da Silva");
+        await expect(page.getByLabel("E-mail *")).toHaveValue("maria@example.com");
+    });
+
+    test("sem violações de acessibilidade com os dados salvos", async ({ page }) => {
+        await page.goto("/orcamento/");
+        await createQuote(page, { remember: true });
+        await page.goto("/agendamento/");
+        await expect(page.getByText(/Preenchemos nome, e-mail e telefone/)).toBeVisible();
+
+        const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+        expect(results.violations).toEqual([]);
     });
 });
