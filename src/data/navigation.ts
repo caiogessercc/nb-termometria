@@ -4,15 +4,14 @@ export type PageKey =
 export interface NavItem {
     key: PageKey;
     href: string;
-    label: string;
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-    { key: "home", href: "/", label: "Home" },
-    { key: "sobre", href: "/sobre/", label: "Sobre" },
-    { key: "produtos", href: "/produtos/", label: "Produtos" },
-    { key: "orcamento", href: "/orcamento/", label: "Orçamento" },
-    { key: "agendamento", href: "/agendamento/", label: "Agendamento" },
-    { key: "faq", href: "/faq/", label: "FAQ" },
-    { key: "contato", href: "/contato/", label: "Contato" },
+    { key: "home", href: "/" },
+    { key: "sobre", href: "/sobre/" },
+    { key: "produtos", href: "/produtos/" },
+    { key: "orcamento", href: "/orcamento/" },
+    { key: "agendamento", href: "/agendamento/" },
+    { key: "faq", href: "/faq/" },
+    { key: "contato", href: "/contato/" },
 ];
