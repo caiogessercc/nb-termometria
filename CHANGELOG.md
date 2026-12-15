@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.3](https://github.com/caiogessercc/nb-termometria/compare/v1.7.2...v1.7.3) (2026-12-15)
+
+
+### Documentação
+
+* atualiza o README e o guia de contribuição ([#90](https://github.com/caiogessercc/nb-termometria/issues/90)) ([b405c6a](https://github.com/caiogessercc/nb-termometria/commit/b405c6a0a625395b860d46af7e27af66371de4f7))
+
 ## [1.7.2](https://github.com/caiogessercc/nb-termometria/compare/v1.7.1...v1.7.2) (2026-12-15)
 
 
