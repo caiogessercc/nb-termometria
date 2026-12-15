@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/caiogessercc/nb-termometria/compare/v1.5.0...v1.6.0) (2026-12-15)
+
+
+### Funcionalidades
+
+* agenda a visita técnica a partir de um orçamento ([#77](https://github.com/caiogessercc/nb-termometria/issues/77)) ([69d1c8d](https://github.com/caiogessercc/nb-termometria/commit/69d1c8d5b01747eef4698f9ccf19ab787652eaa4))
+
 ## [1.5.0](https://github.com/caiogessercc/nb-termometria/compare/v1.4.0...v1.5.0) (2026-12-13)
 
 
