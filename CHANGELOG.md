@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/caiogessercc/nb-termometria/compare/v1.7.0...v1.7.1) (2026-12-15)
+
+
+### Correções
+
+* ativa a CSP em modo bloqueante e a protege com testes e2e ([#83](https://github.com/caiogessercc/nb-termometria/issues/83)) ([ff1a718](https://github.com/caiogessercc/nb-termometria/commit/ff1a718e9abfb1d5005a76d54ca59c0d08ad651f))
+
 ## [1.7.0](https://github.com/caiogessercc/nb-termometria/compare/v1.6.0...v1.7.0) (2026-12-15)
 
 
