@@ -2,6 +2,9 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import type { PageKey } from "../data/navigation";
+import { getDictionary } from "../i18n/dictionary";
+import { DEFAULT_LOCALE, LOCALE_INFO, type Locale } from "../i18n/locales";
+import { alternatePaths, isLocale, localizePath } from "../i18n/routing";
 
 interface Props {
     title: string;
@@ -15,6 +18,10 @@ interface Props {
     styles?: string[];
 }
 
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : DEFAULT_LOCALE;
+const t = getDictionary(locale);
+const { htmlLang, ogLocale } = LOCALE_INFO[locale];
+
 const {
     title,
     description,
@@ -23,12 +30,15 @@ const {
     ogTitle = title,
     ogDescription = description,
     ogImage = "/img/og/og-default.jpg",
-    ogImageAlt = "NB Termometria: termometria para silos e armazéns de grãos",
+    ogImageAlt = t.layout.ogImageAlt,
     styles = [],
 } = Astro.props;
 
 const canonical = path ? new URL(path, Astro.site).href : undefined;
 const ogImageUrl = new URL(ogImage, Astro.site).href;
+
+const alternates = path ? alternatePaths(path) : [];
+const defaultHref = path ? new URL(localizePath(path, DEFAULT_LOCALE), Astro.site).href : undefined;
 
 const BASE_STYLES = [
     "/css/base/variables.css",
@@ -40,7 +50,7 @@ const BASE_STYLES = [
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={htmlLang}>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,6 +59,18 @@ const BASE_STYLES = [
         <meta name="author" content="Equipe NB Termometria" />
         <meta name="description" content={description} />
         {canonical && <link rel="canonical" href={canonical} />}
+        {alternates.length > 1 && (
+            <>
+                {alternates.map((alternate) => (
+                    <link
+                        rel="alternate"
+                        hreflang={LOCALE_INFO[alternate.locale].htmlLang}
+                        href={new URL(alternate.path, Astro.site).href}
+                    />
+                ))}
+                <link rel="alternate" hreflang="x-default" href={defaultHref} />
+            </>
+        )}
         <meta name="robots" content="noindex, nofollow" />
         <meta name="theme-color" content="#0b3d6b" />
         <slot name="meta" />
@@ -60,8 +82,8 @@ const BASE_STYLES = [
         {canonical && (
             <>
                 <meta property="og:type" content="website" />
-                <meta property="og:locale" content="pt_BR" />
-                <meta property="og:site_name" content="NB Termometria (projeto acadêmico)" />
+                <meta property="og:locale" content={ogLocale} />
+                <meta property="og:site_name" content={t.layout.ogSiteName} />
                 <meta property="og:title" content={ogTitle} />
                 <meta property="og:description" content={ogDescription} />
                 <meta property="og:url" content={canonical} />
@@ -92,9 +114,9 @@ const BASE_STYLES = [
         <script>
             import "../scripts/pages/layout.ts";
         </script>
-        <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-        <Header current={current} />
+        <a class="skip-link" href="#conteudo">{t.layout.skipLink}</a>
+        <Header current={current} locale={locale} />
         <slot />
-        <Footer />
+        <Footer locale={locale} />
     </body>
 </html>
