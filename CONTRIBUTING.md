@@ -26,9 +26,34 @@ O projeto começou em um trabalho acadêmico e continua nesse meio, com outro fo
 - Nada entra na `main` sem Pull Request: não existe push direto nem `force push`.
 - O único método de merge é **Squash and merge**, e o histórico é linear.
 - Comentários abertos no PR precisam estar resolvidos antes do merge.
-- Os checks `ci` (formatação, lint, testes e validação dos workflows) e `pr-title` (padrão do título) precisam passar, e o resultado do CodeQL não pode ter alertas de severidade alta ou maior.
+- Os checks `ci` (formatação, lint, testes e validação dos workflows), `pr-title` (padrão do título), `e2e` (testes de navegador e acessibilidade) e `lighthouse` (desempenho, SEO e boas práticas) precisam passar, e o resultado do CodeQL não pode ter alertas de severidade alta ou maior.
 - A branch precisa estar atualizada com a `main` antes do merge.
 - Não há aprovação obrigatória: o GitHub não permite que o autor aprove o próprio PR. A revisão é a autorrevisão descrita no passo 7.
+
+## Preparar o ambiente
+
+Requer Node 24 ou superior (o `.nvmrc` fixa a versão usada) e pnpm. A versão do pnpm vem do campo `packageManager` do `package.json`.
+
+```bash
+pnpm install
+```
+
+O `pnpm install` também ativa os hooks do Git (Husky).
+
+## O que roda sozinho nos commits e pushes
+
+| Quando       | O que roda                                                      | Para quê                                               |
+| ------------ | --------------------------------------------------------------- | ------------------------------------------------------ |
+| `git commit` | `lint-staged`: Prettier, ESLint e Stylelint nos arquivos staged | Impedir que código fora do padrão entre no histórico   |
+| `git commit` | `commitlint` na mensagem                                        | Garantir o formato `tipo: descrição`                   |
+| `git push`   | `pnpm lint`, `pnpm format:check` e `pnpm test:coverage`         | Pegar no seu computador o que o `ci` pegaria no GitHub |
+
+Dois cuidados:
+
+- O `pnpm lint` valida o HTML gerado e lê a pasta `dist/`. Se ela não existir ou estiver velha, rode `pnpm build` antes do push.
+- O `lint-staged` também confere os tipos dos arquivos `.ts` staged. Se você estiver no meio de uma migração, com arquivos meio prontos staged, o commit falha. Faça o `git add` só do que está completo.
+
+Os limites mínimos de cobertura ficam em `vitest.config.js` (globais e por pasta). Se uma mudança legítima derrubar a cobertura de uma pasta, ajuste o limite no mesmo PR e explique o motivo.
 
 ## Fluxo de trabalho
 
@@ -43,7 +68,7 @@ git pull
 
 ### 2. Crie a sua branch
 
-O nome segue o padrão `tipo/descricao-curta` (minúsculas, sem acento, com hífen):
+O nome segue o padrão `tipo/descricao-curta` (minúsculas, sem acento, com hífen). A descrição deve dizer o que a branch faz, em português natural. Evite traduções literais de termos em inglês.
 
 ```bash
 git switch -c feat/pagina-sobre
@@ -71,7 +96,20 @@ git diff
 
 `git status` lista os arquivos alterados. `git diff` mostra linha por linha o que mudou. Confira se só tem o que você queria.
 
-### 4. Faça o commit
+### 4. Confira localmente e faça o commit
+
+Antes de commitar, rode o que se aplica à mudança:
+
+```bash
+pnpm build               # gera o dist/ (necessário para o lint:html e o e2e)
+pnpm check               # tipos e componentes Astro
+pnpm lint                # ESLint, Stylelint, html-validate e knip
+pnpm format:check        # formatação
+pnpm test:coverage       # testes unitários e limites de cobertura
+pnpm test:e2e            # navegador e acessibilidade (faz o build antes)
+```
+
+Depois, o commit:
 
 ```bash
 git add src/pages/sobre.astro public/css/pages/sobre.css
@@ -79,7 +117,7 @@ git commit -m "feat: cria estrutura da página Sobre"
 ```
 
 - Prefira `git add` com os **nomes dos arquivos**. Evite `git add .` sem antes olhar o `git status`.
-- A mensagem do commit tem o formato `tipo: o que foi feito`:
+- A mensagem do commit tem o formato `tipo: o que foi feito`, e o `commitlint` recusa tipos fora da lista da etapa 2:
 
 | Ruim            | Bom                                    |
 | --------------- | -------------------------------------- |
@@ -97,7 +135,7 @@ Na primeira vez da branch:
 git push -u origin feat/pagina-sobre
 ```
 
-Nas próximas vezes, basta `git push`.
+Nas próximas vezes, basta `git push`. O push roda o lint, a formatação e a cobertura, então pode levar alguns segundos.
 
 ### 6. Abra o Pull Request
 
@@ -119,13 +157,17 @@ Antes do merge, revise como se o código fosse de outra pessoa:
 
 ### 8. Merge
 
-Com a prévia conferida e os checks verdes, clique em **Squash and merge**. A mensagem do commit deve ser **só o título do PR** (é o padrão do repositório). A branch é apagada sozinha.
+Com a prévia conferida e os checks verdes, clique em **Squash and merge**. A mensagem do commit deve ser **só o título do PR** (é o padrão do repositório). A branch é apagada sozinha no GitHub.
 
-### 9. Sincronize a `main` e reinicie o ciclo
+Se o botão pedir para atualizar a branch, use **Update branch** e espere os checks rodarem de novo.
+
+### 9. Sincronize a `main` e limpe a branch local
 
 ```bash
 git switch main
 git pull
+git branch -D feat/pagina-sobre
+git fetch --prune
 ```
 
 Para a próxima tarefa, comece de novo do passo 2 com **uma branch nova**. Não reaproveite a branch antiga.
