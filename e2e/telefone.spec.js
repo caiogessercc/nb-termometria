@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 
 test("links de telefone não quebram de linha", async ({ page }) => {
     await page.goto("/contato/");

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures.js";
 
 test("o header tem camada própria na transição entre páginas", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
