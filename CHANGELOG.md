@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.2](https://github.com/caiogessercc/nb-termometria/compare/v1.7.1...v1.7.2) (2026-12-15)
+
+
+### Refatoração
+
+* move as regras de campo do agendamento para utils ([#85](https://github.com/caiogessercc/nb-termometria/issues/85)) ([d940ee2](https://github.com/caiogessercc/nb-termometria/commit/d940ee244e4f4300915bea991709898bba78a493))
+
 ## [1.7.1](https://github.com/caiogessercc/nb-termometria/compare/v1.7.0...v1.7.1) (2026-12-15)
 
 
