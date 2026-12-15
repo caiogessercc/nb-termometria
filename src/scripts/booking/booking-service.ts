@@ -14,6 +14,7 @@ export interface BookingStore {
 
 export type BookingRequest = Record<Exclude<BookingField, "notes">, string> & {
     notes?: string;
+    quoteId?: string;
 };
 
 export interface BookingServiceOptions {
@@ -63,7 +64,11 @@ export class BookingService {
      * @throws BookingError com a mensagem de cada campo inválido
      */
     book(data: BookingRequest, now = new Date()): Booking {
+        const quoteId = (data.quoteId ?? "").trim();
         const errors = this.#validator.validate(data, now);
+        if (!errors.serviceId && this.#requiresQuote(data.serviceId, quoteId)) {
+            errors.serviceId = "Este serviço só pode ser agendado a partir de um orçamento.";
+        }
         const canCheckSlot = !errors.serviceId && !errors.date && !errors.time;
         const slot = canCheckSlot ? this.#findSlot(data, now) : undefined;
         if (canCheckSlot && !slot) {
@@ -83,6 +88,7 @@ export class BookingService {
                 start: slot.start,
                 end: slot.end,
                 notes: (data.notes ?? "").trim(),
+                quoteId,
             },
             now,
         );
@@ -100,6 +106,10 @@ export class BookingService {
 
     list(): Booking[] {
         return this.#repository.findAll();
+    }
+
+    #requiresQuote(serviceId: string, quoteId: string): boolean {
+        return quoteId === "" && this.getServiceType(serviceId)?.onlyInContext === true;
     }
 
     #findSlot(data: BookingRequest, now: Date): Slot | undefined {
