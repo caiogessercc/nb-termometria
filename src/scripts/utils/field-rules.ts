@@ -1,5 +1,5 @@
-import { validatePhone as validateBrazilianPhone } from "../utils/phone.ts";
-import { toText } from "../utils/text.ts";
+import { validatePhone as validateBrazilianPhone } from "./phone.ts";
+import { toText } from "./text.ts";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -30,7 +30,7 @@ export function validateEmail(value: unknown): string {
 
 /**
  * Telefone obrigatório, com ou sem +55: (99) 99999-9999 ou
- * +55 (99) 99999-9999. As regras ficam em utils/phone.ts.
+ * +55 (99) 99999-9999. As regras ficam em phone.ts.
  * @param value valor do campo
  */
 export function validatePhone(value: unknown): string {

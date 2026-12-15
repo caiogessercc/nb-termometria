@@ -4,7 +4,7 @@ import {
     validateName,
     validateNotes,
     validatePhone,
-} from "../booking/field-rules.ts";
+} from "../utils/field-rules.ts";
 import { OTHER_OPTION } from "../config/quote.ts";
 import type { QuoteLimits } from "../config/quote.ts";
 

@@ -5,7 +5,7 @@ import {
     validateName,
     validateNotes,
     validatePhone,
-} from "./field-rules.ts";
+} from "../utils/field-rules.ts";
 import type { DateProblem, Schedule } from "./schedule.ts";
 
 const BOOKING_FIELDS = ["name", "email", "phone", "serviceId", "date", "time", "notes"] as const;
