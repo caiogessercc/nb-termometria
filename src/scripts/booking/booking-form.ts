@@ -10,7 +10,7 @@ import type { BookingField, BookingValidator } from "./booking-validator.ts";
 import type { DateLimits } from "./schedule.ts";
 
 const GENERAL_ERROR_SELECTOR = '[data-js="booking-form-error"]';
-const CONTACT_SELECTOR = '[data-js="booking-contact"]';
+const CONTACT_SELECTOR = '[data-js="booking-contact"], [data-js="booking-remember"]';
 const SLOT_FIELDS = ["serviceId", "date"] as const satisfies readonly BookingField[];
 const HIDDEN_FIELD_ERROR =
     "Os dados de contato do orçamento não foram aceitos pelo agendamento. Crie o orçamento novamente.";
@@ -192,9 +192,9 @@ export class BookingForm {
     }
 
     #toggleContactFields(): void {
-        const contact = this.#form.querySelector<HTMLElement>(CONTACT_SELECTOR);
-        if (contact) {
-            contact.hidden = this.#context !== undefined;
+        const hidden = this.#context !== undefined;
+        for (const element of this.#form.querySelectorAll<HTMLElement>(CONTACT_SELECTOR)) {
+            element.hidden = hidden;
         }
     }
 

@@ -139,21 +139,6 @@ const jsonLd = {
                         />
                         <p id="telefone-erro" class="field__error" aria-live="polite"></p>
                     </div>
-                    <div class="choice">
-                        <input
-                            type="checkbox"
-                            id="agendamento-rememberContact"
-                            name="rememberContact"
-                            aria-describedby="agendamento-rememberContact-hint"
-                        />
-                        <label for="agendamento-rememberContact"
-                            >Lembrar meus dados neste navegador</label
-                        >
-                        <span id="agendamento-rememberContact-hint" class="choice__hint">
-                            Nome, e-mail e telefone ficam salvos só neste aparelho e preenchem
-                            também o orçamento. Você pode apagá-los quando quiser.
-                        </span>
-                    </div>
                 </div>
                 <div class="field">
                     <label for="servico">Tipo de serviço *</label>
@@ -197,6 +182,21 @@ const jsonLd = {
                         aria-describedby="observacoes-erro"
                     ></textarea>
                     <p id="observacoes-erro" class="field__error" aria-live="polite"></p>
+                </div>
+                <div class="choice" data-js="booking-remember">
+                    <input
+                        type="checkbox"
+                        id="agendamento-rememberContact"
+                        name="rememberContact"
+                        aria-describedby="agendamento-rememberContact-hint"
+                    />
+                    <label for="agendamento-rememberContact"
+                        >Lembrar meus dados neste navegador</label
+                    >
+                    <span id="agendamento-rememberContact-hint" class="choice__hint">
+                        Nome, e-mail e telefone ficam salvos só neste aparelho e preenchem também o
+                        orçamento. Você pode apagá-los quando quiser.
+                    </span>
                 </div>
                 <button type="submit" class="button button--primary">Agendar</button>
             </form>
