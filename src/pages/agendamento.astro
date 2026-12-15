@@ -77,47 +77,51 @@ const jsonLd = {
         </p>
         <noscript><p>Para agendar, ative o JavaScript no navegador.</p></noscript>
         <section class="booking__section" aria-labelledby="agendamento-form-titulo">
-            <h2 id="agendamento-form-titulo">Novo agendamento</h2>
+            <h2 id="agendamento-form-titulo" data-js="booking-title">Novo agendamento</h2>
             <p>Campos marcados com * são obrigatórios.</p>
+            <p class="booking__notice" data-js="booking-notice" role="status" hidden></p>
+            <div class="booking-context" data-js="booking-context" hidden></div>
             <form class="booking__form" data-js="booking-form" novalidate>
                 <p class="field__error" data-js="booking-form-error" role="alert"></p>
-                <div class="field">
-                    <label for="nome">Nome *</label>
-                    <input
-                        type="text"
-                        id="nome"
-                        name="name"
-                        autocomplete="name"
-                        required
-                        aria-describedby="nome-erro"
-                    />
-                    <p id="nome-erro" class="field__error" aria-live="polite"></p>
-                </div>
-                <div class="field">
-                    <label for="email">E-mail *</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        autocomplete="email"
-                        required
-                        aria-describedby="email-erro"
-                    />
-                    <p id="email-erro" class="field__error" aria-live="polite"></p>
-                </div>
-                <div class="field">
-                    <label for="telefone">Telefone com DDD, com ou sem +55 *</label>
-                    <input
-                        type="tel"
-                        id="telefone"
-                        name="phone"
-                        inputmode="tel"
-                        data-js="phone"
-                        autocomplete="tel"
-                        required
-                        aria-describedby="telefone-erro"
-                    />
-                    <p id="telefone-erro" class="field__error" aria-live="polite"></p>
+                <div data-js="booking-contact">
+                    <div class="field">
+                        <label for="nome">Nome *</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="name"
+                            autocomplete="name"
+                            required
+                            aria-describedby="nome-erro"
+                        />
+                        <p id="nome-erro" class="field__error" aria-live="polite"></p>
+                    </div>
+                    <div class="field">
+                        <label for="email">E-mail *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            required
+                            aria-describedby="email-erro"
+                        />
+                        <p id="email-erro" class="field__error" aria-live="polite"></p>
+                    </div>
+                    <div class="field">
+                        <label for="telefone">Telefone com DDD, com ou sem +55 *</label>
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="phone"
+                            inputmode="tel"
+                            data-js="phone"
+                            autocomplete="tel"
+                            required
+                            aria-describedby="telefone-erro"
+                        />
+                        <p id="telefone-erro" class="field__error" aria-live="polite"></p>
+                    </div>
                 </div>
                 <div class="field">
                     <label for="servico">Tipo de serviço *</label>

@@ -1,3 +1,5 @@
+import { createVisitContext, parseQuoteId } from "../booking/booking-context.ts";
+import type { BookingContext } from "../booking/booking-context.ts";
 import { BookingForm } from "../booking/booking-form.ts";
 import { BookingList } from "../booking/booking-list.ts";
 import { BookingRepository } from "../booking/booking-repository.ts";
@@ -13,8 +15,16 @@ import {
     SERVICE_TYPES,
     STANDARD_SERVICE_TYPES,
 } from "../config/booking.ts";
-import { onReady } from "../utils/dom.ts";
+import { QUOTE_RULES } from "../config/quote.ts";
+import type { Quote } from "../quote/quote.ts";
+import { LocalQuoteRepository } from "../quote/quote-repository.ts";
+import { createCatalog, describeRequest, describeUnits } from "../quote/quote-summary.ts";
+import { createElement, onReady } from "../utils/dom.ts";
 import { getLocalStorage } from "../utils/storage.ts";
+
+const CONTEXT_TITLE = "Agendar visita técnica";
+const MISSING_QUOTE_MESSAGE =
+    "Não encontramos esse orçamento neste navegador. Você pode fazer um agendamento comum abaixo.";
 
 function showConfirmation(booking: Booking, service: BookingService): void {
     const label = service.getServiceType(booking.serviceId)?.label ?? "Serviço";
@@ -26,7 +36,45 @@ function showConfirmation(booking: Booking, service: BookingService): void {
     });
 }
 
-function initBooking(formElement: Element, listElement: Element): void {
+function showMissingQuote(): void {
+    const notice = document.querySelector<HTMLElement>('[data-js="booking-notice"]');
+    if (notice) {
+        notice.textContent = MISSING_QUOTE_MESSAGE;
+        notice.hidden = false;
+    }
+}
+
+/** Troca o título do formulário e mostra o resumo do orçamento de origem. */
+function showQuoteContext(quote: Quote): void {
+    const title = document.querySelector<HTMLElement>('[data-js="booking-title"]');
+    if (title) {
+        title.textContent = CONTEXT_TITLE;
+    }
+    const container = document.querySelector<HTMLElement>('[data-js="booking-context"]');
+    if (!container) {
+        return;
+    }
+    const catalog = createCatalog({});
+    container.replaceChildren(
+        createElement("p", { className: "booking-context__label", text: "Referente ao orçamento" }),
+        createElement("h3", { className: "booking-context__title", text: quote.protocol }),
+        createElement("p", {
+            className: "booking-context__line",
+            text: describeRequest(quote, catalog),
+        }),
+        createElement("p", {
+            className: "booking-context__line",
+            text: `${describeUnits(quote, catalog)} em ${quote.city}/${quote.state}`,
+        }),
+    );
+    container.hidden = false;
+}
+
+function initBooking(
+    formElement: Element,
+    listElement: Element,
+    context: BookingContext | undefined,
+): void {
     const schedule = new Schedule({
         businessHours: BUSINESS_HOURS,
         minLeadDays: BOOKING_RULES.minLeadDays,
@@ -48,8 +96,9 @@ function initBooking(formElement: Element, listElement: Element): void {
     const form = new BookingForm(formElement, {
         service,
         validator,
-        serviceTypes: STANDARD_SERVICE_TYPES,
+        serviceTypes: context ? SERVICE_TYPES : STANDARD_SERVICE_TYPES,
         dateLimits: schedule.getDateLimits(),
+        ...(context ? { context } : {}),
         onBooked: (booking) => {
             list.render();
             showConfirmation(booking, service);
@@ -66,10 +115,26 @@ function initBooking(formElement: Element, listElement: Element): void {
     list.init();
 }
 
+async function start(formElement: Element, listElement: Element): Promise<void> {
+    const quoteId = parseQuoteId(window.location.search);
+    let quote: Quote | null = null;
+    if (quoteId !== null) {
+        const quotes = new LocalQuoteRepository(getLocalStorage(), QUOTE_RULES.storageKey);
+        quote = await quotes.findById(quoteId);
+        if (quote === null) {
+            showMissingQuote();
+        }
+    }
+    if (quote !== null) {
+        showQuoteContext(quote);
+    }
+    initBooking(formElement, listElement, quote ? createVisitContext(quote) : undefined);
+}
+
 onReady(() => {
     const formElement = document.querySelector('[data-js="booking-form"]');
     const listElement = document.querySelector('[data-js="booking-list"]');
     if (formElement && listElement) {
-        initBooking(formElement, listElement);
+        void start(formElement, listElement);
     }
 });
