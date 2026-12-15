@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import DemoNotice from "../components/DemoNotice.astro";
 import Layout from "../layouts/Layout.astro";
 
 const title = "Perguntas frequentes | NB Termometria";
@@ -60,7 +61,7 @@ const items = await Promise.all(
     description={description}
     path="/faq/"
     current="faq"
-    styles={["/css/pages/faq.css"]}
+    styles={["/css/components/demo-notice.css", "/css/pages/faq.css"]}
 >
     <script
         slot="head"
@@ -70,13 +71,10 @@ const items = await Promise.all(
     />
     <main id="conteudo" class="faq container">
         <h1>Perguntas frequentes</h1>
-        <section class="faq__notice" aria-labelledby="faq-aviso">
-            <h2 id="faq-aviso">Página de demonstração</h2>
-            <p>
-                Esta página mostra como seria o FAQ do site. As perguntas e respostas abaixo são
-                texto de exemplo (Lorem Ipsum).
-            </p>
-        </section>
+        <DemoNotice
+            message="Perguntas e respostas de exemplo (Lorem Ipsum)."
+            popup="Esta página mostra como seria o FAQ do site. As perguntas e respostas são texto de exemplo (Lorem Ipsum)."
+        />
         <section class="faq__list" aria-labelledby="faq-perguntas">
             <h2 id="faq-perguntas" class="visually-hidden">Perguntas</h2>
             {items.map(({ entry, Content }) => <details class="faq__item">
