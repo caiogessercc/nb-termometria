@@ -145,6 +145,8 @@ test.describe("orçamento com JavaScript", () => {
     });
 
     test("sem violações de acessibilidade com erros visíveis", async ({ page }) => {
+        // A rolagem suave ainda estaria em andamento quando o axe medisse a posição dos campos.
+        await page.emulateMedia({ reducedMotion: "reduce" });
         await next(page).click();
 
         const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
