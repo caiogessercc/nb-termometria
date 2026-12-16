@@ -1,12 +1,29 @@
 ---
-import DemoNotice from "../components/DemoNotice.astro";
-import Layout from "../layouts/Layout.astro";
+import DemoNotice from "../../components/DemoNotice.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getDictionary } from "../../i18n/dictionary";
+import { LOCALE_INFO, type Locale } from "../../i18n/locales";
+import { AGENDAMENTO } from "../../i18n/pages/agendamento";
+import { localizeLink, localizePath, staticPathsFor } from "../../i18n/routing";
 
-const title = "Agendamento de instalação e assistência | NB Termometria";
-const description =
-    "Agende instalação ou assistência técnica em termometria para silos e armazéns de grãos com a NB Termometria, em Sorriso, MT.";
+export function getStaticPaths() {
+    return staticPathsFor("/agendamento/");
+}
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const content = AGENDAMENTO[locale];
+const { form } = content;
+const { htmlLang } = LOCALE_INFO[locale];
 
 const url = (path: string) => new URL(path, Astro.site).href;
+const path = localizePath("/agendamento/", locale);
+const pageUrl = url(path);
+const homeUrl = url(localizeLink("/", locale));
 
 const jsonLd = {
     "@context": "https://schema.org",
@@ -27,25 +44,20 @@ const jsonLd = {
         },
         {
             "@type": "WebPage",
-            "@id": url("/agendamento/#webpage"),
-            url: url("/agendamento/"),
-            name: "Agendamento de instalação e assistência técnica",
-            inLanguage: "pt-BR",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: content.schemaName,
+            inLanguage: htmlLang,
             isPartOf: { "@id": url("/#website") },
             about: { "@id": url("/#organization") },
-            breadcrumb: { "@id": url("/agendamento/#breadcrumb") },
+            breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         },
         {
             "@type": "BreadcrumbList",
-            "@id": url("/agendamento/#breadcrumb"),
+            "@id": `${pageUrl}#breadcrumb`,
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: url("/") },
-                {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: "Agendamento",
-                    item: url("/agendamento/"),
-                },
+                { "@type": "ListItem", position: 1, name: t.nav.home, item: homeUrl },
+                { "@type": "ListItem", position: 2, name: t.nav.agendamento, item: pageUrl },
             ],
         },
     ],
@@ -53,9 +65,9 @@ const jsonLd = {
 ---
 
 <Layout
-    title={title}
-    description={description}
-    path="/agendamento/"
+    title={content.title}
+    description={content.description}
+    path={path}
     current="agendamento"
     styles={[
         "/css/components/buttons.css",
@@ -73,19 +85,13 @@ const jsonLd = {
         set:html={JSON.stringify(jsonLd, null, 4)}
     />
     <main id="conteudo" class="booking container">
-        <h1>Agendamento</h1>
-        <DemoNotice
-            message="Nada é enviado à empresa. Os dados ficam só neste navegador."
-            popup="Esta página mostra como seria o agendamento do site. Nenhum agendamento é enviado: ele fica salvo só neste navegador."
-        />
-        <p>
-            Agende a instalação ou a assistência técnica. Atendemos de segunda a sexta, das 07h às
-            11h e das 13h às 17h.
-        </p>
-        <noscript><p>Para agendar, ative o JavaScript no navegador.</p></noscript>
+        <h1>{content.heading}</h1>
+        <DemoNotice message={content.demo.message} popup={content.demo.popup} locale={locale} />
+        <p>{content.intro}</p>
+        <noscript><p>{content.noscript}</p></noscript>
         <section class="booking__section" aria-labelledby="agendamento-form-titulo">
-            <h2 id="agendamento-form-titulo" data-js="booking-title">Novo agendamento</h2>
-            <p>Campos marcados com * são obrigatórios.</p>
+            <h2 id="agendamento-form-titulo" data-js="booking-title">{form.title}</h2>
+            <p>{form.required}</p>
             <p class="booking__notice" data-js="booking-notice" role="status" hidden></p>
             <div class="booking-context" data-js="booking-context" hidden></div>
             <form class="booking__form" data-js="booking-form" novalidate>
@@ -98,11 +104,11 @@ const jsonLd = {
                             class="button button--secondary"
                             data-js="contact-profile-clear"
                         >
-                            Limpar dados salvos
+                            {form.clear}
                         </button>
                     </div>
                     <div class="field">
-                        <label for="nome">Nome *</label>
+                        <label for="nome">{form.name}</label>
                         <input
                             type="text"
                             id="nome"
@@ -114,7 +120,7 @@ const jsonLd = {
                         <p id="nome-erro" class="field__error" aria-live="polite"></p>
                     </div>
                     <div class="field">
-                        <label for="email">E-mail *</label>
+                        <label for="email">{form.email}</label>
                         <input
                             type="email"
                             id="email"
@@ -126,7 +132,7 @@ const jsonLd = {
                         <p id="email-erro" class="field__error" aria-live="polite"></p>
                     </div>
                     <div class="field">
-                        <label for="telefone">Telefone com DDD, com ou sem +55 *</label>
+                        <label for="telefone">{form.phone}</label>
                         <input
                             type="tel"
                             id="telefone"
@@ -141,7 +147,7 @@ const jsonLd = {
                     </div>
                 </div>
                 <div class="field">
-                    <label for="servico">Tipo de serviço *</label>
+                    <label for="servico">{form.service}</label>
                     <select
                         id="servico"
                         name="serviceId"
@@ -151,7 +157,7 @@ const jsonLd = {
                     <p id="servico-erro" class="field__error" aria-live="polite"></p>
                 </div>
                 <div class="field">
-                    <label for="data">Data *</label>
+                    <label for="data">{form.date}</label>
                     <input
                         type="date"
                         id="data"
@@ -162,7 +168,7 @@ const jsonLd = {
                     <p id="data-erro" class="field__error" aria-live="polite"></p>
                 </div>
                 <div class="field">
-                    <label for="horario">Horário *</label>
+                    <label for="horario">{form.time}</label>
                     <select
                         id="horario"
                         name="time"
@@ -173,7 +179,7 @@ const jsonLd = {
                     <p id="horario-erro" class="field__error" aria-live="polite"></p>
                 </div>
                 <div class="field">
-                    <label for="observacoes">Observações (opcional)</label>
+                    <label for="observacoes">{form.notes}</label>
                     <textarea
                         id="observacoes"
                         name="notes"
@@ -190,26 +196,23 @@ const jsonLd = {
                         name="rememberContact"
                         aria-describedby="agendamento-rememberContact-hint"
                     />
-                    <label for="agendamento-rememberContact"
-                        >Lembrar meus dados neste navegador</label
-                    >
+                    <label for="agendamento-rememberContact">{form.remember}</label>
                     <span id="agendamento-rememberContact-hint" class="choice__hint">
-                        Nome, e-mail e telefone ficam salvos só neste aparelho e preenchem também o
-                        orçamento. Você pode apagá-los quando quiser.
+                        {form.rememberHint}
                     </span>
                 </div>
-                <button type="submit" class="button button--primary">Agendar</button>
+                <button type="submit" class="button button--primary">{form.submit}</button>
             </form>
         </section>
         <section class="booking__section" aria-labelledby="agendamento-lista-titulo">
-            <h2 id="agendamento-lista-titulo">Meus agendamentos</h2>
-            <p>Os agendamentos ficam salvos apenas neste navegador.</p>
+            <h2 id="agendamento-lista-titulo">{content.list.title}</h2>
+            <p>{content.list.intro}</p>
             <div data-js="booking-list" tabindex="-1" aria-live="polite"></div>
         </section>
     </main>
     <script>
-        import "../scripts/pages/phone-mask.ts";
-        import "../scripts/pages/agendamento.ts";
-        import "../scripts/pages/demo-popup.ts";
+        import "../../scripts/pages/phone-mask.ts";
+        import "../../scripts/pages/agendamento.ts";
+        import "../../scripts/pages/demo-popup.ts";
     </script>
 </Layout>

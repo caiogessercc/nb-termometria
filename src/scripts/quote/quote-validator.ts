@@ -1,3 +1,5 @@
+import { DEFAULT_SCRIPT_MESSAGES, fillTemplate } from "../../i18n/script-messages.ts";
+import type { QuoteMessages, ScriptMessages } from "../../i18n/script-messages.ts";
 import {
     isEmpty,
     validateEmail,
@@ -73,9 +75,11 @@ export interface QuoteValidatorOptions {
     readonly states: readonly string[];
     readonly productSlugs: readonly string[];
     readonly limits: QuoteLimits;
+    readonly messages?: Pick<ScriptMessages, "validation" | "quote">;
 }
 
 type Rule = (data: QuoteInput) => string;
+type Texts = QuoteMessages["validation"];
 
 const INTEGER = /^\d+$/;
 const DECIMAL = /^\d+(?:[.,]\d{1,2})?$/;
@@ -97,62 +101,65 @@ function validateOther(
     choice: string | undefined,
     description: string | undefined,
     maxLength: number,
-    message: string,
+    required: string,
+    tooLong: string,
 ): string {
     if (clean(choice) !== OTHER_OPTION) {
         return "";
     }
     const text = clean(description);
     if (text === "") {
-        return message;
+        return required;
     }
-    return text.length > maxLength ? `Use até ${maxLength} caracteres.` : "";
+    return text.length > maxLength ? fillTemplate(tooLong, { max: maxLength }) : "";
 }
 
-/**
- * Converte um número no formato brasileiro ("1500", "1500,5", "1500.5").
- * @returns o número, ou null se o texto não for um decimal simples
- */
 export function parseDecimal(value: string): number | null {
     const text = value.trim();
     return DECIMAL.test(text) ? Number(text.replace(",", ".")) : null;
 }
 
-function validateUnitCount(value: string | undefined, maxUnits: number): string {
+function validateUnitCount(value: string | undefined, maxUnits: number, texts: Texts): string {
     const text = clean(value);
     if (text === "") {
-        return "Informe a quantidade de unidades.";
+        return texts.unitCountRequired;
     }
     if (!INTEGER.test(text)) {
-        return "Use apenas números inteiros.";
+        return texts.unitCountInteger;
     }
     const count = Number(text);
-    return count >= 1 && count <= maxUnits ? "" : `Informe um valor de 1 a ${maxUnits}.`;
+    return count >= 1 && count <= maxUnits
+        ? ""
+        : fillTemplate(texts.unitCountRange, { max: maxUnits });
 }
 
-function validateCapacityValue(value: string | undefined, maxCapacity: number): string {
+function validateCapacityValue(
+    value: string | undefined,
+    maxCapacity: number,
+    texts: Texts,
+): string {
     const text = clean(value);
     if (text === "") {
         return "";
     }
     const capacity = parseDecimal(text);
     if (capacity === null) {
-        return "Use números, com vírgula ou ponto nos decimais. Exemplo: 1500,5.";
+        return texts.capacityFormat;
     }
     return capacity > 0 && capacity <= maxCapacity
         ? ""
-        : `Informe um valor maior que zero, até ${maxCapacity}.`;
+        : fillTemplate(texts.capacityRange, { max: maxCapacity });
 }
 
-function validateCity(value: string | undefined, maxLength: number): string {
+function validateCity(value: string | undefined, maxLength: number, texts: Texts): string {
     const text = clean(value);
     if (text === "") {
-        return "Informe a cidade.";
+        return texts.cityRequired;
     }
     if (text.length < MIN_CITY_LENGTH) {
-        return "Cidade inválida.";
+        return texts.cityInvalid;
     }
-    return text.length > maxLength ? `Use até ${maxLength} caracteres.` : "";
+    return text.length > maxLength ? fillTemplate(texts.tooLong, { max: maxLength }) : "";
 }
 
 function isQuoteField(field: string): field is QuoteField {
@@ -164,6 +171,8 @@ export class QuoteValidator {
 
     constructor(options: QuoteValidatorOptions) {
         const { limits, productSlugs } = options;
+        const { validation, quote } = options.messages ?? DEFAULT_SCRIPT_MESSAGES;
+        const texts = quote.validation;
         const requestTypes = ids(options.requestTypes);
         const unitTypes = ids(options.unitTypes);
         const capacityUnits = ids(options.capacityUnits);
@@ -171,67 +180,57 @@ export class QuoteValidator {
 
         this.#rules = {
             requestType: (data) =>
-                validateChoice(data.requestType, requestTypes, "Escolha o tipo de pedido."),
+                validateChoice(data.requestType, requestTypes, texts.requestType),
             requestTypeOther: (data) =>
                 validateOther(
                     data.requestType,
                     data.requestTypeOther,
                     limits.otherMaxLength,
-                    "Descreva o que você precisa.",
+                    texts.requestTypeOther,
+                    texts.tooLong,
                 ),
             productSlugs: (data) =>
                 (data.productSlugs ?? []).every((slug) => productSlugs.includes(slug))
                     ? ""
-                    : "Escolha apenas produtos da lista.",
-            unitType: (data) =>
-                validateChoice(data.unitType, unitTypes, "Escolha o tipo de unidade armazenadora."),
+                    : texts.productSlugs,
+            unitType: (data) => validateChoice(data.unitType, unitTypes, texts.unitType),
             unitTypeOther: (data) =>
                 validateOther(
                     data.unitType,
                     data.unitTypeOther,
                     limits.otherMaxLength,
-                    "Descreva o tipo de unidade.",
+                    texts.unitTypeOther,
+                    texts.tooLong,
                 ),
-            unitCount: (data) => validateUnitCount(data.unitCount, limits.maxUnits),
-            capacityValue: (data) => validateCapacityValue(data.capacityValue, limits.maxCapacity),
+            unitCount: (data) => validateUnitCount(data.unitCount, limits.maxUnits, texts),
+            capacityValue: (data) =>
+                validateCapacityValue(data.capacityValue, limits.maxCapacity, texts),
             capacityUnit: (data) =>
                 clean(data.capacityValue) === ""
                     ? ""
-                    : validateChoice(
-                          data.capacityUnit,
-                          capacityUnits,
-                          "Escolha a unidade da capacidade.",
-                      ),
-            city: (data) => validateCity(data.city, limits.cityMaxLength),
-            state: (data) => validateChoice(data.state, options.states, "Escolha o estado."),
-            name: (data) => validateName(data.name),
+                    : validateChoice(data.capacityUnit, capacityUnits, texts.capacityUnit),
+            city: (data) => validateCity(data.city, limits.cityMaxLength, texts),
+            state: (data) => validateChoice(data.state, options.states, texts.state),
+            name: (data) => validateName(data.name, validation),
             company: (data) =>
                 clean(data.company).length > limits.companyMaxLength
-                    ? `Use até ${limits.companyMaxLength} caracteres.`
+                    ? fillTemplate(texts.tooLong, { max: limits.companyMaxLength })
                     : "",
-            phone: (data) => validatePhone(data.phone),
-            email: (data) => validateEmail(data.email),
+            phone: (data) => validatePhone(data.phone, validation),
+            email: (data) => validateEmail(data.email, validation),
             contactMethod: (data) =>
-                validateChoice(
-                    data.contactMethod,
-                    contactMethods,
-                    "Escolha como prefere ser contatado.",
-                ),
+                validateChoice(data.contactMethod, contactMethods, texts.contactMethod),
             notes: (data) =>
-                isEmpty(data.notes) ? "" : validateNotes(data.notes, limits.notesMaxLength),
+                isEmpty(data.notes)
+                    ? ""
+                    : validateNotes(data.notes, limits.notesMaxLength, validation),
         };
     }
 
-    /** @returns Mensagem de erro, ou "" se o campo for válido. */
     validateField(field: string, data: QuoteInput): string {
         return isQuoteField(field) ? this.#rules[field](data) : "";
     }
 
-    /**
-     * @param data valores dos campos
-     * @param fields campos a validar (todos, se omitido)
-     * @returns Só os campos com erro.
-     */
     validate(data: QuoteInput, fields: readonly QuoteField[] = QUOTE_FIELDS): QuoteErrors {
         const errors: QuoteErrors = {};
         for (const field of fields) {

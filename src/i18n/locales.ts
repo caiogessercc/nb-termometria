@@ -5,6 +5,10 @@ export const DEFAULT_LOCALE: Locale = "pt-BR";
 export const PAGE_LOCALES: Readonly<Record<string, readonly Locale[]>> = {
     "/": LOCALES,
     "/sobre/": LOCALES,
+    "/contato/": LOCALES,
+    "/faq/": LOCALES,
+    "/orcamento/": LOCALES,
+    "/agendamento/": LOCALES,
 };
 
 export const SECTION_LOCALES: Readonly<Record<string, readonly Locale[]>> = {

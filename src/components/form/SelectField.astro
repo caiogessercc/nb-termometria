@@ -10,15 +10,27 @@ interface Props {
     options: readonly Option[];
     required?: boolean;
     suffix?: string;
+    optional?: string;
+    placeholder?: string;
     hint?: string;
     autocomplete?: string;
 }
 
-const { name, label, options, required = false, suffix, hint, autocomplete } = Astro.props;
+const {
+    name,
+    label,
+    options,
+    required = false,
+    suffix,
+    optional = "(opcional)",
+    placeholder = "Selecione...",
+    hint,
+    autocomplete,
+} = Astro.props;
 
 const id = `quote-${name}`;
 const describedBy = [hint ? `${id}-hint` : null, `${id}-erro`].filter(Boolean).join(" ");
-const marker = suffix ?? (required ? " *" : " (opcional)");
+const marker = suffix ?? (required ? " *" : ` ${optional}`);
 ---
 
 <div class="field" data-field={name}>
@@ -31,7 +43,7 @@ const marker = suffix ?? (required ? " *" : " (opcional)");
         required={required}
         aria-describedby={describedBy}
     >
-        <option value="">Selecione...</option>
+        <option value="">{placeholder}</option>
         {options.map((option) => <option value={option.value}>{option.label}</option>)}
     </select>
     <p id={`${id}-erro`} class="field__error" data-error-for={name} aria-live="polite"></p>

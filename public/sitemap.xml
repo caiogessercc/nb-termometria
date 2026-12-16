@@ -77,10 +77,50 @@
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/agendamento/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/agendamento/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/agendamento/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/agendamento/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/agendamento/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/agendamento/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/agendamento/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/agendamento/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/agendamento/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/agendamento/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/agendamento/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/agendamento/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/agendamento/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/agendamento/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/agendamento/" />
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/contato/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/contato/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/contato/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/contato/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/contato/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/contato/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/contato/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/contato/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/contato/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/contato/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/contato/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/contato/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/contato/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/contato/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/contato/" />
     </url>
 </urlset>

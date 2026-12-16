@@ -1,10 +1,15 @@
 ---
-import { getCollection } from "astro:content";
-import DemoNotice from "../components/DemoNotice.astro";
-import RadioGroup from "../components/form/RadioGroup.astro";
-import SelectField from "../components/form/SelectField.astro";
-import TextField from "../components/form/TextField.astro";
-import Layout from "../layouts/Layout.astro";
+import DemoNotice from "../../components/DemoNotice.astro";
+import RadioGroup from "../../components/form/RadioGroup.astro";
+import SelectField from "../../components/form/SelectField.astro";
+import TextField from "../../components/form/TextField.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getDictionary } from "../../i18n/dictionary";
+import { LOCALE_INFO, type Locale } from "../../i18n/locales";
+import { ORCAMENTO } from "../../i18n/pages/orcamento";
+import { getProducts } from "../../i18n/produtos";
+import { localizeLink, localizePath, staticPathsFor } from "../../i18n/routing";
+import { fillTemplate, getScriptMessages } from "../../i18n/script-messages";
 import {
     CAPACITY_UNITS,
     CONTACT_METHODS,
@@ -12,24 +17,49 @@ import {
     REQUEST_TYPES,
     STATES,
     UNIT_TYPES,
-} from "../scripts/config/quote.ts";
-import { QUOTE_STEPS } from "../scripts/quote/quote-validator.ts";
+    localizeOptions,
+} from "../../scripts/config/quote.ts";
 
-const title = "Orçamento de termometria para silos e armazéns | NB Termometria";
-const description =
-    "Monte o pedido de orçamento de termometria para silos e armazéns de grãos com a NB Termometria, em Sorriso, MT.";
+export function getStaticPaths() {
+    return staticPathsFor("/orcamento/");
+}
 
-const products = (await getCollection("produtos")).sort((a, b) => a.data.order - b.data.order);
+interface Props {
+    locale: Locale;
+}
 
-const REVIEW_TITLE = "Revisão";
-const stepTitles = [...QUOTE_STEPS.map((step) => step.title), REVIEW_TITLE];
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const content = ORCAMENTO[locale];
+const { form } = content;
+const { request, unit, contact } = form;
+const quote = getScriptMessages(locale).quote;
+const { htmlLang } = LOCALE_INFO[locale];
+
+const products = await getProducts(locale);
+
+const stepTitles = [
+    quote.steps.pedido,
+    quote.steps.unidade,
+    quote.steps.contato,
+    quote.steps.revisao,
+];
 const total = stepTitles.length;
-const stepHeading = (index: number) => `Passo ${index + 1} de ${total}: ${stepTitles[index]}`;
+const stepHeading = (index: number) =>
+    fillTemplate(form.stepHeading, { step: index + 1, total, title: stepTitles[index] ?? "" });
 
-const capacityUnits = CAPACITY_UNITS.map(({ id, label }) => ({ value: id, label }));
+const requestTypes = localizeOptions(REQUEST_TYPES, quote.options.requestTypes);
+const unitTypes = localizeOptions(UNIT_TYPES, quote.options.unitTypes);
+const contactMethods = localizeOptions(CONTACT_METHODS, quote.options.contactMethods);
+const capacityUnits = localizeOptions(CAPACITY_UNITS, quote.options.capacityUnits).map(
+    ({ id, label }) => ({ value: id, label }),
+);
 const states = STATES.map((state) => ({ value: state, label: state }));
 
 const url = (path: string) => new URL(path, Astro.site).href;
+const path = localizePath("/orcamento/", locale);
+const pageUrl = url(path);
+const homeUrl = url(localizeLink("/", locale));
 
 const jsonLd = {
     "@context": "https://schema.org",
@@ -50,25 +80,20 @@ const jsonLd = {
         },
         {
             "@type": "WebPage",
-            "@id": url("/orcamento/#webpage"),
-            url: url("/orcamento/"),
-            name: "Orçamento de termometria para silos e armazéns",
-            inLanguage: "pt-BR",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: content.schemaName,
+            inLanguage: htmlLang,
             isPartOf: { "@id": url("/#website") },
             about: { "@id": url("/#organization") },
-            breadcrumb: { "@id": url("/orcamento/#breadcrumb") },
+            breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         },
         {
             "@type": "BreadcrumbList",
-            "@id": url("/orcamento/#breadcrumb"),
+            "@id": `${pageUrl}#breadcrumb`,
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: url("/") },
-                {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: "Orçamento",
-                    item: url("/orcamento/"),
-                },
+                { "@type": "ListItem", position: 1, name: t.nav.home, item: homeUrl },
+                { "@type": "ListItem", position: 2, name: t.nav.orcamento, item: pageUrl },
             ],
         },
     ],
@@ -76,9 +101,9 @@ const jsonLd = {
 ---
 
 <Layout
-    title={title}
-    description={description}
-    path="/orcamento/"
+    title={content.title}
+    description={content.description}
+    path={path}
     current="orcamento"
     styles={[
         "/css/components/buttons.css",
@@ -96,24 +121,19 @@ const jsonLd = {
         set:html={JSON.stringify(jsonLd, null, 4)}
     />
     <main id="conteudo" class="quote container">
-        <h1>Orçamento</h1>
-        <DemoNotice
-            message="Nada é enviado à empresa. Os dados ficam só neste navegador."
-            popup="Esta página mostra como seria o orçamento do site. Nenhum pedido é enviado: ele fica salvo só neste navegador."
-        />
-        <p>
-            Responda em poucos passos para montar o pedido. Quanto mais detalhes, mais preciso é o
-            dimensionamento do sistema de termometria.
-        </p>
+        <h1>{content.heading}</h1>
+        <DemoNotice message={content.demo.message} popup={content.demo.popup} locale={locale} />
+        <p>{content.intro}</p>
         <noscript>
             <p>
-                Para criar o orçamento, ative o JavaScript no navegador. Se preferir, fale com a
-                empresa pela página de <a href="/contato/">Contato</a>.
+                {content.noscript.before}<a href={localizeLink("/contato/", locale)}
+                    >{t.nav.contato}</a
+                >{content.noscript.after}
             </p>
         </noscript>
         <section class="quote__section" aria-labelledby="orcamento-form-titulo">
-            <h2 id="orcamento-form-titulo">Novo orçamento</h2>
-            <p>Campos marcados com * são obrigatórios.</p>
+            <h2 id="orcamento-form-titulo">{form.title}</h2>
+            <p>{form.required}</p>
             <ol class="quote-progress" data-js="quote-progress" hidden>
                 {stepTitles.map((stepTitle, index) => <li
                     class="quote-progress__item"
@@ -136,10 +156,11 @@ const jsonLd = {
                     </h3>
                     <RadioGroup
                         name="requestType"
-                        legend="Tipo de pedido"
-                        options={REQUEST_TYPES}
+                        legend={request.legend}
+                        options={requestTypes}
+                        optional={form.optional}
                         required
-                        other={{ name: "requestTypeOther", label: "Descreva o que você precisa" }}
+                        other={{ name: "requestTypeOther", label: request.other }}
                     />
                     <fieldset
                         class="group"
@@ -147,9 +168,11 @@ const jsonLd = {
                         aria-describedby="quote-productSlugs-hint quote-productSlugs-erro"
                         data-field="productSlugs"
                     >
-                        <legend class="group__legend">Produtos de interesse (opcional)</legend>
+                        <legend class="group__legend">
+                            {`${request.productsLegend} ${form.optional}`}
+                        </legend>
                         <p id="quote-productSlugs-hint" class="group__hint">
-                            Marque quantos quiser. Se ainda não sabe, deixe em branco.
+                            {request.productsHint}
                         </p>
                         <div class="group__options">
                             {products.map((product) => <div class="choice">
@@ -160,7 +183,7 @@ const jsonLd = {
                                     value={product.id}
                                 />
                                 <label for={`quote-productSlugs-${product.id}`}>
-                                    {product.data.name}
+                                    {product.name}
                                 </label>
                             </div>)}
                         </div>
@@ -183,17 +206,19 @@ const jsonLd = {
                     </h3>
                     <RadioGroup
                         name="unitType"
-                        legend="Tipo de unidade armazenadora"
-                        options={UNIT_TYPES}
+                        legend={unit.legend}
+                        options={unitTypes}
+                        optional={form.optional}
                         required
-                        other={{ name: "unitTypeOther", label: "Descreva o tipo de unidade" }}
+                        other={{ name: "unitTypeOther", label: unit.other }}
                     />
                     <TextField
                         name="unitCount"
-                        label="Quantidade de unidades"
-                        hint="Quantos silos ou armazéns este pedido inclui. Exemplo: 2"
+                        label={unit.countLabel}
+                        hint={unit.countHint}
                         inputmode="numeric"
                         autocomplete="off"
+                        optional={form.optional}
                         required
                     />
                     <fieldset
@@ -201,25 +226,25 @@ const jsonLd = {
                         id="quote-capacity"
                         aria-describedby="quote-capacity-hint"
                     >
-                        <legend class="group__legend">Capacidade de armazenagem (opcional)</legend>
-                        <p id="quote-capacity-hint" class="group__hint">
-                            Capacidade de cada unidade, não a soma de todas. Se não souber, deixe em
-                            branco.
-                        </p>
+                        <legend class="group__legend">
+                            {`${unit.capacityLegend} ${form.optional}`}
+                        </legend>
+                        <p id="quote-capacity-hint" class="group__hint">{unit.capacityHint}</p>
                         <div class="field-row">
                             <TextField
                                 name="capacityValue"
-                                label="Capacidade de cada unidade"
-                                hint="Exemplo: 12000"
+                                label={unit.capacityValueLabel}
+                                hint={unit.capacityValueHint}
                                 suffix=""
                                 inputmode="decimal"
                                 autocomplete="off"
                             />
                             <SelectField
                                 name="capacityUnit"
-                                label="Medida"
-                                hint="Toneladas ou metros cúbicos"
+                                label={unit.capacityUnitLabel}
+                                hint={unit.capacityUnitHint}
                                 suffix=""
+                                placeholder={form.select}
                                 options={capacityUnits}
                             />
                         </div>
@@ -227,18 +252,21 @@ const jsonLd = {
                     <div class="field-row">
                         <TextField
                             name="city"
-                            label="Cidade da unidade"
-                            hint="Exemplo: Sorriso"
+                            label={unit.cityLabel}
+                            hint={unit.cityHint}
                             autocomplete="address-level2"
                             maxlength={QUOTE_RULES.cityMaxLength}
+                            optional={form.optional}
                             required
                         />
                         <SelectField
                             name="state"
-                            label="Estado (UF)"
-                            hint="Exemplo: MT"
+                            label={unit.stateLabel}
+                            hint={unit.stateHint}
                             autocomplete="address-level1"
+                            placeholder={form.select}
                             options={states}
+                            optional={form.optional}
                             required
                         />
                     </div>
@@ -259,43 +287,51 @@ const jsonLd = {
                             class="button button--secondary"
                             data-js="contact-profile-clear"
                         >
-                            Limpar dados salvos
+                            {contact.clear}
                         </button>
                     </div>
-                    <TextField name="name" label="Nome" autocomplete="name" required />
+                    <TextField
+                        name="name"
+                        label={contact.name}
+                        autocomplete="name"
+                        optional={form.optional}
+                        required
+                    />
                     <TextField
                         name="company"
-                        label="Empresa"
+                        label={contact.company}
                         autocomplete="organization"
                         maxlength={QUOTE_RULES.companyMaxLength}
+                        optional={form.optional}
                     />
                     <TextField
                         name="phone"
-                        label="Telefone com DDD, com ou sem +55"
+                        label={contact.phone}
                         type="tel"
                         inputmode="tel"
                         autocomplete="tel"
                         mask="phone"
+                        optional={form.optional}
                         required
                     />
                     <TextField
                         name="email"
-                        label="E-mail"
+                        label={contact.email}
                         type="email"
                         autocomplete="email"
+                        optional={form.optional}
                         required
                     />
                     <RadioGroup
                         name="contactMethod"
-                        legend="Como prefere ser contatado"
-                        options={CONTACT_METHODS}
+                        legend={contact.method}
+                        options={contactMethods}
+                        optional={form.optional}
                         required
                     />
                     <div class="field" data-field="notes">
-                        <label for="quote-notes">Observações (opcional)</label>
-                        <p id="quote-notes-hint" class="field__hint">
-                            Prazos, detalhes da unidade ou qualquer informação que ajude.
-                        </p>
+                        <label for="quote-notes">{`${contact.notesLabel} ${form.optional}`}</label>
+                        <p id="quote-notes-hint" class="field__hint">{contact.notesHint}</p>
                         <textarea
                             id="quote-notes"
                             name="notes"
@@ -317,12 +353,9 @@ const jsonLd = {
                             name="rememberContact"
                             aria-describedby="quote-rememberContact-hint"
                         />
-                        <label for="quote-rememberContact"
-                            >Lembrar meus dados neste navegador</label
-                        >
+                        <label for="quote-rememberContact">{contact.remember}</label>
                         <span id="quote-rememberContact-hint" class="choice__hint">
-                            Nome, e-mail e telefone ficam salvos só neste aparelho e preenchem
-                            também o agendamento. Você pode apagá-los quando quiser.
+                            {contact.rememberHint}
                         </span>
                     </div>
                 </section>
@@ -336,7 +369,7 @@ const jsonLd = {
                     <h3 id="orcamento-passo-4" class="quote-step__title" tabindex="-1">
                         {stepHeading(3)}
                     </h3>
-                    <p>Confira os dados. Use “Editar” para corrigir qualquer bloco.</p>
+                    <p>{form.review.intro}</p>
                     <div data-js="quote-summary"></div>
                 </section>
 
@@ -347,7 +380,7 @@ const jsonLd = {
                         data-js="quote-back"
                         hidden
                     >
-                        Voltar
+                        {quote.form.back}
                     </button>
                     <button
                         type="button"
@@ -355,7 +388,7 @@ const jsonLd = {
                         data-js="quote-next"
                         hidden
                     >
-                        Continuar
+                        {quote.form.next}
                     </button>
                     <button
                         type="submit"
@@ -363,7 +396,7 @@ const jsonLd = {
                         data-js="quote-submit"
                         hidden
                     >
-                        Criar orçamento
+                        {quote.form.submit}
                     </button>
                 </div>
             </form>
@@ -372,14 +405,14 @@ const jsonLd = {
             class="quote__section quote__section--list"
             aria-labelledby="orcamento-lista-titulo"
         >
-            <h2 id="orcamento-lista-titulo">Meus orçamentos</h2>
-            <p>Os orçamentos ficam salvos apenas neste navegador.</p>
+            <h2 id="orcamento-lista-titulo">{content.list.title}</h2>
+            <p>{content.list.intro}</p>
             <div class="quote-list" data-js="quote-list" tabindex="-1" aria-live="polite"></div>
         </section>
     </main>
     <script>
-        import "../scripts/pages/phone-mask.ts";
-        import "../scripts/pages/orcamento.ts";
-        import "../scripts/pages/demo-popup.ts";
+        import "../../scripts/pages/phone-mask.ts";
+        import "../../scripts/pages/orcamento.ts";
+        import "../../scripts/pages/demo-popup.ts";
     </script>
 </Layout>

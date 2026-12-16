@@ -1,9 +1,14 @@
+import { DEFAULT_LOCALE } from "../../i18n/locales.ts";
+import type { Locale } from "../../i18n/locales.ts";
+import { getScriptMessages } from "../../i18n/script-messages.ts";
+import type { QuoteMessages } from "../../i18n/script-messages.ts";
 import {
     CAPACITY_UNITS,
     CONTACT_METHODS,
     OTHER_OPTION,
     REQUEST_TYPES,
     UNIT_TYPES,
+    localizeOptions,
 } from "../config/quote.ts";
 import type { QuoteOption } from "../config/quote.ts";
 import type { QuoteData } from "./quote.ts";
@@ -20,6 +25,8 @@ export interface QuoteCatalog {
     readonly capacityUnits: readonly QuoteOption[];
     readonly contactMethods: readonly QuoteOption[];
     readonly productNames: Readonly<Record<string, string>>;
+    readonly locale: Locale;
+    readonly texts: QuoteMessages;
 }
 
 export interface SummaryRow {
@@ -33,15 +40,19 @@ export interface SummaryBlock {
     readonly rows: readonly SummaryRow[];
 }
 
-const NOT_INFORMED = "Não informada";
-
-export function createCatalog(productNames: Readonly<Record<string, string>>): QuoteCatalog {
+export function createCatalog(
+    productNames: Readonly<Record<string, string>>,
+    locale: Locale = DEFAULT_LOCALE,
+): QuoteCatalog {
+    const texts = getScriptMessages(locale).quote;
     return {
-        requestTypes: REQUEST_TYPES,
-        unitTypes: UNIT_TYPES,
-        capacityUnits: CAPACITY_UNITS,
-        contactMethods: CONTACT_METHODS,
+        requestTypes: localizeOptions(REQUEST_TYPES, texts.options.requestTypes),
+        unitTypes: localizeOptions(UNIT_TYPES, texts.options.unitTypes),
+        capacityUnits: localizeOptions(CAPACITY_UNITS, texts.options.capacityUnits),
+        contactMethods: localizeOptions(CONTACT_METHODS, texts.options.contactMethods),
         productNames,
+        locale,
+        texts,
     };
 }
 
@@ -71,63 +82,59 @@ export function describeCapacity(fields: QuoteFields, catalog: QuoteCatalog): st
     if (fields.capacityValue === null) {
         return "";
     }
-    const value = fields.capacityValue.toLocaleString("pt-BR");
+    const value = fields.capacityValue.toLocaleString(catalog.texts.formatLocale);
     return `${value} ${findLabel(catalog.capacityUnits, fields.capacityUnit)}`;
 }
 
-/**
- * Monta o resumo do orçamento, um bloco por etapa do formulário.
- * @param fields dados já normalizados
- * @param catalog tabelas de rótulos
- */
 export function buildSummary(fields: QuoteFields, catalog: QuoteCatalog): SummaryBlock[] {
+    const { steps, summary } = catalog.texts;
     const [request, unit, contact] = QUOTE_STEPS;
     const products = describeProducts(fields, catalog);
 
-    const contactRows: SummaryRow[] = [{ label: "Nome", value: fields.name }];
+    const contactRows: SummaryRow[] = [{ label: summary.name, value: fields.name }];
     if (fields.company !== "") {
-        contactRows.push({ label: "Empresa", value: fields.company });
+        contactRows.push({ label: summary.company, value: fields.company });
     }
     contactRows.push(
-        { label: "Telefone", value: fields.phone },
-        { label: "E-mail", value: fields.email },
+        { label: summary.phone, value: fields.phone },
+        { label: summary.email, value: fields.email },
         {
-            label: "Contato preferido",
+            label: summary.preferredContact,
             value: findLabel(catalog.contactMethods, fields.contactMethod),
         },
     );
     if (fields.notes !== "") {
-        contactRows.push({ label: "Observações", value: fields.notes });
+        contactRows.push({ label: summary.notes, value: fields.notes });
     }
 
     return [
         {
             stepId: request.id,
-            title: request.title,
+            title: steps.pedido,
             rows: [
-                { label: "Tipo de pedido", value: describeRequest(fields, catalog) },
+                { label: summary.requestType, value: describeRequest(fields, catalog) },
                 {
-                    label: "Produtos",
-                    value: products.length > 0 ? products.join(", ") : "Nenhum selecionado",
+                    label: summary.products,
+                    value: products.length > 0 ? products.join(", ") : summary.noneSelected,
                 },
             ],
         },
         {
             stepId: unit.id,
-            title: unit.title,
+            title: steps.unidade,
             rows: [
                 {
-                    label: "Tipo de unidade",
+                    label: summary.unitType,
                     value: describeChoice(catalog.unitTypes, fields.unitType, fields.unitTypeOther),
                 },
-                { label: "Quantidade", value: String(fields.unitCount) },
+                { label: summary.quantity, value: String(fields.unitCount) },
                 {
-                    label: "Capacidade",
-                    value: describeCapacity(fields, catalog) || NOT_INFORMED,
+                    label: summary.capacity,
+                    value: describeCapacity(fields, catalog) || summary.notInformed,
                 },
-                { label: "Local", value: `${fields.city}/${fields.state}` },
+                { label: summary.location, value: `${fields.city}/${fields.state}` },
             ],
         },
-        { stepId: contact.id, title: contact.title, rows: contactRows },
+        { stepId: contact.id, title: steps.contato, rows: contactRows },
     ];
 }

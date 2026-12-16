@@ -1,3 +1,4 @@
+import { pageMessages } from "../utils/locale.ts";
 import { extractDigits, formatPhone, validatePhone } from "../utils/phone.ts";
 
 const DELETE_BACKWARD = "deleteContentBackward";
@@ -6,10 +7,6 @@ function hasPlus(value: string): boolean {
     return value.trimStart().startsWith("+");
 }
 
-/**
- * @param value texto
- * @param position posição do dígito, começando em 1
- */
 function indexOfDigit(value: string, position: number): number {
     let count = 0;
     for (let index = 0; index < value.length; index++) {
@@ -23,10 +20,6 @@ function indexOfDigit(value: string, position: number): number {
     return -1;
 }
 
-/**
- * @param formatted texto já formatado
- * @param digitCount quantidade de dígitos antes do cursor
- */
 function caretIndex(formatted: string, digitCount: number): number {
     if (digitCount <= 0) {
         return formatted.startsWith("+") ? 1 : 0;
@@ -53,13 +46,6 @@ export class PhoneMask {
         this.#apply();
     }
 
-    /**
-     * Backspace sobre um caractere de formatação ("-", ")", " ") não
-     * mudaria nada após reformatar. Detecta o caso para apagar o dígito
-     * anterior em vez de ficar "travado".
-     * @param value texto atual do campo
-     * @param inputType tipo da edição
-     */
     #deletedOnlyFormatting(value: string, inputType: string): boolean {
         return (
             inputType === DELETE_BACKWARD &&
@@ -87,7 +73,12 @@ export class PhoneMask {
             input.value = formatted;
         }
         this.#previous = formatted;
-        input.setCustomValidity(validatePhone(formatted, { required: input.required }));
+        input.setCustomValidity(
+            validatePhone(formatted, {
+                required: input.required,
+                messages: pageMessages().validation,
+            }),
+        );
 
         if (document.activeElement === input) {
             const caret = caretIndex(formatted, digitsBefore);
@@ -96,10 +87,6 @@ export class PhoneMask {
     }
 }
 
-/**
- * Ativa a máscara em todos os campos marcados com data-js="phone".
- * @param root onde procurar os campos
- */
 export function initPhoneInputs(root: ParentNode = document): void {
     for (const element of root.querySelectorAll('[data-js="phone"]')) {
         if (element instanceof HTMLInputElement) {

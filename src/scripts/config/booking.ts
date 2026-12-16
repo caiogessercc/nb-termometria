@@ -1,3 +1,5 @@
+import type { OptionTexts } from "../../i18n/script-messages.ts";
+
 export interface ServiceType {
     readonly id: string;
     readonly label: string;
@@ -48,3 +50,10 @@ export const BOOKING_RULES: BookingRules = {
     notesMaxLength: 500,
     storageKey: "nb-termometria:agendamentos",
 };
+
+export function localizeServiceTypes(
+    types: readonly ServiceType[],
+    texts: OptionTexts,
+): ServiceType[] {
+    return types.map((type) => ({ ...type, label: texts[type.id]?.label ?? type.label }));
+}

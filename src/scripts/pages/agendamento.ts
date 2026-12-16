@@ -1,3 +1,6 @@
+import type { Locale } from "../../i18n/locales.ts";
+import { fillTemplate, getScriptMessages } from "../../i18n/script-messages.ts";
+import type { BookingMessages, ScriptMessages } from "../../i18n/script-messages.ts";
 import { createVisitContext, parseQuoteId } from "../booking/booking-context.ts";
 import type { BookingContext } from "../booking/booking-context.ts";
 import { BookingForm } from "../booking/booking-form.ts";
@@ -14,6 +17,7 @@ import {
     BUSINESS_HOURS,
     SERVICE_TYPES,
     STANDARD_SERVICE_TYPES,
+    localizeServiceTypes,
 } from "../config/booking.ts";
 import { CONTACT_PROFILE_KEY } from "../config/contact-profile.ts";
 import { QUOTE_RULES } from "../config/quote.ts";
@@ -23,43 +27,45 @@ import type { Quote } from "../quote/quote.ts";
 import { LocalQuoteRepository } from "../quote/quote-repository.ts";
 import { createCatalog, describeRequest, describeUnits } from "../quote/quote-summary.ts";
 import { createElement, onReady } from "../utils/dom.ts";
+import { localeFromHtmlLang } from "../utils/locale.ts";
 import { getLocalStorage } from "../utils/storage.ts";
 
-const CONTEXT_TITLE = "Agendar visita técnica";
-const MISSING_QUOTE_MESSAGE =
-    "Não encontramos esse orçamento neste navegador. Você pode fazer um agendamento comum abaixo.";
-
-function showConfirmation(booking: Booking, service: BookingService): void {
-    const label = service.getServiceType(booking.serviceId)?.label ?? "Serviço";
+function showConfirmation(booking: Booking, service: BookingService, texts: BookingMessages): void {
+    const label = service.getServiceType(booking.serviceId)?.label ?? texts.serviceFallback;
     openOfficialSiteDialog({
-        title: "Agendamento registrado",
-        summary:
-            `${label}: ${formatDateLong(booking.date)}, das ${booking.start} às ${booking.end}. ` +
-            "O agendamento fica salvo apenas neste navegador.",
+        title: texts.created.title,
+        summary: fillTemplate(texts.created.summary, {
+            service: label,
+            date: formatDateLong(booking.date, texts.formatLocale),
+            start: booking.start,
+            end: booking.end,
+        }),
     });
 }
 
-function showMissingQuote(): void {
+function showMissingQuote(texts: BookingMessages): void {
     const notice = document.querySelector<HTMLElement>('[data-js="booking-notice"]');
     if (notice) {
-        notice.textContent = MISSING_QUOTE_MESSAGE;
+        notice.textContent = texts.form.missingQuote;
         notice.hidden = false;
     }
 }
 
-/** Troca o título do formulário e mostra o resumo do orçamento de origem. */
-function showQuoteContext(quote: Quote): void {
+function showQuoteContext(quote: Quote, locale: Locale, texts: BookingMessages): void {
     const title = document.querySelector<HTMLElement>('[data-js="booking-title"]');
     if (title) {
-        title.textContent = CONTEXT_TITLE;
+        title.textContent = texts.form.contextTitle;
     }
     const container = document.querySelector<HTMLElement>('[data-js="booking-context"]');
     if (!container) {
         return;
     }
-    const catalog = createCatalog({});
+    const catalog = createCatalog({}, locale);
     container.replaceChildren(
-        createElement("p", { className: "booking-context__label", text: "Referente ao orçamento" }),
+        createElement("p", {
+            className: "booking-context__label",
+            text: texts.form.contextLabel,
+        }),
         createElement("h3", { className: "booking-context__title", text: quote.protocol }),
         createElement("p", {
             className: "booking-context__line",
@@ -67,7 +73,11 @@ function showQuoteContext(quote: Quote): void {
         }),
         createElement("p", {
             className: "booking-context__line",
-            text: `${describeUnits(quote, catalog)} em ${quote.city}/${quote.state}`,
+            text: fillTemplate(texts.form.contextLocation, {
+                units: describeUnits(quote, catalog),
+                city: quote.city,
+                state: quote.state,
+            }),
         }),
     );
     container.hidden = false;
@@ -78,8 +88,14 @@ function initBooking(
     listElement: Element,
     context: BookingContext | undefined,
     protocols: ReadonlyMap<string, string>,
+    messages: ScriptMessages,
 ): void {
     const storage = getLocalStorage();
+    const serviceTypes = localizeServiceTypes(SERVICE_TYPES, messages.booking.serviceTypes);
+    const standardServiceTypes = localizeServiceTypes(
+        STANDARD_SERVICE_TYPES,
+        messages.booking.serviceTypes,
+    );
     const schedule = new Schedule({
         businessHours: BUSINESS_HOURS,
         minLeadDays: BOOKING_RULES.minLeadDays,
@@ -87,24 +103,29 @@ function initBooking(
     });
     const validator = new BookingValidator({
         schedule,
-        serviceTypes: SERVICE_TYPES,
+        serviceTypes,
         notesMaxLength: BOOKING_RULES.notesMaxLength,
+        messages,
     });
     const repository = new BookingRepository(storage, BOOKING_RULES.storageKey);
     const service = new BookingService({
         schedule,
         repository,
         validator,
-        serviceTypes: SERVICE_TYPES,
+        serviceTypes,
+        messages: messages.booking,
     });
     const profileStore = new ContactProfileStore(storage, CONTACT_PROFILE_KEY);
-    const prefill = context ? null : new ContactPrefill(formElement, profileStore);
+    const prefill = context
+        ? null
+        : new ContactPrefill(formElement, profileStore, messages.contactProfile);
 
     const form = new BookingForm(formElement, {
         service,
         validator,
-        serviceTypes: context ? SERVICE_TYPES : STANDARD_SERVICE_TYPES,
+        serviceTypes: context ? serviceTypes : standardServiceTypes,
         dateLimits: schedule.getDateLimits(),
+        messages: messages.booking,
         ...(context ? { context } : {}),
         onBooked: (booking, { rememberContact }) => {
             if (rememberContact) {
@@ -116,12 +137,13 @@ function initBooking(
             }
             prefill?.refresh();
             list.render();
-            showConfirmation(booking, service);
+            showConfirmation(booking, service, messages.booking);
         },
     });
     const list = new BookingList(listElement, {
         service,
         quoteProtocol: (quoteId) => protocols.get(quoteId) ?? null,
+        messages: messages.booking,
         onChange: () => {
             form.refreshSlots();
         },
@@ -132,7 +154,8 @@ function initBooking(
     list.init();
 }
 
-async function start(formElement: Element, listElement: Element): Promise<void> {
+async function start(formElement: Element, listElement: Element, locale: Locale): Promise<void> {
+    const messages = getScriptMessages(locale);
     const quotes = await new LocalQuoteRepository(
         getLocalStorage(),
         QUOTE_RULES.storageKey,
@@ -142,18 +165,24 @@ async function start(formElement: Element, listElement: Element): Promise<void> 
     const quoteId = parseQuoteId(window.location.search);
     const quote = quoteId === null ? undefined : quotes.find(({ id }) => id === quoteId);
     if (quoteId !== null && quote === undefined) {
-        showMissingQuote();
+        showMissingQuote(messages.booking);
     }
     if (quote !== undefined) {
-        showQuoteContext(quote);
+        showQuoteContext(quote, locale, messages.booking);
     }
-    initBooking(formElement, listElement, quote ? createVisitContext(quote) : undefined, protocols);
+    initBooking(
+        formElement,
+        listElement,
+        quote ? createVisitContext(quote) : undefined,
+        protocols,
+        messages,
+    );
 }
 
 onReady(() => {
     const formElement = document.querySelector('[data-js="booking-form"]');
     const listElement = document.querySelector('[data-js="booking-list"]');
     if (formElement && listElement) {
-        void start(formElement, listElement);
+        void start(formElement, listElement, localeFromHtmlLang(document.documentElement.lang));
     }
 });

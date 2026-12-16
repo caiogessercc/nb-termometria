@@ -1,4 +1,5 @@
 import { createElement } from "../utils/dom.ts";
+import { pageMessages } from "../utils/locale.ts";
 
 let dialogCount = 0;
 
@@ -18,16 +19,6 @@ export interface DialogOptions {
     readonly actions?: readonly DialogAction[];
 }
 
-/**
- * Janela modal sobre o <dialog> nativo (foco preso, Esc fecha e o foco volta ao botão de origem).
- * Cada open() cria um <dialog> novo e o remove ao fechar.
- * @example
- * new Dialog({
- *     title: "Aviso",
- *     content: [createElement("p", { text: "Texto" })],
- *     actions: [{ label: "Entendi", variant: "primary" }],
- * }).open();
- */
 export class Dialog {
     readonly #title: string;
     readonly #content: readonly (Node | string)[];
@@ -115,7 +106,7 @@ export class Dialog {
                 ? [
                       createElement("span", {
                           className: "visually-hidden",
-                          text: " (abre em nova aba)",
+                          text: ` ${pageMessages().dialog.newTabHint}`,
                       }),
                   ]
                 : [];

@@ -1,3 +1,5 @@
+import type { OptionTexts } from "../../i18n/script-messages.ts";
+
 export interface QuoteOption {
     readonly id: string;
     readonly label: string;
@@ -86,3 +88,18 @@ export const QUOTE_RULES: QuoteRules = {
     maxCapacity: 1_000_000,
     storageKey: "nb-termometria:orcamentos",
 };
+
+export function localizeOptions(
+    options: readonly QuoteOption[],
+    texts: OptionTexts,
+): QuoteOption[] {
+    return options.map((option) => {
+        const text = texts[option.id];
+        if (text === undefined) {
+            return option;
+        }
+        return text.hint === undefined
+            ? { id: option.id, label: text.label }
+            : { id: option.id, label: text.label, hint: text.hint };
+    });
+}

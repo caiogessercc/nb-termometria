@@ -1,3 +1,4 @@
+import { DEFAULT_QUOTE } from "../../i18n/script-messages.ts";
 import { OTHER_OPTION } from "../config/quote.ts";
 import { Quote } from "./quote.ts";
 import { QuoteError } from "./quote-error.ts";
@@ -14,6 +15,7 @@ export interface QuoteStore {
 export interface QuoteServiceOptions {
     readonly repository: QuoteStore;
     readonly validator: QuoteValidator;
+    readonly saveFailedMessage?: string;
 }
 
 type NewQuoteFields = Parameters<typeof Quote.create>[0];
@@ -46,22 +48,21 @@ export function normalizeQuoteInput(data: QuoteInput): NewQuoteFields {
     };
 }
 
-/** Caso de uso do orçamento: valida, cria, salva, lista e remove. */
 export class QuoteService {
     readonly #repository: QuoteStore;
     readonly #validator: QuoteValidator;
+    readonly #saveFailedMessage: string;
 
-    constructor({ repository, validator }: QuoteServiceOptions) {
+    constructor({
+        repository,
+        validator,
+        saveFailedMessage = DEFAULT_QUOTE.form.saveFailed,
+    }: QuoteServiceOptions) {
         this.#repository = repository;
         this.#validator = validator;
+        this.#saveFailedMessage = saveFailedMessage;
     }
 
-    /**
-     * Valida e salva um orçamento novo.
-     * @param data dados do formulário
-     * @param now instante de criação
-     * @throws QuoteError com a mensagem de cada campo inválido, ou "form" se não conseguir salvar
-     */
     async submit(data: QuoteInput, now = new Date()): Promise<Quote> {
         const errors = this.#validator.validate(data);
         if (Object.keys(errors).length > 0) {
@@ -69,7 +70,7 @@ export class QuoteService {
         }
         const quote = Quote.create(normalizeQuoteInput(data), now);
         if (!(await this.#repository.add(quote))) {
-            throw new QuoteError({ form: "Não foi possível salvar o orçamento neste navegador." });
+            throw new QuoteError({ form: this.#saveFailedMessage });
         }
         return quote;
     }

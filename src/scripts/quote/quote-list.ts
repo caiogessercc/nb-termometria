@@ -1,3 +1,5 @@
+import { fillTemplate } from "../../i18n/script-messages.ts";
+import { localizeLink } from "../../i18n/routing.ts";
 import { createElement } from "../utils/dom.ts";
 import type { Quote } from "./quote.ts";
 import { describeProducts, describeRequest, describeUnits } from "./quote-summary.ts";
@@ -14,12 +16,12 @@ export interface QuoteListOptions {
 type PageDirection = "prev" | "next";
 
 const DEFAULT_PAGE_SIZE = 3;
-const DATE_FORMAT = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeStyle: "short" });
 
 export class QuoteList {
     readonly #container: HTMLElement;
     readonly #service: QuoteService;
     readonly #catalog: QuoteCatalog;
+    readonly #dateFormat: Intl.DateTimeFormat;
     readonly #pageSize: number;
     readonly #onChange: () => void;
     #abort: AbortController | null = null;
@@ -36,6 +38,10 @@ export class QuoteList {
         this.#container = container;
         this.#service = service;
         this.#catalog = catalog;
+        this.#dateFormat = new Intl.DateTimeFormat(catalog.texts.formatLocale, {
+            dateStyle: "long",
+            timeStyle: "short",
+        });
         this.#pageSize = pageSize ?? DEFAULT_PAGE_SIZE;
         this.#onChange = onChange ?? (() => undefined);
     }
@@ -66,7 +72,7 @@ export class QuoteList {
             this.#container.replaceChildren(
                 createElement("p", {
                     className: "quote-list__empty",
-                    text: "Você ainda não tem orçamentos neste navegador.",
+                    text: this.#catalog.texts.list.empty,
                 }),
             );
             return;
@@ -96,6 +102,7 @@ export class QuoteList {
     }
 
     #createPager(pageCount: number): HTMLElement {
+        const { list } = this.#catalog.texts;
         const createButton = (direction: PageDirection, text: string, disabled: boolean) =>
             createElement("button", {
                 className: "button button--secondary",
@@ -108,24 +115,26 @@ export class QuoteList {
             });
         return createElement("nav", {
             className: "quote-list__pager",
-            attrs: { "aria-label": "Páginas da lista de orçamentos" },
+            attrs: { "aria-label": list.pagerLabel },
             children: [
-                createButton("prev", "Anterior", this.#page === 0),
+                createButton("prev", list.previous, this.#page === 0),
                 createElement("p", {
                     className: "quote-list__page",
-                    text: `Página ${this.#page + 1} de ${pageCount}`,
+                    text: fillTemplate(list.page, { page: this.#page + 1, total: pageCount }),
                 }),
-                createButton("next", "Próxima", this.#page === pageCount - 1),
+                createButton("next", list.next, this.#page === pageCount - 1),
             ],
         });
     }
 
     #createCardContent(quote: Quote): HTMLElement[] {
+        const { list } = this.#catalog.texts;
         const place = `${describeUnits(quote, this.#catalog)}, ${quote.city}/${quote.state}`;
+        const schedulePath = localizeLink("/agendamento/", this.#catalog.locale);
         const content: HTMLElement[] = [
             createElement("p", {
                 className: "quote-card__protocol",
-                text: `Protocolo ${quote.protocol}`,
+                text: fillTemplate(list.protocol, { protocol: quote.protocol }),
             }),
             createElement("h3", {
                 className: "quote-card__title",
@@ -138,7 +147,7 @@ export class QuoteList {
             content.push(
                 createElement("p", {
                     className: "quote-card__line",
-                    text: `Produtos: ${products.join(", ")}`,
+                    text: fillTemplate(list.products, { list: products.join(", ") }),
                 }),
             );
         }
@@ -146,19 +155,19 @@ export class QuoteList {
             createElement("p", {
                 className: "quote-card__line",
                 children: [
-                    "Criado em ",
+                    list.createdAt,
                     createElement("time", {
-                        text: DATE_FORMAT.format(new Date(quote.createdAt)),
+                        text: this.#dateFormat.format(new Date(quote.createdAt)),
                         attrs: { datetime: quote.createdAt },
                     }),
                 ],
             }),
             createElement("a", {
                 className: "button button--secondary",
-                text: "Agendar visita técnica",
+                text: list.schedule,
                 attrs: {
-                    href: `/agendamento/?orcamento=${encodeURIComponent(quote.id)}`,
-                    "aria-label": `Agendar visita técnica para o orçamento ${quote.protocol}`,
+                    href: `${schedulePath}?orcamento=${encodeURIComponent(quote.id)}`,
+                    "aria-label": fillTemplate(list.scheduleAria, { protocol: quote.protocol }),
                 },
             }),
             createElement("div", {
@@ -166,12 +175,14 @@ export class QuoteList {
                 children: [
                     createElement("button", {
                         className: "button button--secondary",
-                        text: "Excluir",
+                        text: list.remove,
                         attrs: {
                             type: "button",
                             "data-action": "remove",
                             "data-id": quote.id,
-                            "aria-label": `Excluir o orçamento ${quote.protocol}`,
+                            "aria-label": fillTemplate(list.removeAria, {
+                                protocol: quote.protocol,
+                            }),
                         },
                     }),
                 ],

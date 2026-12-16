@@ -4,6 +4,7 @@ interface Props {
     label: string;
     required?: boolean;
     suffix?: string;
+    optional?: string;
     hint?: string;
     type?: "text" | "email" | "tel";
     inputmode?: "text" | "numeric" | "decimal" | "tel" | "email";
@@ -19,6 +20,7 @@ const {
     label,
     required = false,
     suffix,
+    optional = "(opcional)",
     hint,
     type = "text",
     inputmode,
@@ -31,7 +33,7 @@ const {
 
 const id = `quote-${name}`;
 const describedBy = [hint ? `${id}-hint` : null, `${id}-erro`].filter(Boolean).join(" ");
-const marker = suffix ?? (required ? " *" : " (opcional)");
+const marker = suffix ?? (required ? " *" : ` ${optional}`);
 ---
 
 <div class="field" data-field={name} data-other-for={otherFor} hidden={startHidden}>
