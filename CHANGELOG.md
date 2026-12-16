@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/caiogessercc/nb-termometria/compare/v1.9.0...v1.10.0) (2026-12-16)
+
+
+### Funcionalidades
+
+* traduz FAQ, Contato, Orçamento e Agendamento para inglês e alemão ([#98](https://github.com/caiogessercc/nb-termometria/issues/98)) ([794452a](https://github.com/caiogessercc/nb-termometria/commit/794452ad69d235f447a039d529d81dd990ead6cc))
+
 ## [1.9.0](https://github.com/caiogessercc/nb-termometria/compare/v1.8.0...v1.9.0) (2026-12-16)
 
 
