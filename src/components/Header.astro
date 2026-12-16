@@ -2,7 +2,7 @@
 import { NAV_ITEMS, type PageKey } from "../data/navigation";
 import { getDictionary } from "../i18n/dictionary";
 import type { Locale } from "../i18n/locales";
-import { localizePath } from "../i18n/routing";
+import { localizeLink } from "../i18n/routing";
 
 interface Props {
     current?: PageKey | undefined;
@@ -15,7 +15,7 @@ const t = getDictionary(locale);
 
 <header class="header" data-js="header">
     <div class="header__inner container">
-        <a class="header__brand" href={localizePath("/", locale)}>
+        <a class="header__brand" href={localizeLink("/", locale)}>
             <img
                 class="header__logo"
                 src="/img/logo/logo-header.webp"
@@ -38,7 +38,7 @@ const t = getDictionary(locale);
                 {NAV_ITEMS.map((item) => <li>
                     <a
                         class="header__link"
-                        href={localizePath(item.href, locale)}
+                        href={localizeLink(item.href, locale)}
                         aria-current={item.key === current ? "page" : undefined}
                     >
                         {t.nav[item.key]}

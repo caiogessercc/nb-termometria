@@ -3,9 +3,14 @@ import {
     alternatePaths,
     isLocale,
     localeFromPath,
+    localesFor,
+    localizeLink,
     localizePath,
+    staticPathsFor,
     stripLocale,
 } from "../src/i18n/routing.ts";
+
+const ALL = ["pt-BR", "en", "de"] as const;
 
 describe("isLocale", () => {
     it("aceita os idiomas conhecidos", () => {
@@ -68,16 +73,49 @@ describe("localizePath", () => {
     });
 });
 
-describe("alternatePaths", () => {
-    it("lista só o idioma publicado por padrão", () => {
-        expect(alternatePaths("/sobre/")).toEqual([{ locale: "pt-BR", path: "/sobre/" }]);
+describe("localesFor", () => {
+    it("uma página sem registro existe só no idioma padrão", () => {
+        expect(localesFor("/pagina-inexistente/")).toEqual(["pt-BR"]);
+        expect(localesFor("/en/pagina-inexistente/")).toEqual(["pt-BR"]);
+    });
+});
+
+describe("localizeLink", () => {
+    it("localiza quando a página existe no idioma", () => {
+        expect(localizeLink("/sobre/", "en", ALL)).toBe("/en/sobre/");
     });
 
-    it("lista a mesma página em cada idioma habilitado", () => {
-        expect(alternatePaths("/en/sobre/", ["pt-BR", "en", "de"])).toEqual([
+    it("cai para o idioma padrão quando a página não existe no idioma", () => {
+        expect(localizeLink("/produtos/", "de", ["pt-BR"])).toBe("/produtos/");
+    });
+
+    it("não deixa um prefixo para trás ao cair para o idioma padrão", () => {
+        expect(localizeLink("/en/produtos/", "de", ["pt-BR"])).toBe("/produtos/");
+    });
+});
+
+describe("alternatePaths", () => {
+    it("lista só o idioma padrão para uma página sem tradução", () => {
+        expect(alternatePaths("/pagina-inexistente/")).toEqual([
+            { locale: "pt-BR", path: "/pagina-inexistente/" },
+        ]);
+    });
+
+    it("lista a mesma página em cada idioma disponível", () => {
+        expect(alternatePaths("/en/sobre/", ALL)).toEqual([
             { locale: "pt-BR", path: "/sobre/" },
             { locale: "en", path: "/en/sobre/" },
             { locale: "de", path: "/de/sobre/" },
+        ]);
+    });
+});
+
+describe("staticPathsFor", () => {
+    it("o idioma padrão fica sem parâmetro e os outros levam o prefixo", () => {
+        expect(staticPathsFor("/sobre/", ALL)).toEqual([
+            { params: { lang: undefined }, props: { locale: "pt-BR" } },
+            { params: { lang: "en" }, props: { locale: "en" } },
+            { params: { lang: "de" }, props: { locale: "de" } },
         ]);
     });
 });
