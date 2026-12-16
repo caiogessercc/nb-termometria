@@ -1,0 +1,119 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getDictionary } from "../../i18n/dictionary";
+import { LOCALE_INFO, type Locale } from "../../i18n/locales";
+import { SOBRE } from "../../i18n/pages/sobre";
+import { localizeLink, localizePath, staticPathsFor } from "../../i18n/routing";
+
+export function getStaticPaths() {
+    return staticPathsFor("/sobre/");
+}
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const content = SOBRE[locale];
+const { htmlLang } = LOCALE_INFO[locale];
+
+const DATETIME = { nb: "2010-06-07", nied: "2018-07-24" } as const;
+
+const site = new URL("/", Astro.site).href;
+const path = localizePath("/sobre/", locale);
+const pageUrl = new URL(path, Astro.site).href;
+const homeUrl = new URL(localizeLink("/", locale), Astro.site).href;
+const organizationId = `${site}#organization`;
+const websiteId = `${site}#website`;
+const breadcrumbId = `${pageUrl}#breadcrumb`;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": organizationId,
+            name: "NB Termometria",
+            legalName: "NB Termometria LTDA ME",
+            url: site,
+            foundingDate: DATETIME.nb,
+        },
+        {
+            "@type": "WebSite",
+            "@id": websiteId,
+            url: site,
+            name: "NB Termometria",
+            inLanguage: "pt-BR",
+        },
+        {
+            "@type": "AboutPage",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: content.schemaName,
+            inLanguage: htmlLang,
+            isPartOf: { "@id": websiteId },
+            about: { "@id": organizationId },
+            breadcrumb: { "@id": breadcrumbId },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": breadcrumbId,
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: t.nav.home, item: homeUrl },
+                { "@type": "ListItem", position: 2, name: t.nav.sobre, item: pageUrl },
+            ],
+        },
+    ],
+};
+---
+
+<Layout
+    title={content.title}
+    description={content.description}
+    path={path}
+    current="sobre"
+    styles={["/css/components/buttons.css", "/css/pages/sobre.css"]}
+>
+    <script
+        slot="head"
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd, null, 4)}
+    />
+    <main id="conteudo" class="about container">
+        <h1 class="about__title">{content.heading}</h1>
+        <div class="about__grid">
+            <section class="about__card" aria-labelledby="sobre-historia">
+                <h2 id="sobre-historia">{content.history.title}</h2>
+                <p>
+                    {content.history.story.map((part) =>
+                        typeof part === "string" ? (
+                            part
+                        ) : (
+                            <time datetime={DATETIME[part.date]}>{content.dates[part.date]}</time>
+                        ),
+                    )}
+                </p>
+                <p>{content.history.products}</p>
+            </section>
+            <section class="about__card" aria-labelledby="sobre-linha">
+                <h2 id="sobre-linha">{content.timeline.title}</h2>
+                <ol class="timeline">
+                    <li class="timeline__item">
+                        <time datetime={DATETIME.nb}>{content.dates.nb}</time>
+                        <p>{content.timeline.founding}</p>
+                    </li>
+                    <li class="timeline__item">
+                        <time datetime={DATETIME.nied}>{content.dates.nied}</time>
+                        <p>{content.timeline.niedFounding}</p>
+                    </li>
+                    <li class="timeline__item">
+                        <span class="timeline__label">{content.timeline.todayLabel}</span>
+                        <p>{content.timeline.today}</p>
+                    </li>
+                </ol>
+            </section>
+        </div>
+    </main>
+</Layout>
