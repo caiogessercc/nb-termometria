@@ -1,11 +1,24 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "../../layouts/Layout.astro";
+import { LOCALE_INFO, type Locale } from "../../i18n/locales";
+import { HOME } from "../../i18n/pages/home";
+import { localizeLink, localizePath, staticPathsFor } from "../../i18n/routing";
 
-const title = "NB Termometria | Termometria para silos e armazéns de grãos";
-const description =
-    "Fornecimento e instalação de equipamentos de termometria para silos e armazéns de grãos em Sorriso, MT. Venda, instalação e assistência técnica.";
+export function getStaticPaths() {
+    return staticPathsFor("/");
+}
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = HOME[locale];
+const { htmlLang } = LOCALE_INFO[locale];
 
 const site = new URL("/", Astro.site).href;
+const path = localizePath("/", locale);
+const pageUrl = new URL(path, Astro.site).href;
 const organizationId = `${site}#organization`;
 const websiteId = `${site}#website`;
 
@@ -20,8 +33,7 @@ const jsonLd = {
             url: site,
             logo: `${site}img/logo/logo.png`,
             image: `${site}img/og/og-default.jpg`,
-            description:
-                "Fornecimento e instalação de equipamentos de termometria para silos e armazéns de grãos, com venda, instalação e assistência técnica.",
+            description: content.schemaDescription,
             foundingDate: "2010-06-07",
             telephone: "+55-66-2013-2800",
             email: "vendas@nbtermometria.com.br",
@@ -59,15 +71,15 @@ const jsonLd = {
             ],
             hasOfferCatalog: {
                 "@type": "OfferCatalog",
-                name: "Serviços",
+                name: content.services.catalog,
                 itemListElement: [
-                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Venda" } },
-                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Instalação" } },
-                    {
-                        "@type": "Offer",
-                        itemOffered: { "@type": "Service", name: "Assistência técnica" },
-                    },
-                ],
+                    content.services.sale,
+                    content.services.installation,
+                    content.services.support,
+                ].map((name) => ({
+                    "@type": "Offer",
+                    itemOffered: { "@type": "Service", name },
+                })),
             },
             sameAs: [
                 "https://nbtermometria.com.br/",
@@ -86,10 +98,10 @@ const jsonLd = {
         },
         {
             "@type": "WebPage",
-            "@id": `${site}#webpage`,
-            url: site,
-            name: title,
-            inLanguage: "pt-BR",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: content.title,
+            inLanguage: htmlLang,
             isPartOf: { "@id": websiteId },
             about: { "@id": organizationId },
         },
@@ -98,9 +110,9 @@ const jsonLd = {
 ---
 
 <Layout
-    title={title}
-    description={description}
-    path="/"
+    title={content.title}
+    description={content.description}
+    path={path}
     current="home"
     styles={["/css/components/buttons.css", "/css/pages/home.css"]}
 >
@@ -122,41 +134,33 @@ const jsonLd = {
 
     <main id="conteudo" class="home container">
         <section class="home__hero" aria-labelledby="home-titulo">
-            <h1 id="home-titulo">Termometria para silos e armazéns de grãos</h1>
-            <p class="home__lead">
-                A NB Termometria fornece, instala e presta assistência técnica em sistemas de
-                termometria para ajudar você a acompanhar a temperatura dos grãos armazenados.
-            </p>
+            <h1 id="home-titulo">{content.hero.title}</h1>
+            <p class="home__lead">{content.hero.lead}</p>
             <div class="home__actions">
-                <a class="button button--primary" href="/produtos/"> Conheça os produtos </a>
-                <a class="button button--secondary" href="/contato/"> Fale com a gente </a>
+                <a class="button button--primary" href={localizeLink("/produtos/", locale)}>
+                    {content.hero.products}
+                </a>
+                <a class="button button--secondary" href={localizeLink("/contato/", locale)}>
+                    {content.hero.contact}
+                </a>
             </div>
         </section>
 
         <section class="home__split" aria-labelledby="home-conheca">
             <div class="home__text">
-                <h2 id="home-conheca">Conheça a NB e a Nied &amp; Cia</h2>
-                <p>
-                    Visamos a agilidade e a qualidade no atendimento aos nossos clientes,
-                    colaborando para boas práticas e segurança no processo de armazenagem de grãos.
-                </p>
-                <p>Contamos com:</p>
+                <h2 id="home-conheca">{content.about.title}</h2>
+                <p>{content.about.text}</p>
+                <p>{content.about.listIntro}</p>
                 <ul class="home__list">
-                    <li>Sistemas de termometria para silos e armazéns</li>
-                    <li>Termômetros digitais</li>
-                    <li>Sensores de temperatura</li>
-                    <li>Sensores de nível para secadores de grãos</li>
-                    <li>
-                        Assistência técnica em sistemas de termometria de diversas marcas existentes
-                        no mercado
-                    </li>
+                    {content.about.items.map((item) => <li>{item}</li>)}
                 </ul>
             </div>
             <div
                 class="video"
                 data-js="video"
                 data-video-id="RWmI3KcM0ms"
-                data-video-title="Conheça a NB e Nied &amp; Cia"
+                data-video-title={content.video.title}
+                data-video-play-label={content.video.playLabel}
             >
                 <a
                     class="video__fallback"
@@ -164,51 +168,43 @@ const jsonLd = {
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Assistir ao vídeo no YouTube
-                    <span class="visually-hidden">(abre em nova aba)</span>
+                    {content.video.fallback}
+                    <span class="visually-hidden">{content.newTab}</span>
                 </a>
             </div>
         </section>
 
         <div class="home__cards">
             <section class="home__card" aria-labelledby="home-solucoes">
-                <h2 id="home-solucoes">Soluções em termometria</h2>
-                <p>Conte com suporte para as etapas essenciais do seu sistema de termometria:</p>
+                <h2 id="home-solucoes">{content.solutions.title}</h2>
+                <p>{content.solutions.intro}</p>
                 <ul class="home__list">
-                    <li>Venda de equipamentos</li>
-                    <li>Instalação de sistemas</li>
-                    <li>Assistência técnica</li>
+                    {content.solutions.items.map((item) => <li>{item}</li>)}
                 </ul>
             </section>
             <section class="home__card" aria-labelledby="home-controle">
-                <h2 id="home-controle">Mais controle para o armazenamento de grãos</h2>
-                <p>
-                    O acompanhamento da temperatura ajuda a identificar variações no interior do
-                    silo e contribui para decisões mais seguras durante o armazenamento.
-                </p>
+                <h2 id="home-controle">{content.control.title}</h2>
+                <p>{content.control.text}</p>
             </section>
         </div>
 
         <section class="home__location" aria-labelledby="home-local">
             <div class="home__card">
-                <h2 id="home-local">Localização</h2>
+                <h2 id="home-local">{content.location.title}</h2>
                 <address class="home__address">
                     <span>Avenida Mario Raiter, 2580</span>
                     <span>Green Park</span>
                     <span>Sorriso &ndash; MT, 78891-180</span>
                 </address>
-                <p>
-                    Estamos em Sorriso, Mato Grosso, e atendemos projetos em Mato Grosso e Mato
-                    Grosso do Sul.
-                </p>
+                <p>{content.location.text}</p>
                 <a
                     class="home__map-link button button--secondary"
                     href="https://www.google.com/maps/search/?api=1&amp;query=-12.530466,-55.728754"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Abrir no Google Maps
-                    <span class="visually-hidden">(abre em nova aba)</span>
+                    {content.location.mapLink}
+                    <span class="visually-hidden">{content.newTab}</span>
                 </a>
             </div>
             <div
@@ -217,18 +213,18 @@ const jsonLd = {
                 data-map-latitude="-12.530466"
                 data-map-longitude="-55.728754"
                 data-map-zoom="15"
-                data-map-title="Mapa com a localização da NB Termometria em Sorriso, MT"
+                data-map-title={content.location.mapTitle}
+                data-map-hint={content.location.loadHint}
+                data-map-button={content.location.loadButton}
             >
                 <div class="map__panel">
-                    <p class="map__hint">
-                        O mapa interativo precisa de JavaScript. Use o botão &ldquo;Abrir no Google
-                        Maps&rdquo; para ver a localização.
-                    </p>
+                    <p class="map__hint">{content.location.mapNoScript}</p>
                 </div>
             </div>
         </section>
     </main>
     <script>
-        import "../scripts/pages/home.ts";
+        import "../../scripts/pages/home.ts";
+        import "../../scripts/pages/idioma.ts";
     </script>
 </Layout>

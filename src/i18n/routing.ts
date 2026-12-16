@@ -1,8 +1,13 @@
-import { DEFAULT_LOCALE, ENABLED_LOCALES, LOCALES, type Locale } from "./locales.ts";
+import { DEFAULT_LOCALE, LOCALES, PAGE_LOCALES, type Locale } from "./locales.ts";
 
 export interface AlternatePath {
     locale: Locale;
     path: string;
+}
+
+export interface StaticPath {
+    params: { lang: string | undefined };
+    props: { locale: Locale };
 }
 
 export function isLocale(value: unknown): value is Locale {
@@ -28,9 +33,31 @@ export function localizePath(path: string, locale: Locale): string {
     return locale === DEFAULT_LOCALE ? base : `/${locale}${base}`;
 }
 
+export function localesFor(path: string): readonly Locale[] {
+    return PAGE_LOCALES[stripLocale(path)] ?? [DEFAULT_LOCALE];
+}
+
+export function localizeLink(
+    path: string,
+    locale: Locale,
+    available: readonly Locale[] = localesFor(path),
+): string {
+    return available.includes(locale) ? localizePath(path, locale) : stripLocale(path);
+}
+
 export function alternatePaths(
     path: string,
-    enabled: readonly Locale[] = ENABLED_LOCALES,
+    available: readonly Locale[] = localesFor(path),
 ): AlternatePath[] {
-    return enabled.map((locale) => ({ locale, path: localizePath(path, locale) }));
+    return available.map((locale) => ({ locale, path: localizePath(path, locale) }));
+}
+
+export function staticPathsFor(
+    path: string,
+    available: readonly Locale[] = localesFor(path),
+): StaticPath[] {
+    return available.map((locale) => ({
+        params: { lang: locale === DEFAULT_LOCALE ? undefined : locale },
+        props: { locale },
+    }));
 }

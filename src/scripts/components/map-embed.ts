@@ -4,6 +4,8 @@ const EMBED_URL = "https://www.google.com/maps";
 const DEFAULT_ZOOM = 15;
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 21;
+const DEFAULT_HINT = "O mapa é fornecido pelo Google e só é carregado quando você pedir.";
+const DEFAULT_BUTTON = "Carregar mapa";
 
 export interface MapUrlOptions {
     readonly latitude: number;
@@ -31,21 +33,25 @@ export function buildMapUrl({ latitude, longitude, zoom = DEFAULT_ZOOM }: MapUrl
     return `${EMBED_URL}?q=${latitude},${longitude}&z=${zoom}&output=embed`;
 }
 
-/**
- * Mapa incorporado carregado sob demanda: o iframe do Google só é criado
- * quando a pessoa clica no botão, o que evita baixar scripts de terceiros
- * logo na abertura da página.
- */
 export class MapEmbed {
     readonly #element: HTMLElement;
     readonly #url: string;
     readonly #title: string;
+    readonly #hint: string;
+    readonly #buttonLabel: string;
 
     constructor(element: Element | null) {
         if (!(element instanceof HTMLElement)) {
             throw new TypeError("MapEmbed espera um elemento HTML.");
         }
-        const { mapLatitude, mapLongitude, mapZoom, mapTitle = "Mapa" } = element.dataset;
+        const {
+            mapLatitude,
+            mapLongitude,
+            mapZoom,
+            mapTitle = "Mapa",
+            mapHint = DEFAULT_HINT,
+            mapButton = DEFAULT_BUTTON,
+        } = element.dataset;
         this.#url = buildMapUrl({
             latitude: toNumber(mapLatitude),
             longitude: toNumber(mapLongitude),
@@ -53,6 +59,8 @@ export class MapEmbed {
         });
         this.#element = element;
         this.#title = mapTitle;
+        this.#hint = mapHint;
+        this.#buttonLabel = mapButton;
     }
 
     init(): void {
@@ -62,11 +70,11 @@ export class MapEmbed {
     #createPanel(): HTMLElement {
         const hint = createElement("p", {
             className: "map__hint",
-            text: "O mapa é fornecido pelo Google e só é carregado quando você pedir.",
+            text: this.#hint,
         });
         const button = createElement("button", {
             className: "map__load button button--primary",
-            text: "Carregar mapa",
+            text: this.#buttonLabel,
             attrs: { type: "button" },
         });
         button.addEventListener(

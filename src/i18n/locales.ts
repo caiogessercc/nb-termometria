@@ -1,7 +1,11 @@
 export const LOCALES = ["pt-BR", "en", "de"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "pt-BR";
-export const ENABLED_LOCALES: readonly Locale[] = ["pt-BR"];
+
+export const PAGE_LOCALES: Readonly<Record<string, readonly Locale[]>> = {
+    "/": LOCALES,
+    "/sobre/": LOCALES,
+};
 
 interface LocaleInfo {
     htmlLang: string;

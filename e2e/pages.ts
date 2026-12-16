@@ -1,13 +1,19 @@
+import type { Locale } from "../src/i18n/locales.ts";
+
 interface SitePage {
     name: string;
     path: string;
+    locale?: Locale;
 }
 
-/** Páginas do site cobertas pelos testes e2e. */
 export const PAGES: readonly SitePage[] = [
     { name: "Início", path: "/" },
+    { name: "Início (en)", path: "/en/", locale: "en" },
+    { name: "Início (de)", path: "/de/", locale: "de" },
     { name: "Produtos", path: "/produtos/" },
     { name: "Sobre", path: "/sobre/" },
+    { name: "Sobre (en)", path: "/en/sobre/", locale: "en" },
+    { name: "Sobre (de)", path: "/de/sobre/", locale: "de" },
     { name: "Contato", path: "/contato/" },
     { name: "Agendamento", path: "/agendamento/" },
     { name: "Orçamento", path: "/orcamento/" },

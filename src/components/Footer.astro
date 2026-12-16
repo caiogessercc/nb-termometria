@@ -2,7 +2,7 @@
 import { NAV_ITEMS } from "../data/navigation";
 import { getDictionary } from "../i18n/dictionary";
 import type { Locale } from "../i18n/locales";
-import { localizePath } from "../i18n/routing";
+import { localizeLink } from "../i18n/routing";
 
 interface Props {
     locale: Locale;
@@ -54,7 +54,7 @@ const TEAM = [
             <nav aria-label={t.footer.navLabel}>
                 <ul class="footer__list" role="list">
                     {NAV_ITEMS.map((item) => <li>
-                        <a class="footer__link" href={localizePath(item.href, locale)}>
+                        <a class="footer__link" href={localizeLink(item.href, locale)}>
                             {t.nav[item.key]}
                         </a>
                     </li>)}

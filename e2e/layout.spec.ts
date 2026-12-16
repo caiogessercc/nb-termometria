@@ -1,17 +1,19 @@
 import type { Page } from "@playwright/test";
+import type { PageKey } from "../src/data/navigation.ts";
+import { getDictionary } from "../src/i18n/dictionary.ts";
+import { DEFAULT_LOCALE, type Locale } from "../src/i18n/locales.ts";
+import { stripLocale } from "../src/i18n/routing.ts";
 import { test, expect } from "./fixtures.ts";
 import { PAGES } from "./pages.ts";
 
-const PAGINAS = PAGES.map(({ path }) => path);
-
-const ATUAL: Record<string, string> = {
-    "/": "Home",
-    "/sobre/": "Sobre",
-    "/produtos/": "Produtos",
-    "/agendamento/": "Agendamento",
-    "/contato/": "Contato",
-    "/faq/": "FAQ",
-    "/orcamento/": "Orçamento",
+const CHAVES: Record<string, PageKey> = {
+    "/": "home",
+    "/sobre/": "sobre",
+    "/produtos/": "produtos",
+    "/agendamento/": "agendamento",
+    "/contato/": "contato",
+    "/faq/": "faq",
+    "/orcamento/": "orcamento",
 };
 
 test.use({ javaScriptEnabled: false });
@@ -28,30 +30,36 @@ async function lerLayout(page: Page, caminho: string): Promise<{ header: string;
     };
 }
 
-test("header e footer são iguais em todas as páginas", async ({ page }) => {
-    const [primeira = "/", ...demais] = PAGINAS;
-    const referencia = await lerLayout(page, primeira);
+test("header e footer são iguais em todas as páginas do mesmo idioma", async ({ page }) => {
+    const referencias = new Map<Locale, { header: string; footer: string }>();
 
-    for (const caminho of demais) {
-        const atual = await lerLayout(page, caminho);
-        expect(atual.header, `header de ${caminho}`).toBe(referencia.header);
-        expect(atual.footer, `footer de ${caminho}`).toBe(referencia.footer);
+    for (const { path, locale = DEFAULT_LOCALE } of PAGES) {
+        const atual = await lerLayout(page, path);
+        const referencia = referencias.get(locale);
+
+        if (referencia === undefined) {
+            referencias.set(locale, atual);
+            continue;
+        }
+        expect(atual.header, `header de ${path}`).toBe(referencia.header);
+        expect(atual.footer, `footer de ${path}`).toBe(referencia.footer);
     }
 });
 
 test("cada página marca o próprio link do menu como atual", async ({ page }) => {
-    for (const caminho of PAGINAS) {
-        await page.goto(caminho);
+    for (const { path, locale = DEFAULT_LOCALE } of PAGES) {
+        await page.goto(path);
+        const dicionario = getDictionary(locale);
         const atuais = page
-            .getByRole("navigation", { name: "Principal" })
+            .getByRole("navigation", { name: dicionario.header.navLabel })
             .locator('[aria-current="page"]');
-        const esperado = ATUAL[caminho];
+        const chave = CHAVES[stripLocale(path)];
 
-        if (esperado === undefined) {
-            await expect(atuais, `link atual de ${caminho}`).toHaveCount(0);
+        if (chave === undefined) {
+            await expect(atuais, `link atual de ${path}`).toHaveCount(0);
         } else {
-            await expect(atuais, `link atual de ${caminho}`).toHaveCount(1);
-            await expect(atuais, `link atual de ${caminho}`).toHaveText(esperado);
+            await expect(atuais, `link atual de ${path}`).toHaveCount(1);
+            await expect(atuais, `link atual de ${path}`).toHaveText(dicionario.nav[chave]);
         }
     }
 });

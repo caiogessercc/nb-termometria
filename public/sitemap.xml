@@ -1,12 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
     <url>
         <loc>https://nb-termometria.pages.dev/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-15</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/" />
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/sobre/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-15</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/sobre/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/sobre/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/sobre/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/sobre/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/sobre/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/sobre/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/sobre/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/sobre/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/sobre/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/sobre/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/sobre/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/sobre/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/sobre/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/sobre/" />
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/produtos/</loc>
