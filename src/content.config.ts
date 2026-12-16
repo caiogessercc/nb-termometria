@@ -15,6 +15,17 @@ const produtos = defineCollection({
         }),
 });
 
+const produtosTraduzidos = defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/produtos-traduzidos" }),
+    schema: z
+        .object({
+            name: z.string().min(1),
+            summary: z.string().min(1),
+            imageAlt: z.string().min(1),
+        })
+        .strict(),
+});
+
 const faq = defineCollection({
     loader: glob({ pattern: "*.md", base: "./src/content/faq" }),
     schema: z.object({
@@ -23,4 +34,4 @@ const faq = defineCollection({
     }),
 });
 
-export const collections = { produtos, faq };
+export const collections = { produtos, produtosTraduzidos, faq };
