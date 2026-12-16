@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/caiogessercc/nb-termometria/compare/v1.8.0...v1.9.0) (2026-12-16)
+
+
+### Funcionalidades
+
+* traduz os produtos ([#96](https://github.com/caiogessercc/nb-termometria/issues/96)) ([b486105](https://github.com/caiogessercc/nb-termometria/commit/b48610593a36f1b88e90a5a616abfddea3d77d4b))
+
 ## [1.8.0](https://github.com/caiogessercc/nb-termometria/compare/v1.7.4...v1.8.0) (2026-12-16)
 
 
