@@ -45,16 +45,15 @@ function isBookingField(field: string): field is BookingField {
     return (BOOKING_FIELDS as readonly string[]).includes(field);
 }
 
-/** Valida os dados do formulário. Cada campo tem uma regra; para criar outro, basta incluir aqui. */
 export class BookingValidator {
     readonly #rules: Readonly<Record<BookingField, Rule>>;
 
     constructor({ schedule, serviceTypes, notesMaxLength }: BookingValidatorOptions) {
         const serviceIds = serviceTypes.map(({ id }) => id);
         this.#rules = {
-            name: validateName,
-            email: validateEmail,
-            phone: validatePhone,
+            name: (value) => validateName(value),
+            email: (value) => validateEmail(value),
+            phone: (value) => validatePhone(value),
             serviceId: (value) =>
                 typeof value === "string" && serviceIds.includes(value)
                     ? ""
@@ -65,26 +64,14 @@ export class BookingValidator {
         };
     }
 
-    /** Nomes dos campos, na ordem em que aparecem no formulário. */
     get fields(): readonly BookingField[] {
         return BOOKING_FIELDS;
     }
 
-    /**
-     * @param field nome do campo
-     * @param value valor do campo
-     * @param now instante de referência
-     * @returns Mensagem de erro, ou "" se o valor for válido.
-     */
     validateField(field: string, value: unknown, now = new Date()): string {
         return isBookingField(field) ? this.#rules[field](value, now) : "";
     }
 
-    /**
-     * @param data valores dos campos, indexados pelo nome
-     * @param now instante de referência
-     * @returns Só os campos com erro.
-     */
     validate(data: Partial<Record<BookingField, unknown>>, now = new Date()): BookingErrors {
         const errors: BookingErrors = {};
         for (const field of this.fields) {
