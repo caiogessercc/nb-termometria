@@ -7,18 +7,27 @@ interface Props {
     legend: string;
     options: readonly QuoteOption[];
     required?: boolean;
+    optional?: string;
     hint?: string;
     other?: { name: string; label: string };
 }
 
-const { name, legend, options, required = false, hint, other } = Astro.props;
+const {
+    name,
+    legend,
+    options,
+    required = false,
+    optional = "(opcional)",
+    hint,
+    other,
+} = Astro.props;
 
 const id = `quote-${name}`;
 const describedBy = [hint ? `${id}-hint` : null, `${id}-erro`].filter(Boolean).join(" ");
 ---
 
 <fieldset class="group" id={id} role="radiogroup" aria-describedby={describedBy} data-field={name}>
-    <legend class="group__legend">{legend}{required ? " *" : " (opcional)"}</legend>
+    <legend class="group__legend">{legend}{required ? " *" : ` ${optional}`}</legend>
     {hint && <p id={`${id}-hint`} class="group__hint">{hint}</p>}
     <div class="group__options">
         {options.map((option) => <div class="choice">
@@ -38,4 +47,13 @@ const describedBy = [hint ? `${id}-hint` : null, `${id}-erro`].filter(Boolean).j
     </div>
     <p id={`${id}-erro`} class="field__error" data-error-for={name} aria-live="polite"></p>
 </fieldset>
-{other && <TextField name={other.name} label={other.label} required startHidden otherFor={name} />}
+{other && (
+    <TextField
+        name={other.name}
+        label={other.label}
+        optional={optional}
+        required
+        startHidden
+        otherFor={name}
+    />
+)}

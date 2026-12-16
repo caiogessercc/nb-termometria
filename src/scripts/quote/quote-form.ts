@@ -1,3 +1,4 @@
+import { fillTemplate } from "../../i18n/script-messages.ts";
 import { OTHER_OPTION } from "../config/quote.ts";
 import { createElement, isFieldElement } from "../utils/dom.ts";
 import type { Quote } from "./quote.ts";
@@ -57,19 +58,12 @@ function isOtherGroup(name: string): name is OtherGroup {
     return name === "requestType" || name === "unitType";
 }
 
-function plural(count: number): string {
-    return count === 1 ? "campo" : "campos";
-}
-
-/**
- * Formulário de orçamento em etapas: valida cada etapa, move o foco,
- * mostra a revisão e envia os dados ao serviço.
- */
 export class QuoteForm {
     readonly #form: HTMLFormElement;
     readonly #service: QuoteService;
     readonly #validator: QuoteValidator;
     readonly #catalog: QuoteCatalog;
+    readonly #texts: QuoteCatalog["texts"];
     readonly #onCreated: QuoteFormOptions["onCreated"];
     readonly #sections: readonly HTMLElement[];
     readonly #progress: HTMLElement | null;
@@ -96,6 +90,7 @@ export class QuoteForm {
         this.#service = options.service;
         this.#validator = options.validator;
         this.#catalog = options.catalog;
+        this.#texts = options.catalog.texts;
         this.#onCreated = options.onCreated;
         this.#sections = sections;
         this.#progress =
@@ -196,9 +191,10 @@ export class QuoteForm {
 
     #updateButtons(): void {
         const isReview = this.#index === REVIEW_INDEX;
+        const { backToReview, next } = this.#texts.form;
         this.#backButton.hidden = this.#index === 0 || this.#editing;
         this.#nextButton.hidden = isReview;
-        this.#nextButton.textContent = this.#editing ? "Voltar à revisão" : "Continuar";
+        this.#nextButton.textContent = this.#editing ? backToReview : next;
         this.#submitButton.hidden = !isReview;
     }
 
@@ -391,12 +387,14 @@ export class QuoteForm {
                             }),
                             createElement("button", {
                                 className: "button button--secondary",
-                                text: "Editar",
+                                text: this.#texts.form.edit,
                                 attrs: {
                                     type: "button",
                                     "data-action": "edit",
                                     "data-step": block.stepId,
-                                    "aria-label": `Editar ${block.title}`,
+                                    "aria-label": fillTemplate(this.#texts.form.editAria, {
+                                        title: block.title,
+                                    }),
                                 },
                             }),
                         ],
@@ -434,7 +432,8 @@ export class QuoteForm {
         if (first === null) {
             return false;
         }
-        this.#setGeneralError(`Corrija ${count} ${plural(count)} para continuar.`);
+        const { fixOne, fixMany } = this.#texts.form;
+        this.#setGeneralError(count === 1 ? fixOne : fillTemplate(fixMany, { count }));
         this.#focusControl(first);
         return true;
     }
@@ -449,7 +448,7 @@ export class QuoteForm {
             this.#showErrors(errors, step.fields);
             return;
         }
-        this.#setGeneralError(errors.form ?? "Não foi possível criar o orçamento.");
+        this.#setGeneralError(errors.form ?? this.#texts.form.createFailed);
     }
 
     #control(field: QuoteField): HTMLElement | null {

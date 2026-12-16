@@ -19,6 +19,89 @@ export interface ValidationMessages {
     messageTooLong: string;
 }
 
+export type OptionTexts = Readonly<Record<string, { label: string; hint?: string }>>;
+
+export interface ContactProfileMessages {
+    filled: string;
+    cleared: string;
+}
+
+export interface QuoteMessages {
+    formatLocale: string;
+    steps: { pedido: string; unidade: string; contato: string; revisao: string };
+    options: {
+        requestTypes: OptionTexts;
+        unitTypes: OptionTexts;
+        capacityUnits: OptionTexts;
+        contactMethods: OptionTexts;
+    };
+    validation: {
+        requestType: string;
+        requestTypeOther: string;
+        productSlugs: string;
+        unitType: string;
+        unitTypeOther: string;
+        unitCountRequired: string;
+        unitCountInteger: string;
+        unitCountRange: string;
+        capacityFormat: string;
+        capacityRange: string;
+        capacityUnit: string;
+        cityRequired: string;
+        cityInvalid: string;
+        state: string;
+        contactMethod: string;
+        tooLong: string;
+    };
+    summary: {
+        requestType: string;
+        products: string;
+        noneSelected: string;
+        unitType: string;
+        quantity: string;
+        capacity: string;
+        location: string;
+        notInformed: string;
+        name: string;
+        company: string;
+        phone: string;
+        email: string;
+        preferredContact: string;
+        notes: string;
+    };
+    form: {
+        back: string;
+        next: string;
+        backToReview: string;
+        submit: string;
+        edit: string;
+        editAria: string;
+        fixOne: string;
+        fixMany: string;
+        createFailed: string;
+        saveFailed: string;
+    };
+    list: {
+        empty: string;
+        protocol: string;
+        products: string;
+        createdAt: string;
+        schedule: string;
+        scheduleAria: string;
+        remove: string;
+        removeAria: string;
+        pagerLabel: string;
+        previous: string;
+        next: string;
+        page: string;
+    };
+    created: {
+        title: string;
+        summary: string;
+        what: string;
+    };
+}
+
 export interface ScriptMessages {
     validation: ValidationMessages;
     dialog: {
@@ -36,6 +119,8 @@ export interface ScriptMessages {
         validatedTitle: string;
         validatedSummary: string;
     };
+    contactProfile: ContactProfileMessages;
+    quote: QuoteMessages;
 }
 
 const MESSAGES: Record<Locale, ScriptMessages> = { "pt-BR": ptBR, en, de };
@@ -44,7 +129,11 @@ export function getScriptMessages(locale: Locale): ScriptMessages {
     return MESSAGES[locale];
 }
 
-export const DEFAULT_VALIDATION: ValidationMessages = getScriptMessages(DEFAULT_LOCALE).validation;
+export const DEFAULT_SCRIPT_MESSAGES: ScriptMessages = getScriptMessages(DEFAULT_LOCALE);
+export const DEFAULT_VALIDATION: ValidationMessages = DEFAULT_SCRIPT_MESSAGES.validation;
+export const DEFAULT_CONTACT_PROFILE: ContactProfileMessages =
+    DEFAULT_SCRIPT_MESSAGES.contactProfile;
+export const DEFAULT_QUOTE: QuoteMessages = DEFAULT_SCRIPT_MESSAGES.quote;
 
 export function fillTemplate(template: string, values: Record<string, string | number>): string {
     return template.replace(/\{(\w+)\}/g, (placeholder, key: string) => {

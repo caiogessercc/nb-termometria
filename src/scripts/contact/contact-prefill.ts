@@ -1,3 +1,5 @@
+import { DEFAULT_CONTACT_PROFILE } from "../../i18n/script-messages.ts";
+import type { ContactProfileMessages } from "../../i18n/script-messages.ts";
 import { PROFILE_FIELDS, fillEmpty } from "./contact-profile.ts";
 import type { ContactProfileStore, ProfileField } from "./contact-profile.ts";
 
@@ -5,20 +7,21 @@ const NOTICE = '[data-js="contact-profile-notice"]';
 const MESSAGE = '[data-js="contact-profile-message"]';
 const CLEAR_BUTTON = '[data-js="contact-profile-clear"]';
 
-const MESSAGE_FILLED =
-    "Preenchemos nome, e-mail e telefone com os dados que você salvou neste navegador.";
-const MESSAGE_CLEARED = "Os dados salvos foram apagados deste navegador.";
-
 export class ContactPrefill {
     readonly #form: HTMLFormElement;
     readonly #store: ContactProfileStore;
+    readonly #messages: ContactProfileMessages;
     readonly #notice: HTMLElement;
     readonly #message: HTMLElement;
     readonly #clearButton: HTMLElement;
     readonly #remember: HTMLInputElement;
     #abort: AbortController | null = null;
 
-    constructor(form: Element | null, store: ContactProfileStore) {
+    constructor(
+        form: Element | null,
+        store: ContactProfileStore,
+        messages: ContactProfileMessages = DEFAULT_CONTACT_PROFILE,
+    ) {
         if (!(form instanceof HTMLFormElement)) {
             throw new TypeError("ContactPrefill espera um elemento <form>.");
         }
@@ -31,6 +34,7 @@ export class ContactPrefill {
         }
         this.#form = form;
         this.#store = store;
+        this.#messages = messages;
         this.#notice = notice;
         this.#message = message;
         this.#clearButton = clearButton;
@@ -74,7 +78,7 @@ export class ContactPrefill {
             }
         }
         if (count > 0) {
-            this.#message.textContent = MESSAGE_FILLED;
+            this.#message.textContent = this.#messages.filled;
             this.#clearButton.hidden = false;
             this.#notice.hidden = false;
         }
@@ -105,7 +109,7 @@ export class ContactPrefill {
             }
         }
         this.#remember.checked = false;
-        this.#message.textContent = MESSAGE_CLEARED;
+        this.#message.textContent = this.#messages.cleared;
         this.#clearButton.hidden = true;
         this.#notice.tabIndex = -1;
         this.#notice.focus();

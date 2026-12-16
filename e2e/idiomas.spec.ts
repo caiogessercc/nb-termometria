@@ -41,6 +41,27 @@ const OUTRAS = [
         lang: "de",
         titulo: "Häufig gestellte Fragen",
     },
+    {
+        nome: "Orçamento",
+        base: "/orcamento/",
+        path: "/orcamento/",
+        lang: "pt-BR",
+        titulo: "Orçamento",
+    },
+    {
+        nome: "Orçamento",
+        base: "/orcamento/",
+        path: "/en/orcamento/",
+        lang: "en",
+        titulo: "Quote",
+    },
+    {
+        nome: "Orçamento",
+        base: "/orcamento/",
+        path: "/de/orcamento/",
+        lang: "de",
+        titulo: "Angebot anfragen",
+    },
 ] as const;
 
 for (const { path, lang, titulo } of HOME) {
@@ -98,7 +119,7 @@ for (const { nome, base, path, lang, titulo } of OUTRAS) {
 }
 
 test("página só em português não declara alternativas", async ({ page }) => {
-    await page.goto("/orcamento/");
+    await page.goto("/agendamento/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
@@ -118,7 +139,11 @@ test("em inglês, o menu aponta para o português nas páginas ainda não traduz
     );
     await expect(menu.locator("a", { hasText: nav.orcamento })).toHaveAttribute(
         "href",
-        "/orcamento/",
+        "/en/orcamento/",
+    );
+    await expect(menu.locator("a", { hasText: nav.agendamento })).toHaveAttribute(
+        "href",
+        "/agendamento/",
     );
 });
 
@@ -148,6 +173,58 @@ test.describe("formulário de contato em inglês", () => {
         const aviso = page.getByRole("dialog");
         await expect(aviso.getByRole("heading", { name: contact.validatedTitle })).toBeVisible();
         await expect(aviso.getByRole("link", { name: dialog.officialContact })).toBeVisible();
+    });
+});
+
+test.describe("orçamento em inglês", () => {
+    const { quote, dialog } = getScriptMessages("en");
+
+    test("mostra os erros de validação em inglês", async ({ page }) => {
+        await page.goto("/en/orcamento/");
+
+        await page.getByRole("button", { name: quote.form.next }).click();
+
+        await expect(page.locator('[data-js="quote-form-error"]')).toHaveText(quote.form.fixOne);
+        await expect(page.locator("#quote-requestType-erro")).toHaveText(
+            quote.validation.requestType,
+        );
+    });
+
+    test("percorre as etapas e confirma o orçamento em inglês", async ({ page }) => {
+        const choose = (label: RegExp): Promise<void> =>
+            page.locator("label:visible", { hasText: label }).click();
+        const next = page.getByRole("button", { name: quote.form.next });
+
+        await page.goto("/en/orcamento/");
+
+        await choose(/^New installation$/);
+        await next.click();
+
+        await choose(/^Metal silo$/);
+        await page.locator("#quote-unitCount").fill("2");
+        await page.locator("#quote-city").fill("Sorriso");
+        await page.locator("#quote-state").selectOption("MT");
+        await next.click();
+
+        await page.locator("#quote-name").fill("Maria Silva");
+        await page.locator("#quote-phone").fill("66999991234");
+        await page.locator("#quote-email").fill("maria@example.com");
+        await choose(/^Email$/);
+        await next.click();
+
+        await expect(page.getByRole("heading", { name: /Step 4 of 4/ })).toBeVisible();
+        await expect(
+            page.getByText("New installation").locator("visible=true").first(),
+        ).toBeVisible();
+
+        await page.getByRole("button", { name: quote.form.submit }).click();
+
+        const aviso = page.getByRole("dialog", { name: quote.created.title });
+        await expect(aviso).toBeVisible();
+        await expect(aviso.getByRole("link", { name: dialog.officialContact })).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(aviso).toBeHidden();
+        await expect(page.locator('[data-js="quote-list"]')).toContainText("Reference ORC-");
     });
 });
 
@@ -301,7 +378,7 @@ for (const { prefix, lang, titulo, sobre, orcamento, voltar } of PRODUTOS) {
             await expect(page.getByRole("heading", { level: 2, name: sobre })).toBeVisible();
             await expect(
                 page.locator("#conteudo").getByRole("link", { name: orcamento }),
-            ).toHaveAttribute("href", `/orcamento/?produto=${slug}`);
+            ).toHaveAttribute("href", `${prefix}/orcamento/?produto=${slug}`);
             await expect(
                 page.locator("#conteudo").getByRole("link", { name: voltar }),
             ).toHaveAttribute("href", `${prefix}/produtos/`);

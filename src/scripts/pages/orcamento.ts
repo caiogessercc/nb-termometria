@@ -1,3 +1,4 @@
+import { fillTemplate, getScriptMessages } from "../../i18n/script-messages.ts";
 import {
     CAPACITY_UNITS,
     CONTACT_METHODS,
@@ -19,6 +20,7 @@ import { createCatalog, describeRequest, describeUnits } from "../quote/quote-su
 import type { QuoteCatalog } from "../quote/quote-summary.ts";
 import { QuoteValidator } from "../quote/quote-validator.ts";
 import { onReady } from "../utils/dom.ts";
+import { localeFromHtmlLang } from "../utils/locale.ts";
 import { getLocalStorage } from "../utils/storage.ts";
 
 const PRODUCT_INPUTS = 'input[name="productSlugs[]"]';
@@ -33,16 +35,22 @@ function preselectProducts(inputs: readonly HTMLInputElement[]): void {
 }
 
 function showConfirmation(quote: Quote, catalog: QuoteCatalog): void {
-    const what = `${describeRequest(quote, catalog)}, ${describeUnits(quote, catalog)} em ${quote.city}/${quote.state}`;
+    const { created } = catalog.texts;
+    const what = fillTemplate(created.what, {
+        request: describeRequest(quote, catalog),
+        units: describeUnits(quote, catalog),
+        city: quote.city,
+        state: quote.state,
+    });
     openOfficialSiteDialog({
-        title: "Orçamento criado",
-        summary:
-            `Protocolo ${quote.protocol}: ${what}. ` +
-            "O orçamento fica salvo apenas neste navegador.",
+        title: created.title,
+        summary: fillTemplate(created.summary, { protocol: quote.protocol, what }),
     });
 }
 
 function initQuote(formElement: Element, listElement: Element): void {
+    const locale = localeFromHtmlLang(document.documentElement.lang);
+    const messages = getScriptMessages(locale);
     const productInputs = [...formElement.querySelectorAll<HTMLInputElement>(PRODUCT_INPUTS)];
     const productNames = Object.fromEntries(
         productInputs.map((input) => [
@@ -50,7 +58,7 @@ function initQuote(formElement: Element, listElement: Element): void {
             input.labels?.[0]?.textContent.trim() ?? input.value,
         ]),
     );
-    const catalog = createCatalog(productNames);
+    const catalog = createCatalog(productNames, locale);
 
     const validator = new QuoteValidator({
         requestTypes: REQUEST_TYPES,
@@ -60,16 +68,18 @@ function initQuote(formElement: Element, listElement: Element): void {
         states: STATES,
         productSlugs: productInputs.map((input) => input.value),
         limits: QUOTE_RULES,
+        messages,
     });
     const storage = getLocalStorage();
     const service = new QuoteService({
         repository: new LocalQuoteRepository(storage, QUOTE_RULES.storageKey),
         validator,
+        saveFailedMessage: messages.quote.form.saveFailed,
     });
     const profileStore = new ContactProfileStore(storage, CONTACT_PROFILE_KEY);
 
     const list = new QuoteList(listElement, { service, catalog });
-    const prefill = new ContactPrefill(formElement, profileStore);
+    const prefill = new ContactPrefill(formElement, profileStore, messages.contactProfile);
     const form = new QuoteForm(formElement, {
         service,
         validator,
