@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, LOCALES, PAGE_LOCALES, type Locale } from "./locales.ts";
+import { DEFAULT_LOCALE, LOCALES, PAGE_LOCALES, SECTION_LOCALES, type Locale } from "./locales.ts";
 
 export interface AlternatePath {
     locale: Locale;
@@ -33,8 +33,18 @@ export function localizePath(path: string, locale: Locale): string {
     return locale === DEFAULT_LOCALE ? base : `/${locale}${base}`;
 }
 
-export function localesFor(path: string): readonly Locale[] {
-    return PAGE_LOCALES[stripLocale(path)] ?? [DEFAULT_LOCALE];
+export function localesFor(
+    path: string,
+    pages: Readonly<Record<string, readonly Locale[]>> = PAGE_LOCALES,
+    sections: Readonly<Record<string, readonly Locale[]>> = SECTION_LOCALES,
+): readonly Locale[] {
+    const base = stripLocale(path);
+    const exact = pages[base];
+    if (exact !== undefined) {
+        return exact;
+    }
+    const prefix = Object.keys(sections).find((section) => base.startsWith(section));
+    return (prefix === undefined ? undefined : sections[prefix]) ?? [DEFAULT_LOCALE];
 }
 
 export function localizeLink(

@@ -52,7 +52,7 @@ for (const { path, lang, titulo } of SOBRE) {
 }
 
 test("página só em português não declara alternativas", async ({ page }) => {
-    await page.goto("/produtos/");
+    await page.goto("/contato/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
@@ -66,10 +66,7 @@ test("em inglês, o menu aponta para o português nas páginas ainda não traduz
 
     const menu = page.locator("header.header nav");
     await expect(menu.locator("a", { hasText: nav.sobre })).toHaveAttribute("href", "/en/sobre/");
-    await expect(menu.locator("a", { hasText: nav.produtos })).toHaveAttribute(
-        "href",
-        "/produtos/",
-    );
+    await expect(menu.locator("a", { hasText: nav.contato })).toHaveAttribute("href", "/contato/");
 });
 
 test.describe("detecção do idioma pelo navegador", () => {
@@ -145,3 +142,70 @@ test.describe("detecção do idioma pelo navegador", () => {
         });
     });
 });
+
+const SLUGS = [
+    "cabo-pendulo",
+    "cabo-sensor-termopar-tipo-k",
+    "termometro-digital-td4a",
+    "sensor-de-nivel-rotativo",
+    "termometria-thermo",
+    "caixas-de-tomadas-inteligentes",
+] as const;
+
+const PRODUTOS = [
+    {
+        prefix: "",
+        lang: "pt-BR",
+        titulo: "Produtos de termometria para silos",
+        sobre: "Sobre o produto",
+        orcamento: "Solicitar orçamento",
+        voltar: "Voltar aos produtos",
+    },
+    {
+        prefix: "/en",
+        lang: "en",
+        titulo: "Temperature monitoring products for silos",
+        sobre: "About the product",
+        orcamento: "Request a quote",
+        voltar: "Back to products",
+    },
+    {
+        prefix: "/de",
+        lang: "de",
+        titulo: "Produkte zur Temperaturmessung für Silos",
+        sobre: "Über das Produkt",
+        orcamento: "Angebot anfragen",
+        voltar: "Zurück zu den Produkten",
+    },
+] as const;
+
+for (const { prefix, lang, titulo, sobre, orcamento, voltar } of PRODUTOS) {
+    test(`Produtos em ${lang}: listagem`, async ({ page }) => {
+        await page.goto(`${prefix}/produtos/`);
+
+        await expect(page.locator("html")).toHaveAttribute("lang", lang);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(titulo);
+        await expect(page.locator("article.product")).toHaveCount(SLUGS.length);
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+            "href",
+            `${SITE}${prefix}/produtos/`,
+        );
+        await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(4);
+    });
+
+    for (const slug of SLUGS) {
+        test(`Produto ${slug} em ${lang}: página completa`, async ({ page }) => {
+            const resposta = await page.goto(`${prefix}/produtos/${slug}/`);
+
+            expect(resposta?.status()).toBe(200);
+            await expect(page.locator("html")).toHaveAttribute("lang", lang);
+            await expect(page.getByRole("heading", { level: 2, name: sobre })).toBeVisible();
+            await expect(
+                page.locator("#conteudo").getByRole("link", { name: orcamento }),
+            ).toHaveAttribute("href", `/orcamento/?produto=${slug}`);
+            await expect(
+                page.locator("#conteudo").getByRole("link", { name: voltar }),
+            ).toHaveAttribute("href", `${prefix}/produtos/`);
+        });
+    }
+}

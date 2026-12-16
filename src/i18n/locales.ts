@@ -7,6 +7,10 @@ export const PAGE_LOCALES: Readonly<Record<string, readonly Locale[]>> = {
     "/sobre/": LOCALES,
 };
 
+export const SECTION_LOCALES: Readonly<Record<string, readonly Locale[]>> = {
+    "/produtos/": LOCALES,
+};
+
 interface LocaleInfo {
     htmlLang: string;
     ogLocale: string;

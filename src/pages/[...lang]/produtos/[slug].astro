@@ -1,0 +1,137 @@
+---
+import { Image, getImage } from "astro:assets";
+import Layout from "../../../layouts/Layout.astro";
+import { getDictionary } from "../../../i18n/dictionary";
+import { DEFAULT_LOCALE, type Locale } from "../../../i18n/locales";
+import { PRODUTOS } from "../../../i18n/pages/produtos";
+import { getProducts } from "../../../i18n/produtos";
+import { localesFor, localizeLink, localizePath } from "../../../i18n/routing";
+
+export async function getStaticPaths() {
+    const paths = await Promise.all(
+        localesFor("/produtos/").map(async (locale) => {
+            const products = await getProducts(locale);
+            return products.map(({ id }) => ({
+                params: { lang: locale === DEFAULT_LOCALE ? undefined : locale, slug: id },
+                props: { locale },
+            }));
+        }),
+    );
+    return paths.flat();
+}
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { slug } = Astro.params;
+const t = getDictionary(locale);
+const content = PRODUTOS[locale].product;
+
+const product = (await getProducts(locale)).find(({ id }) => id === slug);
+if (product === undefined) {
+    throw new Error(`Produto não encontrado: ${slug}`);
+}
+const { id, name, summary, image, imageAlt, hasText } = product;
+const { Content } = await product.renderText();
+
+const url = (target: string) => new URL(target, Astro.site).href;
+const pagePath = localizePath(`/produtos/${id}/`, locale);
+const listPath = localizeLink("/produtos/", locale);
+const lead = content.lowercasePitch
+    ? `${summary.charAt(0).toLowerCase()}${summary.slice(1)}`
+    : summary;
+const pitch = `${name}: ${lead}`;
+
+const title = `${name} | NB Termometria`;
+const description = `${pitch} ${content.descriptionSuffix}`;
+
+const schemaImage = await getImage({
+    src: image,
+    format: "webp",
+    width: Math.min(image.width, 1200),
+});
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Product",
+            "@id": url(`${pagePath}#produto`),
+            name,
+            description: summary,
+            image: url(schemaImage.src),
+            brand: { "@type": "Brand", name: "NB Termometria" },
+        },
+        {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: t.nav.home,
+                    item: url(localizeLink("/", locale)),
+                },
+                { "@type": "ListItem", position: 2, name: t.nav.produtos, item: url(listPath) },
+                { "@type": "ListItem", position: 3, name, item: url(pagePath) },
+            ],
+        },
+    ],
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    path={pagePath}
+    ogDescription={pitch}
+    styles={["/css/components/buttons.css", "/css/pages/produto.css"]}
+>
+    <script
+        slot="head"
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd, null, 4)}
+    />
+    <main id="conteudo" class="product-page container">
+        <nav class="product-page__breadcrumb" aria-label={content.breadcrumbLabel}>
+            <a href={localizeLink("/", locale)}>{t.nav.home}</a> /
+            <a href={listPath}>{t.nav.produtos}</a> /
+            <span aria-current="page">{name}</span>
+        </nav>
+        <header class="product-page__header">
+            <h1>{name}</h1>
+            <p class="product-page__summary">{summary}</p>
+        </header>
+        <figure class="product-page__figure">
+            <Image
+                class="product-page__image"
+                src={image}
+                alt={imageAlt}
+                widths={[480, 768, 1080, 1536]}
+                sizes="(min-width: 64em) 960px, 100vw"
+                format="webp"
+                loading="eager"
+                fetchpriority="high"
+            />
+        </figure>
+        {hasText && <section class="product-page__about" aria-labelledby="produto-sobre">
+            <h2 id="produto-sobre">{content.about}</h2>
+            <div class="product-page__text">
+                <Content />
+            </div>
+        </section>}
+        <div class="product-page__cta">
+            <p>{content.cta}</p>
+            <div class="product-page__actions">
+                <a
+                    class="button button--primary"
+                    href={`${localizeLink("/orcamento/", locale)}?produto=${id}`}
+                    >{content.quote}</a
+                >
+                <a class="button button--secondary" href={listPath}>{content.back}</a>
+            </div>
+        </div>
+    </main>
+</Layout>
