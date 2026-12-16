@@ -8,6 +8,8 @@ interface SitePage {
 
 export const PAGES: readonly SitePage[] = [
     { name: "Início", path: "/" },
+    { name: "Início (en)", path: "/en/", locale: "en" },
+    { name: "Início (de)", path: "/de/", locale: "de" },
     { name: "Produtos", path: "/produtos/" },
     { name: "Sobre", path: "/sobre/" },
     { name: "Sobre (en)", path: "/en/sobre/", locale: "en" },

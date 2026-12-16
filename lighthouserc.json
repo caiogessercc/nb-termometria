@@ -5,6 +5,8 @@
             "startServerReadyPattern": "localhost:4173",
             "url": [
                 "http://localhost:4173/",
+                "http://localhost:4173/en/",
+                "http://localhost:4173/de/",
                 "http://localhost:4173/produtos/",
                 "http://localhost:4173/produtos/cabo-pendulo/",
                 "http://localhost:4173/produtos/cabo-sensor-termopar-tipo-k/",

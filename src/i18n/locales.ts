@@ -3,6 +3,7 @@ export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "pt-BR";
 
 export const PAGE_LOCALES: Readonly<Record<string, readonly Locale[]>> = {
+    "/": LOCALES,
     "/sobre/": LOCALES,
 };
 
