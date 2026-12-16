@@ -19,9 +19,13 @@ export const PAGES: readonly SitePage[] = [
     { name: "Sobre (en)", path: "/en/sobre/", locale: "en" },
     { name: "Sobre (de)", path: "/de/sobre/", locale: "de" },
     { name: "Contato", path: "/contato/" },
+    { name: "Contato (en)", path: "/en/contato/", locale: "en" },
+    { name: "Contato (de)", path: "/de/contato/", locale: "de" },
     { name: "Agendamento", path: "/agendamento/" },
     { name: "Orçamento", path: "/orcamento/" },
     { name: "FAQ", path: "/faq/" },
+    { name: "FAQ (en)", path: "/en/faq/", locale: "en" },
+    { name: "FAQ (de)", path: "/de/faq/", locale: "de" },
     { name: "404", path: "/404.html" },
     { name: "Produto: Cabo Pêndulo", path: "/produtos/cabo-pendulo/" },
     {

@@ -1,5 +1,6 @@
 import { isFieldElement, onReady } from "../utils/dom.ts";
 import type { FieldElement } from "../utils/dom.ts";
+import { pageMessages } from "../utils/locale.ts";
 import { CONTACT_FIELDS, validateContactField, validateContactForm } from "../utils/validators.ts";
 import type { ContactErrors, ContactField } from "../utils/validators.ts";
 
@@ -69,7 +70,7 @@ function showErrors(form: HTMLFormElement, errors: ContactErrors): void {
 
 function handleSubmit(form: HTMLFormElement): void {
     const values = readValues(form);
-    const errors = validateContactForm(values);
+    const errors = validateContactForm(values, pageMessages().validation);
     showErrors(form, errors);
     if (Object.keys(errors).length === 0) {
         form.dispatchEvent(new CustomEvent("contact:valid", { detail: values }));
@@ -81,7 +82,7 @@ function handleFocusOut(event: FocusEvent): void {
     if (!isContactControl(field)) {
         return;
     }
-    const message = validateContactField(field.name, field.value);
+    const message = validateContactField(field.name, field.value, pageMessages().validation);
     if (message) {
         showError(field, message);
     } else {

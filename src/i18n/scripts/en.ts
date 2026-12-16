@@ -23,4 +23,12 @@ export const en: ScriptMessages = {
             "This site is an academic project and nothing is sent to the company. To contact NB Termometria directly, call {label}: {number}, or visit the contact page on the official website.",
         salesLabel: "sales",
     },
+    demo: {
+        label: "Demo:",
+        title: "Demo page",
+    },
+    contact: {
+        validatedTitle: "Message validated",
+        validatedSummary: "The form fields were checked, but the message was not sent.",
+    },
 };

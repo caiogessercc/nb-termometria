@@ -25,4 +25,13 @@ export const de: ScriptMessages = {
             "Diese Website ist ein akademisches Projekt, und es wird nichts an das Unternehmen gesendet. Um NB Termometria direkt zu erreichen, rufen Sie den {label} unter {number} an oder besuchen Sie die Kontaktseite der offiziellen Website.",
         salesLabel: "Vertrieb",
     },
+    demo: {
+        label: "Demonstration:",
+        title: "Demoseite",
+    },
+    contact: {
+        validatedTitle: "Nachricht geprüft",
+        validatedSummary:
+            "Die Formularfelder wurden geprüft, die Nachricht wurde jedoch nicht gesendet.",
+    },
 };

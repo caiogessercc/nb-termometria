@@ -23,4 +23,13 @@ export const ptBR: ScriptMessages = {
             "Este site é um projeto acadêmico e nada é enviado à empresa. Para falar com a NB Termometria de verdade, ligue para {label}: {number}, ou acesse a página de contato do site oficial.",
         salesLabel: "vendas",
     },
+    demo: {
+        label: "Demonstração:",
+        title: "Página de demonstração",
+    },
+    contact: {
+        validatedTitle: "Mensagem validada",
+        validatedSummary:
+            "Os campos do formulário foram conferidos, mas a mensagem não foi enviada.",
+    },
 };

@@ -87,7 +87,7 @@ describe("validadores com mensagens de outro idioma", () => {
         const en = getScriptMessages("en").validation;
         expect(validateMessage("oi", {}, en)).toBe("Write at least 10 characters.");
         expect(validateMessage("a".repeat(1001), {}, en)).toBe(
-            "The message can have up to 1000 characters.",
+            "The message can be up to 1000 characters long.",
         );
     });
 

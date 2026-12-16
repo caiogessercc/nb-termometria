@@ -1,4 +1,5 @@
 import { getDictionary } from "../src/i18n/dictionary.ts";
+import { getScriptMessages } from "../src/i18n/script-messages.ts";
 import { expect, test } from "./fixtures.ts";
 
 const SITE = "https://nb-termometria.pages.dev";
@@ -13,6 +14,33 @@ const SOBRE = [
     { path: "/sobre/", lang: "pt-BR", titulo: "Sobre a NB Termometria" },
     { path: "/en/sobre/", lang: "en", titulo: "About NB Termometria" },
     { path: "/de/sobre/", lang: "de", titulo: "Über NB Termometria" },
+] as const;
+
+const OUTRAS = [
+    { nome: "Contato", base: "/contato/", path: "/contato/", lang: "pt-BR", titulo: "Contato" },
+    { nome: "Contato", base: "/contato/", path: "/en/contato/", lang: "en", titulo: "Contact" },
+    { nome: "Contato", base: "/contato/", path: "/de/contato/", lang: "de", titulo: "Kontakt" },
+    {
+        nome: "FAQ",
+        base: "/faq/",
+        path: "/faq/",
+        lang: "pt-BR",
+        titulo: "Perguntas frequentes",
+    },
+    {
+        nome: "FAQ",
+        base: "/faq/",
+        path: "/en/faq/",
+        lang: "en",
+        titulo: "Frequently asked questions",
+    },
+    {
+        nome: "FAQ",
+        base: "/faq/",
+        path: "/de/faq/",
+        lang: "de",
+        titulo: "Häufig gestellte Fragen",
+    },
 ] as const;
 
 for (const { path, lang, titulo } of HOME) {
@@ -51,8 +79,26 @@ for (const { path, lang, titulo } of SOBRE) {
     });
 }
 
+for (const { nome, base, path, lang, titulo } of OUTRAS) {
+    test(`${nome} em ${lang}: idioma, título e alternativas`, async ({ page }) => {
+        await page.goto(path);
+
+        await expect(page.locator("html")).toHaveAttribute("lang", lang);
+        await expect(page.locator("main h1")).toHaveText(titulo);
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+            "href",
+            `${SITE}${path}`,
+        );
+        await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(4);
+        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+            "href",
+            `${SITE}${base}`,
+        );
+    });
+}
+
 test("página só em português não declara alternativas", async ({ page }) => {
-    await page.goto("/contato/");
+    await page.goto("/orcamento/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
@@ -66,7 +112,60 @@ test("em inglês, o menu aponta para o português nas páginas ainda não traduz
 
     const menu = page.locator("header.header nav");
     await expect(menu.locator("a", { hasText: nav.sobre })).toHaveAttribute("href", "/en/sobre/");
-    await expect(menu.locator("a", { hasText: nav.contato })).toHaveAttribute("href", "/contato/");
+    await expect(menu.locator("a", { hasText: nav.contato })).toHaveAttribute(
+        "href",
+        "/en/contato/",
+    );
+    await expect(menu.locator("a", { hasText: nav.orcamento })).toHaveAttribute(
+        "href",
+        "/orcamento/",
+    );
+});
+
+test.describe("formulário de contato em inglês", () => {
+    const { validation, contact, dialog } = getScriptMessages("en");
+
+    test("mostra os erros de validação em inglês", async ({ page }) => {
+        await page.goto("/en/contato/");
+
+        await page.locator('[data-js="contact-form"] button[type="submit"]').click();
+
+        await expect(page.locator("#nome-erro")).toHaveText(validation.nameRequired);
+        await expect(page.locator("#email-erro")).toHaveText(validation.emailRequired);
+        await expect(page.locator("#assunto-erro")).toHaveText(validation.subjectInvalid);
+        await expect(page.locator("#mensagem-erro")).toHaveText(validation.messageRequired);
+    });
+
+    test("abre o diálogo de mensagem validada em inglês", async ({ page }) => {
+        await page.goto("/en/contato/");
+
+        await page.locator("#nome").fill("Maria Silva");
+        await page.locator("#email").fill("maria@example.com");
+        await page.locator("#assunto").selectOption("duvidas");
+        await page.locator("#mensagem").fill("I would like to know more about the products.");
+        await page.locator('[data-js="contact-form"] button[type="submit"]').click();
+
+        const aviso = page.getByRole("dialog");
+        await expect(aviso.getByRole("heading", { name: contact.validatedTitle })).toBeVisible();
+        await expect(aviso.getByRole("link", { name: dialog.officialContact })).toBeVisible();
+    });
+});
+
+test("FAQ em alemão abre o popup de demonstração em alemão", async ({ page }) => {
+    const { demo, dialog } = getScriptMessages("de");
+
+    await page.addInitScript(() => {
+        try {
+            globalThis.sessionStorage.removeItem("nb-termometria:demonstracao-vista");
+        } catch {
+            // Sem armazenamento disponível, o popup abre normalmente.
+        }
+    });
+    await page.goto("/de/faq/");
+
+    const aviso = page.getByRole("dialog", { name: demo.title });
+    await expect(aviso).toBeVisible();
+    await expect(aviso.getByRole("link", { name: dialog.officialContact })).toBeVisible();
 });
 
 test.describe("detecção do idioma pelo navegador", () => {

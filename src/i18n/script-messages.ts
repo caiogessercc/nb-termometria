@@ -28,6 +28,14 @@ export interface ScriptMessages {
         officialNotice: string;
         salesLabel: string;
     };
+    demo: {
+        label: string;
+        title: string;
+    };
+    contact: {
+        validatedTitle: string;
+        validatedSummary: string;
+    };
 }
 
 const MESSAGES: Record<Locale, ScriptMessages> = { "pt-BR": ptBR, en, de };

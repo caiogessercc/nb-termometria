@@ -1,13 +1,18 @@
 ---
+import { DEFAULT_LOCALE, type Locale } from "../i18n/locales";
+import { getScriptMessages } from "../i18n/script-messages";
+
 interface Props {
     message: string;
     popup: string;
+    locale?: Locale;
 }
 
-const { message, popup } = Astro.props;
+const { message, popup, locale = DEFAULT_LOCALE } = Astro.props;
+const { label } = getScriptMessages(locale).demo;
 ---
 
 <p class="demo-notice" data-js="demo-notice" data-popup={popup}>
-    <strong>Demonstração:</strong>
+    <strong>{label}</strong>
     {message}
 </p>

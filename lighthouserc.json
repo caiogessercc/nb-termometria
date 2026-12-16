@@ -18,6 +18,8 @@
                 "http://localhost:4173/produtos/caixas-de-tomadas-inteligentes/",
                 "http://localhost:4173/sobre/",
                 "http://localhost:4173/contato/",
+                "http://localhost:4173/en/contato/",
+                "http://localhost:4173/de/contato/",
                 "http://localhost:4173/agendamento/"
             ],
             "numberOfRuns": 3,
