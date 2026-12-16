@@ -20,7 +20,9 @@
                 "http://localhost:4173/contato/",
                 "http://localhost:4173/en/contato/",
                 "http://localhost:4173/de/contato/",
-                "http://localhost:4173/agendamento/"
+                "http://localhost:4173/agendamento/",
+                "http://localhost:4173/en/agendamento/",
+                "http://localhost:4173/de/agendamento/"
             ],
             "numberOfRuns": 3,
             "settings": { "chromeFlags": "--no-sandbox --lang=pt-BR" }

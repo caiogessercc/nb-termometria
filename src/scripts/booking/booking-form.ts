@@ -1,3 +1,5 @@
+import { DEFAULT_BOOKING, fillTemplate } from "../../i18n/script-messages.ts";
+import type { BookingMessages } from "../../i18n/script-messages.ts";
 import type { ServiceType } from "../config/booking.ts";
 import { createElement, isFieldElement } from "../utils/dom.ts";
 import type { FieldElement } from "../utils/dom.ts";
@@ -12,8 +14,6 @@ import type { DateLimits } from "./schedule.ts";
 const GENERAL_ERROR_SELECTOR = '[data-js="booking-form-error"]';
 const CONTACT_SELECTOR = '[data-js="booking-contact"], [data-js="booking-remember"]';
 const SLOT_FIELDS = ["serviceId", "date"] as const satisfies readonly BookingField[];
-const HIDDEN_FIELD_ERROR =
-    "Os dados de contato do orçamento não foram aceitos pelo agendamento. Crie o orçamento novamente.";
 
 export interface BookedOptions {
     readonly rememberContact: boolean;
@@ -25,6 +25,7 @@ export interface BookingFormOptions {
     readonly serviceTypes: readonly Pick<ServiceType, "id" | "label">[];
     readonly dateLimits: DateLimits;
     readonly context?: BookingContext;
+    readonly messages?: BookingMessages;
     readonly onBooked?: (booking: Booking, options: BookedOptions) => void;
 }
 
@@ -32,10 +33,6 @@ function createOption(value: string, text: string): HTMLOptionElement {
     return createElement("option", { text, attrs: { value } });
 }
 
-/**
- * Preenche as opções, atualiza os horários livres,
- * mostra os erros e envia os dados ao serviço.
- */
 export class BookingForm {
     readonly #form: HTMLFormElement;
     readonly #service: BookingService;
@@ -43,12 +40,21 @@ export class BookingForm {
     readonly #serviceTypes: readonly Pick<ServiceType, "id" | "label">[];
     readonly #dateLimits: DateLimits;
     readonly #context: BookingContext | undefined;
+    readonly #texts: BookingMessages;
     readonly #onBooked: (booking: Booking, options: BookedOptions) => void;
     #abort: AbortController | null = null;
 
     constructor(
         form: Element | null,
-        { service, validator, serviceTypes, dateLimits, context, onBooked }: BookingFormOptions,
+        {
+            service,
+            validator,
+            serviceTypes,
+            dateLimits,
+            context,
+            messages = DEFAULT_BOOKING,
+            onBooked,
+        }: BookingFormOptions,
     ) {
         if (!(form instanceof HTMLFormElement)) {
             throw new TypeError("BookingForm espera um elemento <form>.");
@@ -59,6 +65,7 @@ export class BookingForm {
         this.#serviceTypes = serviceTypes;
         this.#dateLimits = dateLimits;
         this.#context = context;
+        this.#texts = messages;
         this.#onBooked = onBooked ?? (() => undefined);
     }
 
@@ -114,30 +121,33 @@ export class BookingForm {
 
     refreshSlots(): void {
         const { serviceId, date } = this.#readValues();
+        const { form } = this.#texts;
         const select = this.#field("time");
         const previous = select.value;
         select.replaceChildren();
 
         if (!serviceId || !date) {
             select.append(
-                createOption(
-                    "",
-                    serviceId ? "Escolha a data primeiro" : "Escolha o serviço e a data primeiro",
-                ),
+                createOption("", serviceId ? form.chooseDate : form.chooseServiceAndDate),
             );
             select.disabled = true;
             return;
         }
         const slots = this.#service.getAvailableSlots(date, serviceId);
         if (slots.length === 0) {
-            select.append(createOption("", "Sem horários disponíveis nesta data"));
+            select.append(createOption("", form.noSlots));
             select.disabled = true;
             return;
         }
         select.disabled = false;
-        select.append(createOption("", "Selecione..."));
+        select.append(createOption("", form.select));
         for (const slot of slots) {
-            select.append(createOption(slot.start, `${slot.start} às ${slot.end}`));
+            select.append(
+                createOption(
+                    slot.start,
+                    fillTemplate(form.slot, { start: slot.start, end: slot.end }),
+                ),
+            );
         }
         if (slots.some((slot) => slot.start === previous)) {
             select.value = previous;
@@ -176,7 +186,7 @@ export class BookingForm {
             ? this.#serviceTypes.filter(({ id }) => id === context.serviceId)
             : this.#serviceTypes;
         const options = types.map(({ id, label }) => createOption(id, label));
-        const placeholder = context ? [] : [createOption("", "Selecione...")];
+        const placeholder = context ? [] : [createOption("", this.#texts.form.select)];
         this.#field("serviceId").replaceChildren(...placeholder, ...options);
     }
 
@@ -267,7 +277,7 @@ export class BookingForm {
             this.#showError(field, message);
             firstInvalid ??= field;
         }
-        const general = errors.form ?? (hiddenInvalid ? HIDDEN_FIELD_ERROR : "");
+        const general = errors.form ?? (hiddenInvalid ? this.#texts.form.hiddenFieldError : "");
         if (general) {
             this.#setGeneralError(general);
         }

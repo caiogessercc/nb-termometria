@@ -141,4 +141,52 @@ export const ptBR: ScriptMessages = {
             what: "{request}, {units} em {city}/{state}",
         },
     },
+    booking: {
+        formatLocale: "pt-BR",
+        serviceFallback: "Serviço",
+        serviceTypes: {
+            instalacao: { label: "Instalação de termometria" },
+            assistencia: { label: "Assistência técnica" },
+            "visita-tecnica": { label: "Visita técnica" },
+        },
+        validation: {
+            serviceId: "Escolha o tipo de serviço.",
+            serviceOnlyInContext: "Este serviço só pode ser agendado a partir de um orçamento.",
+            dateRequired: "Escolha uma data.",
+            dateInvalid: "Data inválida.",
+            dateTooSoon: "Escolha uma data a partir de amanhã.",
+            dateClosedDay: "Atendemos apenas de segunda a sexta.",
+            dateTooFar: "Agendamos com até {days} dias de antecedência.",
+            timeRequired: "Escolha um horário.",
+            slotTaken: "Este horário não está mais disponível. Escolha outro.",
+            saveFailed: "Não foi possível salvar o agendamento neste navegador.",
+        },
+        form: {
+            select: "Selecione...",
+            chooseDate: "Escolha a data primeiro",
+            chooseServiceAndDate: "Escolha o serviço e a data primeiro",
+            noSlots: "Sem horários disponíveis nesta data",
+            slot: "{start} às {end}",
+            hiddenFieldError:
+                "Os dados de contato do orçamento não foram aceitos pelo agendamento. Crie o orçamento novamente.",
+            contextTitle: "Agendar visita técnica",
+            contextLabel: "Referente ao orçamento",
+            contextLocation: "{units} em {city}/{state}",
+            missingQuote:
+                "Não encontramos esse orçamento neste navegador. Você pode fazer um agendamento comum abaixo.",
+        },
+        list: {
+            empty: "Você ainda não tem agendamentos neste navegador.",
+            quoteReference: "Referente ao orçamento {protocol}",
+            quoteMissing: "Referente a um orçamento que não está mais neste navegador",
+            timeRange: ", das {start} às {end}",
+            cancel: "Cancelar",
+            cancelAria: "Cancelar {service} em {date} às {start}",
+        },
+        created: {
+            title: "Agendamento registrado",
+            summary:
+                "{service}: {date}, das {start} às {end}. O agendamento fica salvo apenas neste navegador.",
+        },
+    },
 };

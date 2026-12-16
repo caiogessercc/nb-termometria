@@ -140,4 +140,52 @@ export const en: ScriptMessages = {
             what: "{request}, {units} in {city}/{state}",
         },
     },
+    booking: {
+        formatLocale: "en-US",
+        serviceFallback: "Service",
+        serviceTypes: {
+            instalacao: { label: "Temperature monitoring installation" },
+            assistencia: { label: "Technical support" },
+            "visita-tecnica": { label: "Technical visit" },
+        },
+        validation: {
+            serviceId: "Choose the type of service.",
+            serviceOnlyInContext: "This service can only be booked from a quote.",
+            dateRequired: "Choose a date.",
+            dateInvalid: "Invalid date.",
+            dateTooSoon: "Choose a date from tomorrow onward.",
+            dateClosedDay: "We are only open Monday to Friday.",
+            dateTooFar: "Bookings can be made up to {days} days ahead.",
+            timeRequired: "Choose a time.",
+            slotTaken: "This time slot is no longer available. Choose another.",
+            saveFailed: "Could not save the booking in this browser.",
+        },
+        form: {
+            select: "Select...",
+            chooseDate: "Choose the date first",
+            chooseServiceAndDate: "Choose the service and the date first",
+            noSlots: "No time slots available on this date",
+            slot: "{start} to {end}",
+            hiddenFieldError:
+                "The contact details from the quote were not accepted for the booking. Create the quote again.",
+            contextTitle: "Book a technical visit",
+            contextLabel: "Regarding quote",
+            contextLocation: "{units} in {city}/{state}",
+            missingQuote:
+                "We couldn't find that quote in this browser. You can make a regular booking below.",
+        },
+        list: {
+            empty: "You don't have any bookings in this browser yet.",
+            quoteReference: "Regarding quote {protocol}",
+            quoteMissing: "Regarding a quote that is no longer in this browser",
+            timeRange: ", from {start} to {end}",
+            cancel: "Cancel",
+            cancelAria: "Cancel {service} on {date} at {start}",
+        },
+        created: {
+            title: "Booking saved",
+            summary:
+                "{service}: {date}, from {start} to {end}. The booking is saved only in this browser.",
+        },
+    },
 };

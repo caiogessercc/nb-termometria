@@ -8,6 +8,7 @@ export const PAGE_LOCALES: Readonly<Record<string, readonly Locale[]>> = {
     "/contato/": LOCALES,
     "/faq/": LOCALES,
     "/orcamento/": LOCALES,
+    "/agendamento/": LOCALES,
 };
 
 export const SECTION_LOCALES: Readonly<Record<string, readonly Locale[]>> = {

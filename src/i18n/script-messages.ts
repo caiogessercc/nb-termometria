@@ -102,6 +102,48 @@ export interface QuoteMessages {
     };
 }
 
+export interface BookingMessages {
+    formatLocale: string;
+    serviceFallback: string;
+    serviceTypes: OptionTexts;
+    validation: {
+        serviceId: string;
+        serviceOnlyInContext: string;
+        dateRequired: string;
+        dateInvalid: string;
+        dateTooSoon: string;
+        dateClosedDay: string;
+        dateTooFar: string;
+        timeRequired: string;
+        slotTaken: string;
+        saveFailed: string;
+    };
+    form: {
+        select: string;
+        chooseDate: string;
+        chooseServiceAndDate: string;
+        noSlots: string;
+        slot: string;
+        hiddenFieldError: string;
+        contextTitle: string;
+        contextLabel: string;
+        contextLocation: string;
+        missingQuote: string;
+    };
+    list: {
+        empty: string;
+        quoteReference: string;
+        quoteMissing: string;
+        timeRange: string;
+        cancel: string;
+        cancelAria: string;
+    };
+    created: {
+        title: string;
+        summary: string;
+    };
+}
+
 export interface ScriptMessages {
     validation: ValidationMessages;
     dialog: {
@@ -121,6 +163,7 @@ export interface ScriptMessages {
     };
     contactProfile: ContactProfileMessages;
     quote: QuoteMessages;
+    booking: BookingMessages;
 }
 
 const MESSAGES: Record<Locale, ScriptMessages> = { "pt-BR": ptBR, en, de };
@@ -134,6 +177,7 @@ export const DEFAULT_VALIDATION: ValidationMessages = DEFAULT_SCRIPT_MESSAGES.va
 export const DEFAULT_CONTACT_PROFILE: ContactProfileMessages =
     DEFAULT_SCRIPT_MESSAGES.contactProfile;
 export const DEFAULT_QUOTE: QuoteMessages = DEFAULT_SCRIPT_MESSAGES.quote;
+export const DEFAULT_BOOKING: BookingMessages = DEFAULT_SCRIPT_MESSAGES.booking;
 
 export function fillTemplate(template: string, values: Record<string, string | number>): string {
     return template.replace(/\{(\w+)\}/g, (placeholder, key: string) => {

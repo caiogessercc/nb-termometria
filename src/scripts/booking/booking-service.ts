@@ -1,3 +1,5 @@
+import { DEFAULT_BOOKING } from "../../i18n/script-messages.ts";
+import type { BookingMessages } from "../../i18n/script-messages.ts";
 import type { ServiceType } from "../config/booking.ts";
 import { Booking } from "./booking.ts";
 import { BookingError } from "./booking-error.ts";
@@ -22,27 +24,34 @@ export interface BookingServiceOptions {
     readonly repository: BookingStore;
     readonly validator: BookingValidator;
     readonly serviceTypes: readonly ServiceType[];
+    readonly messages?: BookingMessages;
 }
 
-/** Caso de uso do agendamento: consulta horários livres, agenda e cancela. */
 export class BookingService {
     readonly #schedule: Schedule;
     readonly #repository: BookingStore;
     readonly #validator: BookingValidator;
     readonly #serviceTypes: readonly ServiceType[];
+    readonly #messages: BookingMessages;
 
-    constructor({ schedule, repository, validator, serviceTypes }: BookingServiceOptions) {
+    constructor({
+        schedule,
+        repository,
+        validator,
+        serviceTypes,
+        messages = DEFAULT_BOOKING,
+    }: BookingServiceOptions) {
         this.#schedule = schedule;
         this.#repository = repository;
         this.#validator = validator;
         this.#serviceTypes = serviceTypes;
+        this.#messages = messages;
     }
 
     getServiceType(id: string): ServiceType | null {
         return this.#serviceTypes.find((type) => type.id === id) ?? null;
     }
 
-    /** Horários do dia que não conflitam com agendamentos já feitos. */
     getAvailableSlots(dateKey: string, serviceId: string, now = new Date()): Slot[] {
         const type = this.getServiceType(serviceId);
         const date = parseDateKey(dateKey);
@@ -57,22 +66,17 @@ export class BookingService {
         });
     }
 
-    /**
-     * Valida, confere se o horário ainda está livre e salva.
-     * @param data dados do formulário
-     * @param now instante de referência
-     * @throws BookingError com a mensagem de cada campo inválido
-     */
     book(data: BookingRequest, now = new Date()): Booking {
+        const { validation } = this.#messages;
         const quoteId = (data.quoteId ?? "").trim();
         const errors = this.#validator.validate(data, now);
         if (!errors.serviceId && this.#requiresQuote(data.serviceId, quoteId)) {
-            errors.serviceId = "Este serviço só pode ser agendado a partir de um orçamento.";
+            errors.serviceId = validation.serviceOnlyInContext;
         }
         const canCheckSlot = !errors.serviceId && !errors.date && !errors.time;
         const slot = canCheckSlot ? this.#findSlot(data, now) : undefined;
         if (canCheckSlot && !slot) {
-            errors.time = "Este horário não está mais disponível. Escolha outro.";
+            errors.time = validation.slotTaken;
         }
         if (!slot || Object.keys(errors).length > 0) {
             throw new BookingError(errors);
@@ -93,9 +97,7 @@ export class BookingService {
             now,
         );
         if (!this.#repository.add(booking)) {
-            throw new BookingError({
-                form: "Não foi possível salvar o agendamento neste navegador.",
-            });
+            throw new BookingError({ form: validation.saveFailed });
         }
         return booking;
     }

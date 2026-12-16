@@ -1,3 +1,5 @@
+import { DEFAULT_BOOKING, fillTemplate } from "../../i18n/script-messages.ts";
+import type { BookingMessages } from "../../i18n/script-messages.ts";
 import { createElement } from "../utils/dom.ts";
 import type { Booking } from "./booking.ts";
 import type { BookingService } from "./booking-service.ts";
@@ -6,20 +8,21 @@ import { formatDateLong } from "./date-utils.ts";
 export interface BookingListOptions {
     readonly service: BookingService;
     readonly quoteProtocol?: (quoteId: string) => string | null;
+    readonly messages?: BookingMessages;
     readonly onChange?: () => void;
 }
 
-/** Mostra os agendamentos salvos e permite cancelar. */
 export class BookingList {
     readonly #container: HTMLElement;
     readonly #service: BookingService;
     readonly #quoteProtocol: (quoteId: string) => string | null;
+    readonly #texts: BookingMessages;
     readonly #onChange: () => void;
     #abort: AbortController | null = null;
 
     constructor(
         container: Element | null,
-        { service, quoteProtocol, onChange }: BookingListOptions,
+        { service, quoteProtocol, messages = DEFAULT_BOOKING, onChange }: BookingListOptions,
     ) {
         if (!(container instanceof HTMLElement)) {
             throw new TypeError("BookingList espera um elemento HTML.");
@@ -27,6 +30,7 @@ export class BookingList {
         this.#container = container;
         this.#service = service;
         this.#quoteProtocol = quoteProtocol ?? (() => null);
+        this.#texts = messages;
         this.#onChange = onChange ?? (() => undefined);
     }
 
@@ -54,7 +58,7 @@ export class BookingList {
             this.#container.replaceChildren(
                 createElement("p", {
                     className: "booking-list__empty",
-                    text: "Você ainda não tem agendamentos neste navegador.",
+                    text: this.#texts.list.empty,
                 }),
             );
             return;
@@ -76,21 +80,24 @@ export class BookingList {
 
     #describeQuote(quoteId: string): string {
         const protocol = this.#quoteProtocol(quoteId);
+        const { list } = this.#texts;
         return protocol === null
-            ? "Referente a um orçamento que não está mais neste navegador"
-            : `Referente ao orçamento ${protocol}`;
+            ? list.quoteMissing
+            : fillTemplate(list.quoteReference, { protocol });
     }
 
     #createCardContent(booking: Booking): HTMLElement[] {
-        const label = this.#service.getServiceType(booking.serviceId)?.label ?? "Serviço";
+        const { list, formatLocale, serviceFallback } = this.#texts;
+        const label = this.#service.getServiceType(booking.serviceId)?.label ?? serviceFallback;
+        const date = formatDateLong(booking.date, formatLocale);
         const when = createElement("p", {
             className: "booking-card__when",
             children: [
                 createElement("time", {
-                    text: formatDateLong(booking.date),
+                    text: date,
                     attrs: { datetime: booking.date },
                 }),
-                `, das ${booking.start} às ${booking.end}`,
+                fillTemplate(list.timeRange, { start: booking.start, end: booking.end }),
             ],
         });
         const content: HTMLElement[] = [
@@ -123,12 +130,16 @@ export class BookingList {
         content.push(
             createElement("button", {
                 className: "booking-card__cancel button button--secondary",
-                text: "Cancelar",
+                text: list.cancel,
                 attrs: {
                     type: "button",
                     "data-action": "cancel",
                     "data-id": booking.id,
-                    "aria-label": `Cancelar ${label} em ${formatDateLong(booking.date)} às ${booking.start}`,
+                    "aria-label": fillTemplate(list.cancelAria, {
+                        service: label,
+                        date,
+                        start: booking.start,
+                    }),
                 },
             }),
         );

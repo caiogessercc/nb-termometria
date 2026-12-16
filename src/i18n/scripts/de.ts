@@ -145,4 +145,52 @@ export const de: ScriptMessages = {
             what: "{request}, {units} in {city}/{state}",
         },
     },
+    booking: {
+        formatLocale: "de-DE",
+        serviceFallback: "Leistung",
+        serviceTypes: {
+            instalacao: { label: "Installation der Temperaturmessung" },
+            assistencia: { label: "Technischer Kundendienst" },
+            "visita-tecnica": { label: "Technischer Besuch" },
+        },
+        validation: {
+            serviceId: "Wählen Sie die Art der Leistung.",
+            serviceOnlyInContext: "Diese Leistung kann nur über ein Angebot gebucht werden.",
+            dateRequired: "Wählen Sie ein Datum.",
+            dateInvalid: "Ungültiges Datum.",
+            dateTooSoon: "Wählen Sie ein Datum ab morgen.",
+            dateClosedDay: "Wir sind nur von Montag bis Freitag für Sie da.",
+            dateTooFar: "Termine können bis zu {days} Tage im Voraus gebucht werden.",
+            timeRequired: "Wählen Sie eine Uhrzeit.",
+            slotTaken: "Diese Uhrzeit ist nicht mehr verfügbar. Wählen Sie eine andere.",
+            saveFailed: "Der Termin konnte in diesem Browser nicht gespeichert werden.",
+        },
+        form: {
+            select: "Auswählen...",
+            chooseDate: "Wählen Sie zuerst das Datum",
+            chooseServiceAndDate: "Wählen Sie zuerst die Leistung und das Datum",
+            noSlots: "An diesem Datum sind keine Uhrzeiten verfügbar",
+            slot: "{start} bis {end} Uhr",
+            hiddenFieldError:
+                "Die Kontaktdaten aus dem Angebot wurden für die Terminbuchung nicht akzeptiert. Erstellen Sie das Angebot erneut.",
+            contextTitle: "Technischen Besuch buchen",
+            contextLabel: "Zum Angebot",
+            contextLocation: "{units} in {city}/{state}",
+            missingQuote:
+                "Wir haben dieses Angebot in diesem Browser nicht gefunden. Unten können Sie eine normale Buchung vornehmen.",
+        },
+        list: {
+            empty: "Sie haben in diesem Browser noch keine Termine.",
+            quoteReference: "Zum Angebot {protocol}",
+            quoteMissing: "Zu einem Angebot, das nicht mehr in diesem Browser vorhanden ist",
+            timeRange: ", {start} bis {end} Uhr",
+            cancel: "Stornieren",
+            cancelAria: "{service} am {date} um {start} Uhr stornieren",
+        },
+        created: {
+            title: "Termin gespeichert",
+            summary:
+                "{service}: {date}, {start} bis {end} Uhr. Der Termin wird nur in diesem Browser gespeichert.",
+        },
+    },
 };

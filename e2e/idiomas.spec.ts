@@ -62,6 +62,27 @@ const OUTRAS = [
         lang: "de",
         titulo: "Angebot anfragen",
     },
+    {
+        nome: "Agendamento",
+        base: "/agendamento/",
+        path: "/agendamento/",
+        lang: "pt-BR",
+        titulo: "Agendamento",
+    },
+    {
+        nome: "Agendamento",
+        base: "/agendamento/",
+        path: "/en/agendamento/",
+        lang: "en",
+        titulo: "Scheduling",
+    },
+    {
+        nome: "Agendamento",
+        base: "/agendamento/",
+        path: "/de/agendamento/",
+        lang: "de",
+        titulo: "Termin buchen",
+    },
 ] as const;
 
 for (const { path, lang, titulo } of HOME) {
@@ -118,16 +139,14 @@ for (const { nome, base, path, lang, titulo } of OUTRAS) {
     });
 }
 
-test("página só em português não declara alternativas", async ({ page }) => {
-    await page.goto("/agendamento/");
+test("página sem tradução não declara alternativas", async ({ page }) => {
+    await page.goto("/404.html");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
 });
 
-test("em inglês, o menu aponta para o português nas páginas ainda não traduzidas", async ({
-    page,
-}) => {
+test("em inglês, o menu aponta para as páginas em inglês", async ({ page }) => {
     const { nav } = getDictionary("en");
     await page.goto("/en/sobre/");
 
@@ -143,7 +162,7 @@ test("em inglês, o menu aponta para o português nas páginas ainda não traduz
     );
     await expect(menu.locator("a", { hasText: nav.agendamento })).toHaveAttribute(
         "href",
-        "/agendamento/",
+        "/en/agendamento/",
     );
 });
 
@@ -225,6 +244,51 @@ test.describe("orçamento em inglês", () => {
         await page.keyboard.press("Escape");
         await expect(aviso).toBeHidden();
         await expect(page.locator('[data-js="quote-list"]')).toContainText("Reference ORC-");
+    });
+});
+
+function nextBusinessDay(): string {
+    const date = new Date();
+    date.setDate(date.getDate() + 2);
+    while ([0, 6].includes(date.getDay())) {
+        date.setDate(date.getDate() + 1);
+    }
+    const pad = (value: number): string => String(value).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+test.describe("agendamento em inglês", () => {
+    const { validation, booking, dialog } = getScriptMessages("en");
+    const submit = '[data-js="booking-form"] button[type="submit"]';
+
+    test("mostra os erros de validação em inglês", async ({ page }) => {
+        await page.goto("/en/agendamento/");
+
+        await page.locator(submit).click();
+
+        await expect(page.locator("#nome-erro")).toHaveText(validation.nameRequired);
+        await expect(page.locator("#servico-erro")).toHaveText(booking.validation.serviceId);
+        await expect(page.locator("#data-erro")).toHaveText(booking.validation.dateRequired);
+        await expect(page.locator("#horario-erro")).toHaveText(booking.validation.timeRequired);
+    });
+
+    test("agenda e confirma o agendamento em inglês", async ({ page }) => {
+        await page.goto("/en/agendamento/");
+
+        await page.locator("#nome").fill("Maria Silva");
+        await page.locator("#email").fill("maria@example.com");
+        await page.locator("#telefone").fill("66999991234");
+        await page.locator("#servico").selectOption("instalacao");
+        await page.locator("#data").fill(nextBusinessDay());
+        await page.locator("#horario").selectOption("07:00");
+        await page.locator(submit).click();
+
+        const aviso = page.getByRole("dialog", { name: booking.created.title });
+        await expect(aviso).toBeVisible();
+        await expect(aviso.getByRole("link", { name: dialog.officialContact })).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(aviso).toBeHidden();
+        await expect(page.locator('[data-js="booking-list"]')).toContainText("from 07:00 to 09:00");
     });
 });
 

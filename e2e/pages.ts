@@ -22,6 +22,8 @@ export const PAGES: readonly SitePage[] = [
     { name: "Contato (en)", path: "/en/contato/", locale: "en" },
     { name: "Contato (de)", path: "/de/contato/", locale: "de" },
     { name: "Agendamento", path: "/agendamento/" },
+    { name: "Agendamento (en)", path: "/en/agendamento/", locale: "en" },
+    { name: "Agendamento (de)", path: "/de/agendamento/", locale: "de" },
     { name: "Orçamento", path: "/orcamento/" },
     { name: "Orçamento (en)", path: "/en/orcamento/", locale: "en" },
     { name: "Orçamento (de)", path: "/de/orcamento/", locale: "de" },
