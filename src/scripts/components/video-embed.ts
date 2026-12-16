@@ -7,18 +7,24 @@ export class VideoEmbed {
     readonly #element: HTMLElement;
     readonly #videoId: string;
     readonly #title: string;
+    readonly #playLabel: string;
 
     constructor(element: Element | null) {
         if (!(element instanceof HTMLElement)) {
             throw new TypeError("VideoEmbed espera um elemento HTML.");
         }
-        const { videoId, videoTitle = "Vídeo" } = element.dataset;
+        const {
+            videoId,
+            videoTitle = "Vídeo",
+            videoPlayLabel = "Reproduzir vídeo",
+        } = element.dataset;
         if (!videoId) {
             throw new TypeError("VideoEmbed precisa de data-video-id.");
         }
         this.#element = element;
         this.#videoId = videoId;
         this.#title = videoTitle;
+        this.#playLabel = videoPlayLabel;
     }
 
     init(): void {
@@ -42,7 +48,7 @@ export class VideoEmbed {
             className: "video__play",
             attrs: {
                 type: "button",
-                "aria-label": `Reproduzir vídeo: ${this.#title}`,
+                "aria-label": `${this.#playLabel}: ${this.#title}`,
             },
             children: [poster, icon],
         });
