@@ -1,15 +1,29 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { getCollection } from "astro:content";
+import Layout from "../../../layouts/Layout.astro";
+import { getDictionary } from "../../../i18n/dictionary";
+import { LOCALE_INFO, type Locale } from "../../../i18n/locales";
+import { PRODUTOS } from "../../../i18n/pages/produtos";
+import { getProducts } from "../../../i18n/produtos";
+import { localizeLink, localizePath, staticPathsFor } from "../../../i18n/routing";
 
-const products = (await getCollection("produtos")).sort((a, b) => a.data.order - b.data.order);
+export function getStaticPaths() {
+    return staticPathsFor("/produtos/");
+}
 
-const title = "Produtos de termometria para silos | NB Termometria";
-const description =
-    "Sensores tipo K de 15 m e 25 m, termômetro digital, sensor de nível rotativo, cabo pêndulo e sistemas de termometria portátil e central para silos e armazéns.";
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const content = PRODUTOS[locale].list;
+const products = await getProducts(locale);
+const { htmlLang } = LOCALE_INFO[locale];
 
 const site = new URL("/", Astro.site).href;
-const pageUrl = `${site}produtos/`;
+const path = localizePath("/produtos/", locale);
+const pageUrl = new URL(path, Astro.site).href;
+const homeUrl = new URL(localizeLink("/", locale), Astro.site).href;
 const organizationId = `${site}#organization`;
 const websiteId = `${site}#website`;
 const listId = `${pageUrl}#lista`;
@@ -36,8 +50,8 @@ const jsonLd = {
             "@type": "CollectionPage",
             "@id": `${pageUrl}#webpage`,
             url: pageUrl,
-            name: "Produtos de termometria para silos",
-            inLanguage: "pt-BR",
+            name: content.schemaName,
+            inLanguage: htmlLang,
             isPartOf: { "@id": websiteId },
             about: { "@id": organizationId },
             breadcrumb: { "@id": breadcrumbId },
@@ -46,20 +60,20 @@ const jsonLd = {
         {
             "@type": "ItemList",
             "@id": listId,
-            name: "Produtos NB Termometria",
+            name: content.listName,
             numberOfItems: products.length,
             itemListElement: products.map((product, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
-                item: { "@type": "Product", name: product.data.name },
+                item: { "@type": "Product", name: product.name },
             })),
         },
         {
             "@type": "BreadcrumbList",
             "@id": breadcrumbId,
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: site },
-                { "@type": "ListItem", position: 2, name: "Produtos", item: pageUrl },
+                { "@type": "ListItem", position: 1, name: t.nav.home, item: homeUrl },
+                { "@type": "ListItem", position: 2, name: t.nav.produtos, item: pageUrl },
             ],
         },
     ],
@@ -67,9 +81,9 @@ const jsonLd = {
 ---
 
 <Layout
-    title={title}
-    description={description}
-    path="/produtos/"
+    title={content.title}
+    description={content.description}
+    path={path}
     current="produtos"
     styles={["/css/components/buttons.css", "/css/pages/produtos.css"]}
 >
@@ -80,18 +94,18 @@ const jsonLd = {
         set:html={JSON.stringify(jsonLd, null, 4)}
     />
     <main id="conteudo" class="products container">
-        <h1 class="products__title">Produtos de termometria para silos</h1>
-        <p class="products__intro">Conheça nossos equipamentos para silos e armazéns de grãos.</p>
+        <h1 class="products__title">{content.heading}</h1>
+        <p class="products__intro">{content.intro}</p>
         <section
             class="products__carousel"
-            aria-roledescription="carrossel"
-            aria-label="Produtos"
+            aria-roledescription={content.carouselRole}
+            aria-label={content.carouselLabel}
             data-js="carousel"
         >
             <button
                 type="button"
                 class="products__control"
-                aria-label="Produtos anteriores"
+                aria-label={content.previous}
                 data-js="carousel-prev"
                 hidden
             >
@@ -101,33 +115,33 @@ const jsonLd = {
                 {products.map((product, index) => <article
                     class="product"
                     aria-roledescription="slide"
-                    aria-label={`${index + 1} de ${products.length}`}
+                    aria-label={content.slide(index + 1, products.length)}
                 >
                     <img
                         class="product__image"
                         width="480"
                         height="600"
-                        src={`/img/produtos/${product.data.card}`}
+                        src={`/img/produtos/${product.card}`}
                         fetchpriority={index === 0 ? "high" : undefined}
                         alt=""
                         loading={index === 0 ? undefined : "lazy"}
                         decoding={index === 0 ? undefined : "async"}
                     />
-                    <h2 class="product__title">{product.data.name}</h2>
-                    <p class="product__text">{product.data.summary}</p>
+                    <h2 class="product__title">{product.name}</h2>
+                    <p class="product__text">{product.summary}</p>
                     <a
                         class="product__action button button--secondary"
-                        href={`/produtos/${product.id}/`}
+                        href={localizeLink(`/produtos/${product.id}/`, locale)}
                     >
-                        Ver produto
-                        <span class="visually-hidden">{product.data.name}</span>
+                        {content.viewProduct}
+                        <span class="visually-hidden">{product.name}</span>
                     </a>
                 </article>)}
             </div>
             <button
                 type="button"
                 class="products__control"
-                aria-label="Próximos produtos"
+                aria-label={content.next}
                 data-js="carousel-next"
                 hidden
             >
@@ -136,6 +150,6 @@ const jsonLd = {
         </section>
     </main>
     <script>
-        import "../../scripts/pages/produtos.ts";
+        import "../../../scripts/pages/produtos.ts";
     </script>
 </Layout>

@@ -53,7 +53,27 @@
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/produtos/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/produtos/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/produtos/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/" />
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/agendamento/</loc>
