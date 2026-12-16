@@ -5,7 +5,7 @@
 >
     <url>
         <loc>https://nb-termometria.pages.dev/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-16</lastmod>
         <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/" />
         <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/" />
         <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/" />
@@ -13,7 +13,7 @@
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/en/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-16</lastmod>
         <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/" />
         <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/" />
         <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/" />
@@ -21,7 +21,7 @@
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/de/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-16</lastmod>
         <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/" />
         <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/" />
         <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/" />
@@ -29,7 +29,7 @@
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/sobre/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-16</lastmod>
         <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/sobre/" />
         <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/sobre/" />
         <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/sobre/" />
@@ -37,7 +37,7 @@
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/en/sobre/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-16</lastmod>
         <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/sobre/" />
         <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/sobre/" />
         <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/sobre/" />
@@ -45,7 +45,7 @@
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/de/sobre/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-16</lastmod>
         <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/sobre/" />
         <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/sobre/" />
         <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/sobre/" />
@@ -74,6 +74,174 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/" />
         <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/produtos/cabo-pendulo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/cabo-pendulo/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/cabo-pendulo/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/cabo-pendulo/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/cabo-pendulo/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/produtos/cabo-pendulo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/cabo-pendulo/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/cabo-pendulo/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/cabo-pendulo/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/cabo-pendulo/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/produtos/cabo-pendulo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/cabo-pendulo/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/cabo-pendulo/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/cabo-pendulo/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/cabo-pendulo/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/produtos/cabo-sensor-termopar-tipo-k/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/cabo-sensor-termopar-tipo-k/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/cabo-sensor-termopar-tipo-k/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/cabo-sensor-termopar-tipo-k/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/cabo-sensor-termopar-tipo-k/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/produtos/cabo-sensor-termopar-tipo-k/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/cabo-sensor-termopar-tipo-k/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/cabo-sensor-termopar-tipo-k/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/cabo-sensor-termopar-tipo-k/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/cabo-sensor-termopar-tipo-k/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/produtos/cabo-sensor-termopar-tipo-k/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/cabo-sensor-termopar-tipo-k/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/cabo-sensor-termopar-tipo-k/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/cabo-sensor-termopar-tipo-k/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/cabo-sensor-termopar-tipo-k/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/produtos/termometro-digital-td4a/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/termometro-digital-td4a/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/termometro-digital-td4a/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/termometro-digital-td4a/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/termometro-digital-td4a/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/produtos/termometro-digital-td4a/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/termometro-digital-td4a/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/termometro-digital-td4a/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/termometro-digital-td4a/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/termometro-digital-td4a/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/produtos/termometro-digital-td4a/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/termometro-digital-td4a/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/termometro-digital-td4a/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/termometro-digital-td4a/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/termometro-digital-td4a/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/produtos/sensor-de-nivel-rotativo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/sensor-de-nivel-rotativo/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/sensor-de-nivel-rotativo/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/sensor-de-nivel-rotativo/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/sensor-de-nivel-rotativo/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/produtos/sensor-de-nivel-rotativo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/sensor-de-nivel-rotativo/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/sensor-de-nivel-rotativo/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/sensor-de-nivel-rotativo/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/sensor-de-nivel-rotativo/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/produtos/sensor-de-nivel-rotativo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/sensor-de-nivel-rotativo/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/sensor-de-nivel-rotativo/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/sensor-de-nivel-rotativo/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/sensor-de-nivel-rotativo/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/produtos/termometria-thermo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/termometria-thermo/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/termometria-thermo/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/termometria-thermo/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/termometria-thermo/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/produtos/termometria-thermo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/termometria-thermo/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/termometria-thermo/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/termometria-thermo/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/termometria-thermo/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/produtos/termometria-thermo/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/termometria-thermo/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/termometria-thermo/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/termometria-thermo/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/termometria-thermo/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/produtos/caixas-de-tomadas-inteligentes/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/caixas-de-tomadas-inteligentes/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/caixas-de-tomadas-inteligentes/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/caixas-de-tomadas-inteligentes/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/caixas-de-tomadas-inteligentes/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/produtos/caixas-de-tomadas-inteligentes/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/caixas-de-tomadas-inteligentes/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/caixas-de-tomadas-inteligentes/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/caixas-de-tomadas-inteligentes/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/caixas-de-tomadas-inteligentes/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/produtos/caixas-de-tomadas-inteligentes/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/produtos/caixas-de-tomadas-inteligentes/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/produtos/caixas-de-tomadas-inteligentes/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/produtos/caixas-de-tomadas-inteligentes/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/produtos/caixas-de-tomadas-inteligentes/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/orcamento/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/orcamento/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/orcamento/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/orcamento/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/orcamento/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/orcamento/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/orcamento/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/orcamento/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/orcamento/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/orcamento/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/orcamento/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/orcamento/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/orcamento/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/orcamento/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/orcamento/" />
     </url>
     <url>
         <loc>https://nb-termometria.pages.dev/agendamento/</loc>
@@ -122,5 +290,29 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/contato/" />
         <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/contato/" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/contato/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/faq/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/faq/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/faq/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/faq/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/faq/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/en/faq/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/faq/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/faq/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/faq/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/faq/" />
+    </url>
+    <url>
+        <loc>https://nb-termometria.pages.dev/de/faq/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nb-termometria.pages.dev/faq/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://nb-termometria.pages.dev/en/faq/" />
+        <xhtml:link rel="alternate" hreflang="de" href="https://nb-termometria.pages.dev/de/faq/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://nb-termometria.pages.dev/faq/" />
     </url>
 </urlset>
