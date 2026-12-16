@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/caiogessercc/nb-termometria/compare/v1.10.0...v1.10.1) (2026-12-16)
+
+
+### Correções
+
+* completa o sitemap com produtos, orçamento e FAQ ([#100](https://github.com/caiogessercc/nb-termometria/issues/100)) ([ca302eb](https://github.com/caiogessercc/nb-termometria/commit/ca302eb234ad79f4f81939adbe78ce9d2004da26))
+
 ## [1.10.0](https://github.com/caiogessercc/nb-termometria/compare/v1.9.0...v1.10.0) (2026-12-16)
 
 
