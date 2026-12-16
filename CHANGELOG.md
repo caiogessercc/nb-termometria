@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/caiogessercc/nb-termometria/compare/v1.7.4...v1.8.0) (2026-12-16)
+
+
+### Funcionalidades
+
+* traduz a Home e a página Sobre para inglês e alemão ([#94](https://github.com/caiogessercc/nb-termometria/issues/94)) ([06d7785](https://github.com/caiogessercc/nb-termometria/commit/06d77850a0fdbab442f88277048afc32548468c6))
+
 ## [1.7.4](https://github.com/caiogessercc/nb-termometria/compare/v1.7.3...v1.7.4) (2026-12-15)
 
 
