@@ -119,3 +119,23 @@ describe("staticPathsFor", () => {
         ]);
     });
 });
+
+describe("localesFor com seções", () => {
+    const sections = { "/produtos/": ALL };
+
+    it("uma página dentro de uma seção traduzida existe nos idiomas da seção", () => {
+        expect(localesFor("/produtos/", {}, sections)).toEqual(ALL);
+        expect(localesFor("/produtos/cabo-pendulo/", {}, sections)).toEqual(ALL);
+        expect(localesFor("/en/produtos/cabo-pendulo/", {}, sections)).toEqual(ALL);
+    });
+
+    it("uma página fora da seção continua só no idioma padrão", () => {
+        expect(localesFor("/sobre/", {}, sections)).toEqual(["pt-BR"]);
+    });
+
+    it("o registro exato da página vale mais que o da seção", () => {
+        expect(localesFor("/produtos/x/", { "/produtos/x/": ["pt-BR"] }, sections)).toEqual([
+            "pt-BR",
+        ]);
+    });
+});
